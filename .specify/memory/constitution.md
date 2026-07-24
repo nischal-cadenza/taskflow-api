@@ -1,27 +1,39 @@
 <!--
 Sync Impact Report
 ==================
-Version change: (template, unversioned) → 1.0.0 (initial ratification)
-Modified principles: n/a — initial adoption; all template placeholders filled
+Version change: 1.0.0 → 1.1.0 (MINOR — new frontend principles and standards added;
+no existing principle removed, redefined, or weakened)
+Modified principles: none — Principles I–VII retained verbatim
 Added sections:
-  - Core Principles (I–VII)
-  - Engineering Standards
-  - Development Workflow & Quality Gates
-  - Governance
-Removed sections: none (template placeholder sections replaced with concrete content)
+  - Core Principles VIII–XIII (frontend): Frontend as a Focused Demonstration Layer;
+    Modern Angular Discipline (Standalone, Strict, Signals-First); Generated API
+    Contracts & Secure Authentication Handling; Accessible & Responsive by Default;
+    Intentional UI — Design Tokens & Complete States; Frontend Testing &
+    Browser-Verified Evidence
+  - Engineering Standards: "Frontend tooling parity" bullet (lint/format/build/test
+    gates for src/web, CI-enforced)
+  - Governance → Compliance review: frontend review gates (X, XI, XIII) for pull
+    requests touching src/web
+Removed sections: none
 Templates status:
-  - .specify/templates/plan-template.md ✅ compatible — Constitution Check is a generic gate
-    filled from this file at plan time; Complexity Tracking table already supports the
-    justification flow required by Principle I
-  - .specify/templates/spec-template.md ✅ compatible — spec remains technology-agnostic;
+  - .specify/templates/plan-template.md ✅ compatible — Constitution Check remains a
+    generic gate filled from this file at plan time; web-app structure option already
+    exists; Complexity Tracking supports the justification flow Principles IX/X require
+  - .specify/templates/spec-template.md ✅ compatible — specs stay technology-agnostic;
     no constitution-specific constraints belong there
-  - .specify/templates/tasks-template.md ✅ updated — test tasks changed from OPTIONAL to
-    MANDATORY per Principle IV (Test-Driven Implementation)
-  - Command definitions (~/.claude/commands/speckit.*.md) ✅ verified — user-level and
-    generic; they load this file dynamically, no per-project edits required
+  - .specify/templates/tasks-template.md ✅ updated — mandatory-tests note now also
+    cites Principle XIII for frontend user stories
+  - .specify/templates/checklist-template.md ✅ compatible — generic scaffold, no
+    principle references
+  - Command definitions (~/.claude/commands/speckit.*.md) ✅ verified — generic; they
+    load this file dynamically, no per-project edits required
+  - CLAUDE.md ✅ updated — governance reference bumped to v1.1.0 with frontend
+    highlights
 Follow-up TODOs:
-  - README.md is currently a stub ("# taskflow-api"). Populate it per the Documentation
-    standard in Engineering Standards once the solution scaffold exists.
+  - v1.0.0 follow-up resolved: README.md is populated.
+  - Principles VIII–XIII govern the future `src/web` frontend. No frontend code exists
+    yet (src/web stays reserved), so no retrofit work is required; the first frontend
+    feature plan MUST pass the expanded Constitution Check.
 -->
 
 # TaskFlow API Constitution
@@ -115,6 +127,98 @@ environment-driven (`IConfiguration`), never hard-coded.
 **Rationale**: This repository is public. A single committed credential is an immediate,
 disqualifying professional failure.
 
+### VIII. Frontend as a Focused Demonstration Layer
+
+The frontend is an Angular single-page application in `src/web` whose sole purpose is to
+demonstrate the finished TaskFlow API. It MUST consume the published `/api/v1` contract
+exactly as documented and MUST NOT drive changes to it (Principle II). UI MUST NOT be
+built for capabilities the backend does not expose: no speculative screens, no client-side
+simulation of missing server behavior, and no controls that dead-end in "not supported".
+Frontend scope stays small and polished — a focused demonstration, not a second product.
+Backend Principles I–VII apply unchanged; nothing in Principles VIII–XIII relaxes,
+overrides, or renumbers them.
+
+**Rationale**: The API remains the product under evaluation. The frontend exists to make
+that quality visible; every unit of unsupported or speculative UI dilutes both layers.
+
+### IX. Modern Angular Discipline (Standalone, Strict, Signals-First)
+
+All Angular code MUST use standalone components, directives, and pipes; NgModules are
+PROHIBITED except where a third-party dependency forces one, justified in Complexity
+Tracking. TypeScript MUST be fully strict (`strict: true` plus Angular strict template
+checking); `any`, `@ts-ignore`/`@ts-expect-error` without a linked issue, and relaxing
+strict compiler flags are PROHIBITED. State management is signals-first: `signal`,
+`computed`, and `effect` with plain injectable services; state stays component-local
+unless sharing is demonstrably required. External state-management libraries (NgRx,
+NgXs, Akita, or similar) are PROHIBITED unless a concrete, current need is documented in
+Complexity Tracking — this project's scope does not justify them.
+
+**Rationale**: Principle I applied to the frontend. Modern idiomatic Angular with strict
+typing is the frontend writing sample; a state framework bolted onto a demo app is
+architecture theater.
+
+### X. Generated API Contracts & Secure Authentication Handling
+
+Frontend API types and client services MUST be generated from the backend's OpenAPI
+document; hand-written request/response interfaces or duplicated DTOs are PROHIBITED.
+When the contract changes, the client is regenerated in the same change — drift between
+generated code and the live document is a defect. Authentication handling MUST be secure:
+the JWT is attached by a single HTTP interceptor; tokens MUST NEVER appear in URLs, query
+strings, or logs; the token storage choice is documented with its trade-offs; protected
+routes are enforced by guards; a 401 clears session state and returns the user to login.
+Frontend configuration and environment files MUST contain no secrets (Principle VII
+applies in full).
+
+**Rationale**: Generated contracts keep the OpenAPI document provably accurate end to
+end, and sloppy token handling in a public repository would undo the backend's security
+discipline in one commit.
+
+### XI. Accessible & Responsive by Default
+
+The UI MUST be built on semantic HTML: native elements (`button`, `a`, `nav`, `main`,
+`form`, ordered headings) before ARIA, with ARIA only filling genuine gaps. Every
+interactive element MUST be keyboard-operable with a logical tab order and the expected
+key behaviors (Enter/Space to activate, Escape to dismiss). Every focusable element MUST
+show a visible focus state; suppressing focus outlines without an equivalent visible
+replacement is PROHIBITED. All animation and transitions MUST respect
+`prefers-reduced-motion`. Layouts MUST be responsive and fully usable from small-phone
+widths (~360 px) through desktop, with no horizontal scrolling or broken interactions at
+any supported width.
+
+**Rationale**: Accessibility and responsiveness are baseline engineering competence, not
+enhancements; their absence is one of the first things a reviewer notices.
+
+### XII. Intentional UI — Design Tokens & Complete States
+
+Visual design MUST flow from one set of design tokens (color, typography, spacing,
+radius, elevation) defined once and referenced everywhere; scattering ad-hoc hex values
+and magic pixel numbers through component styles is PROHIBITED. Generic template-style
+UI — default scaffold aesthetics, stock admin-dashboard chrome, or unstyled
+component-library defaults — is PROHIBITED: the UI MUST look deliberately designed for
+TaskFlow. Motion MUST be purposeful, brief, and communicative; decorative or excessive
+animation is PROHIBITED (and all motion obeys Principle XI's reduced-motion rule). Every
+asynchronous view MUST implement all three states as first-class UI: a meaningful loading
+state, a designed empty state, and an error state that surfaces the API's RFC 9457
+problem details in plain language — raw spinners-forever, blank screens, and alert-box
+errors are defects.
+
+**Rationale**: Coherent tokens and complete states are what separate a crafted
+demonstration from a scaffold; they are also the frontend mirror of Principle VI's
+contract discipline.
+
+### XIII. Frontend Testing & Browser-Verified Evidence
+
+Frontend behavior MUST be tested at two levels: unit tests for components, services, and
+signal logic, and end-to-end tests covering the critical user journeys the demonstration
+exists to show (authentication and the core task flows) against the real backend API.
+The evidence rule of this constitution extends to the frontend: no frontend task,
+feature, or fix is complete without fresh, browser-based verification — passing unit and
+e2e output plus a real rendered check (screenshot or e2e artifact) produced after the
+final change. "It compiles" and stale screenshots are not evidence.
+
+**Rationale**: Principle IV's discipline would be hollow if the UI layer were exempt;
+browser evidence is the frontend equivalent of the backend's HTTP transcript.
+
 ## Engineering Standards
 
 - **Automated formatting**: `dotnet format` (with `.editorconfig` committed at the repo
@@ -124,12 +228,19 @@ disqualifying professional failure.
   MUST pass on every commit that reaches `main`. A CI workflow (GitHub Actions) MUST run
   restore, format verification (`dotnet format --verify-no-changes`), build, and the full
   test suite on every push and pull request.
+- **Frontend tooling parity** *(binding once `src/web` contains code)*: Prettier and
+  angular-eslint, with configuration committed at the frontend root, are the single
+  source of frontend style truth. `ng build` MUST succeed with zero errors under fully
+  strict compilation, and unit and e2e suites MUST pass. CI MUST run frontend lint,
+  format verification, build, and tests on every push and pull request touching
+  `src/web`, alongside — never instead of — the existing backend gates.
 - **Documentation completeness**: `README.md` MUST let a stranger clone, configure, run,
   and test the project from scratch: prerequisites, PostgreSQL setup, secret/environment
   configuration, run commands, test commands, and a short architecture overview with the
   reasoning behind key decisions. Endpoint documentation lives in the OpenAPI document;
   the README links to it rather than duplicating it. Documentation updates ship in the
-  same change as the behavior they describe.
+  same change as the behavior they describe. Once the frontend exists, the same standard
+  covers it: setup, run, test, and API-client regeneration instructions.
 
 ## Development Workflow & Quality Gates
 
@@ -143,7 +254,8 @@ disqualifying professional failure.
   output (and, where applicable, an actual HTTP request/response transcript) produced
   after the final code change. "It should work", stale results, and untested claims are
   treated as incomplete work. If verification fails, the work returns to in-progress —
-  the failure is reported as-is, never papered over.
+  the failure is reported as-is, never papered over. For frontend work, Principle XIII
+  defines the equivalent evidence: passing unit/e2e output plus browser-rendered proof.
 - **Constitution gate in planning**: Every implementation plan MUST pass the Constitution
   Check against these principles before design work proceeds. Any violation requires a
   written justification in Complexity Tracking naming the simpler alternative and why it
@@ -164,6 +276,9 @@ repository. Where guidance conflicts, this document wins.
 - **Compliance review**: Every plan (`/speckit.plan`) re-checks these principles as a
   hard gate; every implementation (`/speckit.implement`) inherits them as acceptance
   criteria. Reviews of any pull request MUST verify Principles IV (test-first), VI
-  (contract consistency), and VII (no secrets) explicitly before merge.
+  (contract consistency), and VII (no secrets) explicitly before merge. Pull requests
+  touching `src/web` MUST additionally verify Principles X (generated contracts, secure
+  auth handling), XI (accessibility), and XIII (browser-verified evidence) explicitly
+  before merge.
 
-**Version**: 1.0.0 | **Ratified**: 2026-07-23 | **Last Amended**: 2026-07-23
+**Version**: 1.1.0 | **Ratified**: 2026-07-23 | **Last Amended**: 2026-07-23
