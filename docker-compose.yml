@@ -1,0 +1,24 @@
+# Local development infrastructure for TaskFlow.
+# Credentials below are non-sensitive local-only defaults (constitution VII):
+# they never leave this machine and guard no real data. Real secrets (the JWT
+# signing key) are supplied via .NET user-secrets / environment variables only.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: taskflow-postgres
+    environment:
+      POSTGRES_USER: taskflow
+      POSTGRES_PASSWORD: taskflow_local_dev
+      POSTGRES_DB: taskflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - taskflow-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskflow -d taskflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  taskflow-pgdata:
