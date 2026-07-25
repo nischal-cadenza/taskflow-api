@@ -4,7 +4,6 @@ import { Api } from '../../api/api';
 import { apiV1ProjectsProjectIdLabelsGet } from '../../api/fn/labels/api-v-1-projects-project-id-labels-get';
 import { apiV1ProjectsProjectIdMembersGet } from '../../api/fn/projects/api-v-1-projects-project-id-members-get';
 import type { LabelDto } from '../../api/models/label-dto';
-import type { TaskItemStatus } from '../../api/models/task-item-status';
 import type { TaskPriority } from '../../api/models/task-priority';
 import type { UserSummaryDto } from '../../api/models/user-summary-dto';
 import { ButtonDirective } from '../../shared/ui/button';

@@ -120,11 +120,8 @@ describe('TaskForm', () => {
     await settle();
 
     // The new task lands in its column without a refetch.
-    expect(
-      TestBed.inject(WorkspaceState)
-        .columns()
-        ['To Do'].items.some((item) => item.id === 'task-new'),
-    ).toBe(true);
+    const columns = TestBed.inject(WorkspaceState).columns();
+    expect(columns['To Do'].items.some((item) => item.id === 'task-new')).toBe(true);
     expect(navigate).toHaveBeenCalled();
   });
 
