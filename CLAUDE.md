@@ -11,7 +11,7 @@ Auto-managed by the spec-kit workflow (manually maintained: this scaffold has no
   `/api/v1` contract discipline, no committed secrets, Conventional Commits, evidence
   before any "done" claim, no microservices/CQRS-stores/event sourcing/mediator/
   generic repositories.
-- **Frontend principles (VIII–XIII, added v1.1.0)** — bind future `src/web` work:
+- **Frontend principles (VIII–XIII, added v1.1.0)** — bind `src/web` work:
   demonstration layer only (no UI for unsupported backend features), Angular standalone
   + fully strict TS + signals-first (no NgRx-style libraries unless justified), API
   client generated from OpenAPI (no hand-written DTOs), secure JWT handling (interceptor
@@ -20,7 +20,7 @@ Auto-managed by the spec-kit workflow (manually maintained: this scaffold has no
   no excessive animation), loading/empty/error states everywhere, unit + e2e tests with
   browser-rendered evidence before "done".
 
-## Active Feature: 002-taskflow-web
+## Shipped Features
 
 - Spec: `specs/002-taskflow-web/spec.md` (+ 3 clarifications, 2026-07-24)
 - Plan: `specs/002-taskflow-web/plan.md` · Research: `research.md` ·
@@ -66,6 +66,8 @@ Auto-managed by the spec-kit workflow (manually maintained: this scaffold has no
   (feature 002; unit specs co-located, e2e in `src/web/e2e`)
 - `docs/` (ARCHITECTURE.md Mermaid, INTERVIEW_GUIDE.md, adr/) · `docker-compose.yml`
   (postgres only) · `.github/workflows/ci.yml`
+- Canonical folder boundaries and placement rules:
+  `docs/architecture/REPOSITORY_STRUCTURE.md`
 
 ## Commands
 

@@ -7,6 +7,8 @@ else is the platform. Decisions with alternatives live in [adr/](adr/).
 
 ```mermaid
 flowchart LR
+    Browser[Browser] --> Web[Angular web client]
+    Web -->|"JWT bearer · /api/v1 via dev proxy"| Api
     Client[API client / Swagger UI] -->|"JWT bearer · /api/v1"| Api
 
     subgraph Host["TaskFlow.Api (single deployable)"]
@@ -24,6 +26,8 @@ Dependency rule: `Api → Application + Infrastructure`,
 The only custom seams are `ITaskFlowDbContext` (EF context behind an
 interface) and `IJwtTokenService` (token issuance). Time is the framework
 `TimeProvider`; password hashing is the framework `PasswordHasher<User>`.
+Repository and Angular placement rules live in
+[architecture/REPOSITORY_STRUCTURE.md](architecture/REPOSITORY_STRUCTURE.md).
 
 ## Request flow — PATCH a task
 
