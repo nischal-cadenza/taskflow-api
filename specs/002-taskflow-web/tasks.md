@@ -45,15 +45,15 @@
 
 - [X] T008 Capture the backend OpenAPI document to `src/web/openapi/v1.json` (backend running per quickstart) and configure ng-openapi-gen in `src/web/ng-openapi-gen.json` behind the `generate:api` script
 - [X] T009 Generate the committed API client into `src/web/src/app/api/` and verify it compiles strictly (models + services for auth, users, projects, members, tasks, labels, comments, activity)
-- [ ] T010 [P] Test-first `AsyncState`/`PagedState` helpers: `src/web/src/app/core/state/async-state.spec.ts` → `src/web/src/app/core/state/async-state.ts` (idle/loading/loaded/error; paged accumulation for load-more)
-- [ ] T011 [P] Test-first RFC 9457 problem mapper (400 field-error map, 401/403/404/409/5xx/network → plain-language `UiProblem`, never raw text): `src/web/src/app/core/http/problem.spec.ts` → `src/web/src/app/core/http/problem.ts`
-- [ ] T012 Test-first session store (signals + `sessionStorage` persist/restore/clear; startup revalidation via current-user endpoint; token never serialized into URLs or logs): `src/web/src/app/core/auth/session-store.spec.ts` → `src/web/src/app/core/auth/session-store.ts`
-- [ ] T013 Test-first auth interceptor (attach bearer to API calls; on 401 clear session and route to `/sign-in` carrying the return address): `src/web/src/app/core/auth/auth.interceptor.spec.ts` → `src/web/src/app/core/auth/auth.interceptor.ts`
-- [ ] T014 [P] Test-first route guards (`authGuard` for protected routes, `redirectIfAuthenticated` for `/sign-in`): `src/web/src/app/core/auth/auth.guard.spec.ts` → `src/web/src/app/core/auth/auth.guard.ts`
-- [ ] T015 App shell, config, and routes: `src/web/src/app/app.config.ts` (zoneless, router, `withInterceptors`), `src/web/src/app/app.routes.ts` (`/sign-in`, `/projects`, `/projects/:projectId`, `/projects/:projectId/tasks/:taskId`, `**` → not-available; lazy features), `src/web/src/app/app.ts` shell (skip link, header with signed-in name + always-reachable sign-out, `main` landmark) with `src/web/src/app/app.spec.ts`
-- [ ] T016 [P] Test-first shared primitives (token-styled, visible focus states): button, badge, skeleton, empty-state in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
-- [ ] T017 [P] Test-first overlay primitives: CDK Dialog shell (focus trap, Escape, labelled-by) + confirm dialog + toast/announcer service (CDK `LiveAnnouncer`) in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
-- [ ] T018 Test-first "not available" screen (concealment-preserving copy, path back to `/projects`) wired to the `**` route and reusable for 404 treatments: `src/web/src/app/features/not-available/not-available.spec.ts` → `not-available.ts`
+- [X] T010 [P] Test-first `AsyncState`/`PagedState` helpers: `src/web/src/app/core/state/async-state.spec.ts` → `src/web/src/app/core/state/async-state.ts` (idle/loading/loaded/error; paged accumulation for load-more)
+- [X] T011 [P] Test-first RFC 9457 problem mapper (400 field-error map, 401/403/404/409/5xx/network → plain-language `UiProblem`, never raw text): `src/web/src/app/core/http/problem.spec.ts` → `src/web/src/app/core/http/problem.ts`
+- [X] T012 Test-first session store (signals + `sessionStorage` persist/restore/clear; startup revalidation via current-user endpoint; token never serialized into URLs or logs): `src/web/src/app/core/auth/session-store.spec.ts` → `src/web/src/app/core/auth/session-store.ts`
+- [X] T013 Test-first auth interceptor (attach bearer to API calls; on 401 clear session and route to `/sign-in` carrying the return address): `src/web/src/app/core/auth/auth.interceptor.spec.ts` → `src/web/src/app/core/auth/auth.interceptor.ts`
+- [X] T014 [P] Test-first route guards (`authGuard` for protected routes, `redirectIfAuthenticated` for `/sign-in`): `src/web/src/app/core/auth/auth.guard.spec.ts` → `src/web/src/app/core/auth/auth.guard.ts`
+- [X] T015 App shell, config, and routes: `src/web/src/app/app.config.ts` (zoneless, router, `withInterceptors`), `src/web/src/app/app.routes.ts` (`/sign-in`, `/projects`, `/projects/:projectId`, `/projects/:projectId/tasks/:taskId`, `**` → not-available; lazy features), `src/web/src/app/app.ts` shell (skip link, header with signed-in name + always-reachable sign-out, `main` landmark) with `src/web/src/app/app.spec.ts`
+- [X] T016 [P] Test-first shared primitives (token-styled, visible focus states): button, badge, skeleton, empty-state in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
+- [X] T017 [P] Test-first overlay primitives: CDK Dialog shell (focus trap, Escape, labelled-by) + confirm dialog + toast/announcer service (CDK `LiveAnnouncer`) in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
+- [X] T018 Test-first "not available" screen (concealment-preserving copy, path back to `/projects`) wired to the `**` route and reusable for 404 treatments: `src/web/src/app/features/not-available/not-available.spec.ts` → `not-available.ts`
 
 **Checkpoint**: Foundation ready — user story phases can begin
 

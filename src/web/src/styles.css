@@ -4,6 +4,7 @@
  * defined here as a token; components consume them through Tailwind utilities.
  */
 @import 'tailwindcss';
+@import '@angular/cdk/overlay-prebuilt.css';
 
 @theme {
   /* Type — system stack: zero network requests, native rendering on every OS */
@@ -100,4 +101,9 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* CDK dialog backdrop, toned with the ink token */
+.cdk-overlay-backdrop.app-backdrop {
+  background: oklch(0.24 0.015 260 / 0.4);
 }

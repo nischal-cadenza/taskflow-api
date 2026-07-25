@@ -1,12 +1,31 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+
+import { SessionStore } from './core/auth/session-store';
+import { ButtonDirective } from './shared/ui/button';
+import { ToastOutletComponent } from './shared/ui/toast';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, ButtonDirective, ToastOutletComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('taskflow-web');
+  protected readonly session = inject(SessionStore);
+  private readonly router = inject(Router);
+
+  protected readonly initials = computed(() => {
+    const name = this.session.user()?.displayName ?? '';
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join('');
+  });
+
+  protected signOut(): void {
+    this.session.clear();
+    void this.router.navigate(['/sign-in']);
+  }
 }
