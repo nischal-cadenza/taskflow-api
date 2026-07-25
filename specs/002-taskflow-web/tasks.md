@@ -157,7 +157,7 @@
 
 - [X] T056 [US4] Task form component (create + edit modes, typed reactive form, defaults, member/label pickers): `src/web/src/app/features/tasks/task-form.ts` + `task-form.html`
 - [X] T057 [US4] Create/edit wiring (create entry from workspace; edit from detail; dirty-diff single-request save + label attach/detach diff; views refresh): `task-form.ts` + `src/web/src/app/features/tasks/workspace/workspace-state.ts`
-- [X] T058 [US4] Server validation mapping into controls via the core problem mapper (input never lost on failure): `src/web/src/app/features/tasks/task-form.ts`
+- [X] T058 [US4] Server validation mapping into controls via the platform problem mapper in `src/web/src/app/platform/http/problem.ts` (input never lost on failure): `src/web/src/app/features/tasks/task-form.ts`
 - [X] T059 [US4] Delete-task flow (confirmation naming the task; open detail closes; disappears from board/list): `src/web/src/app/features/tasks/task-detail.ts` + `workspace-state.ts`
 - [X] T060 [US4] Unsaved-changes guard with discard confirmation on leave/close: `src/web/src/app/features/tasks/form-guard.ts`
 - [X] T061 [US4] E2E journey + browser evidence (title-only create → To Do/Medium; validation blocks; multi-field edit reflects everywhere + audit rows per field; clear due/assignee; discard confirm; delete confirm): `src/web/e2e/us4-create-edit.spec.ts`

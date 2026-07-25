@@ -7,8 +7,10 @@ second application architecture.
 
 ```text
 .
-├── .github/workflows/ci.yml
+├── .config/dotnet-tools.json       # Local dotnet tool manifest
 ├── .editorconfig
+├── .github/workflows/ci.yml        # CI gates
+├── .specify/                       # Spec Kit governance, scripts, and templates
 ├── docs/
 │   ├── architecture/REPOSITORY_STRUCTURE.md
 │   ├── adr/
