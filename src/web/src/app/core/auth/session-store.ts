@@ -31,7 +31,10 @@ export class SessionStore {
 
   clear(reason: 'signed-out' | 'expired' = 'signed-out'): void {
     this.state.set(null);
-    sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    // Sign-out forgets everything session-scoped (view preference included).
+    for (const key of Object.keys(sessionStorage)) {
+      if (key.startsWith('taskflow.')) sessionStorage.removeItem(key);
+    }
     this.sessionEndedNotice.set(
       reason === 'expired'
         ? 'Your session has ended. Sign in again to pick up where you left off.'

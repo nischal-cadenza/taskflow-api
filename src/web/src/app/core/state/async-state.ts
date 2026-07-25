@@ -27,13 +27,17 @@ export const loading = <T>(): AsyncState<T> => ({ status: 'loading' });
 export const loaded = <T>(data: T): AsyncState<T> => ({ status: 'loaded', data });
 export const errored = <T>(problem: UiProblem): AsyncState<T> => ({ status: 'error', problem });
 
-/** Structural match for the generated PagedResultOf* models. */
+/**
+ * Structural match for the generated PagedResultOf* models, whose numeric
+ * fields arrive as `number | string` (OpenAPI integer widening); pagedLoaded
+ * normalizes them so PagedState always holds real numbers.
+ */
 export interface PagedSlice<T> {
   items?: T[] | null;
-  page: number;
-  pageSize: number;
-  totalCount: number;
-  totalPages: number;
+  page: number | string;
+  pageSize?: number | string;
+  totalCount: number | string;
+  totalPages?: number | string;
 }
 
 /**
@@ -66,11 +70,12 @@ export const pagedLoading = <T>(previous: PagedState<T>): PagedState<T> => ({
 /** Page 1 replaces (fresh query); later pages append (load-more). */
 export const pagedLoaded = <T>(previous: PagedState<T>, slice: PagedSlice<T>): PagedState<T> => {
   const received = slice.items ?? [];
+  const page = Number(slice.page);
   return {
-    items: slice.page > 1 ? [...previous.items, ...received] : received,
-    page: slice.page,
-    totalCount: slice.totalCount,
-    totalPages: slice.totalPages,
+    items: page > 1 ? [...previous.items, ...received] : received,
+    page,
+    totalCount: Number(slice.totalCount),
+    totalPages: Number(slice.totalPages ?? 0),
     status: 'loaded',
     problem: undefined,
   };

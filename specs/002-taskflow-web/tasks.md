@@ -67,21 +67,21 @@
 
 ### Tests for User Story 1 (MANDATORY — write first, observe failing) ⚠️
 
-- [ ] T019 [P] [US1] Failing specs for sign-in page (required fields, wrong-credentials message reveals nothing else, redirect-if-authenticated, return-address continuation): `src/web/src/app/features/sign-in/sign-in.spec.ts`
-- [ ] T020 [P] [US1] Failing specs for projects overview (loading/empty/error triad, card shows name/description/owner, open navigates): `src/web/src/app/features/projects/projects.spec.ts`
-- [ ] T021 [P] [US1] Failing specs for workspace state service (one status-filtered query per column, truthful `totalCount` per column, project header load, view preference persisted to `sessionStorage` — restored after reload within the session, cleared on sign-out): `src/web/src/app/features/workspace/workspace-state.spec.ts`
-- [ ] T022 [P] [US1] Failing specs for board view (exactly four columns with counts; card facts: title, priority, due date + overdue badge, assignee/unassigned, labels with +N overflow; swipeable single-column mode at narrow viewport with current-column indicator): `src/web/src/app/features/workspace/board.spec.ts`
-- [ ] T023 [P] [US1] Failing specs for list view + view toggle (same tasks and facts, toggle persists for the session): `src/web/src/app/features/workspace/list.spec.ts`
+- [X] T019 [P] [US1] Failing specs for sign-in page (required fields, wrong-credentials message reveals nothing else, redirect-if-authenticated, return-address continuation): `src/web/src/app/features/sign-in/sign-in.spec.ts`
+- [X] T020 [P] [US1] Failing specs for projects overview (loading/empty/error triad, card shows name/description/owner, open navigates): `src/web/src/app/features/projects/projects.spec.ts`
+- [X] T021 [P] [US1] Failing specs for workspace state service (one status-filtered query per column, truthful `totalCount` per column, project header load, view preference persisted to `sessionStorage` — restored after reload within the session, cleared on sign-out): `src/web/src/app/features/workspace/workspace-state.spec.ts`
+- [X] T022 [P] [US1] Failing specs for board view (exactly four columns with counts; card facts: title, priority, due date + overdue badge, assignee/unassigned, labels with +N overflow; swipeable single-column mode at narrow viewport with current-column indicator): `src/web/src/app/features/workspace/board.spec.ts`
+- [X] T023 [P] [US1] Failing specs for list view + view toggle (same tasks and facts, toggle persists for the session): `src/web/src/app/features/workspace/list.spec.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T024 [US1] Sign-in page (typed reactive form → generated auth service, store session, navigate to `/projects` or return address): `src/web/src/app/features/sign-in/sign-in.ts` + `sign-in.html`
-- [ ] T025 [US1] Projects overview page + state (paged projects query, cards, open project): `src/web/src/app/features/projects/projects.ts` + `projects-state.ts`
-- [ ] T026 [US1] Workspace state service (per-column queries via generated client, project header, view preference signal): `src/web/src/app/features/workspace/workspace-state.ts`
-- [ ] T027 [US1] Board view + task card component (columns, truthful counts, card facts, overflow handling): `src/web/src/app/features/workspace/board.ts` + `task-card.ts`
-- [ ] T028 [US1] Swipeable single-column board at narrow widths (one column at a time, swipe/tab navigation, current-column indicator, no horizontal page scroll): `board.ts` + `board.html` responsive styles
-- [ ] T029 [US1] List view + board/list toggle: `src/web/src/app/features/workspace/list.ts` + `view-toggle.ts`
-- [ ] T030 [US1] E2E journey + browser evidence at desktop and ~360 px (sign-in → projects → board → toggle → deep-link redirect → sign-out; traces/screenshots retained): `src/web/e2e/us1-signin-survey.spec.ts`
+- [X] T024 [US1] Sign-in page (typed reactive form → generated auth service, store session, navigate to `/projects` or return address): `src/web/src/app/features/sign-in/sign-in.ts` + `sign-in.html`
+- [X] T025 [US1] Projects overview page + state (paged projects query, cards, open project): `src/web/src/app/features/projects/projects.ts` + `projects-state.ts`
+- [X] T026 [US1] Workspace state service (per-column queries via generated client, project header, view preference signal): `src/web/src/app/features/workspace/workspace-state.ts`
+- [X] T027 [US1] Board view + task card component (columns, truthful counts, card facts, overflow handling): `src/web/src/app/features/workspace/board.ts` + `task-card.ts`
+- [X] T028 [US1] Swipeable single-column board at narrow widths (one column at a time, swipe/tab navigation, current-column indicator, no horizontal page scroll): `board.ts` + `board.html` responsive styles
+- [X] T029 [US1] List view + board/list toggle: `src/web/src/app/features/workspace/list.ts` + `view-toggle.ts`
+- [X] T030 [US1] E2E journey + browser evidence at desktop and ~360 px (sign-in → projects → board → toggle → deep-link redirect → sign-out; traces/screenshots retained): `src/web/e2e/us1-signin-survey.spec.ts`
 
 **Checkpoint**: MVP — demonstrable sign-in-to-board slice against the live stack
 

@@ -1,0 +1,70 @@
+<div class="mx-auto flex min-h-[70vh] w-full max-w-sm flex-col justify-center py-10">
+  <div class="mb-6 text-center">
+    <h1 class="text-2xl font-semibold tracking-tight text-ink">Sign in to TaskFlow</h1>
+    <p class="mt-1 text-sm text-ink-muted">Plan, triage, and ship — together.</p>
+  </div>
+
+  @if (notice(); as endedNotice) {
+    <p
+      role="status"
+      class="mb-4 rounded-ctl border border-info/30 bg-info-soft px-3 py-2 text-sm text-info"
+    >
+      {{ endedNotice }}
+    </p>
+  }
+
+  @if (failure(); as message) {
+    <p
+      role="alert"
+      class="mb-4 rounded-ctl border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger"
+    >
+      {{ message }}
+    </p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <label for="email" class="text-sm font-medium text-ink">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        class="h-10 rounded-ctl border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-faint"
+        placeholder="you@taskflow.local"
+        [attr.aria-invalid]="submitted() && form.controls.email.invalid"
+        [attr.aria-describedby]="submitted() && form.controls.email.invalid ? 'email-error' : null"
+      />
+      @if (submitted() && form.controls.email.invalid) {
+        <p id="email-error" class="text-xs text-danger">Email is required.</p>
+      }
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="password" class="text-sm font-medium text-ink">Password</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        class="h-10 rounded-ctl border border-line-strong bg-surface px-3 text-sm text-ink"
+        [attr.aria-invalid]="submitted() && form.controls.password.invalid"
+        [attr.aria-describedby]="
+          submitted() && form.controls.password.invalid ? 'password-error' : null
+        "
+      />
+      @if (submitted() && form.controls.password.invalid) {
+        <p id="password-error" class="text-xs text-danger">Password is required.</p>
+      }
+    </div>
+
+    <button appButton type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+
+  <p class="mt-6 rounded-ctl bg-sunken px-3 py-2 text-center text-xs text-ink-muted">
+    Demo data: try <span class="font-mono">admin&#64;taskflow.local</span> — the seeded password is
+    documented in the repository README.
+  </p>
+</div>
