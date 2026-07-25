@@ -30,6 +30,7 @@ test.describe('keyboard-only narrative', () => {
       await route.continue();
     });
     await page.goto('/sign-in');
+    await expect(page.getByLabel('Email')).toBeVisible();
 
     // On a fresh document the skip link is the very first tab stop (FR-031).
     await page.keyboard.press('Tab');
