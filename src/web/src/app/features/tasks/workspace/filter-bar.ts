@@ -1,15 +1,17 @@
 import { Component, computed, inject, signal } from '@angular/core';
 
 import { Api } from '../../../platform/api/generated/api';
-import { apiV1ProjectsProjectIdLabelsGet } from '../../../platform/api/generated/fn/labels/api-v-1-projects-project-id-labels-get';
-import { apiV1ProjectsProjectIdMembersGet } from '../../../platform/api/generated/fn/projects/api-v-1-projects-project-id-members-get';
 import type { LabelDto } from '../../../platform/api/generated/models/label-dto';
-import type { TaskPriority } from '../../../platform/api/generated/models/task-priority';
 import type { UserSummaryDto } from '../../../platform/api/generated/models/user-summary-dto';
 import { ButtonDirective } from '../../../design-system/button';
-import { BOARD_STATUSES, WorkspaceState, type WorkspaceFilters } from './workspace-state';
+import { loadProjectPickers } from '../pickers';
+import {
+  BOARD_STATUSES,
+  PRIORITIES,
+  WorkspaceState,
+  type WorkspaceFilters,
+} from './workspace-state';
 
-const PRIORITIES: readonly TaskPriority[] = ['Low', 'Medium', 'High', 'Critical'];
 const SEARCH_DEBOUNCE_MS = 300;
 
 interface FilterChip {
@@ -236,17 +238,8 @@ export class FilterBar {
   }
 
   private async loadPickers(): Promise<void> {
-    const projectId = this.state.currentProjectId;
-    try {
-      const [membersPage, labelsPage] = await Promise.all([
-        this.api.invoke(apiV1ProjectsProjectIdMembersGet, { projectId, page: 1, pageSize: 100 }),
-        this.api.invoke(apiV1ProjectsProjectIdLabelsGet, { projectId, page: 1, pageSize: 100 }),
-      ]);
-      this.members.set((membersPage.items ?? []).map((member) => member.user));
-      this.labels.set(labelsPage.items ?? []);
-    } catch {
-      // Pickers degrade silently to their default options; filtering by the
-      // other dimensions keeps working (US5 covers surfaced failures).
-    }
+    const pickers = await loadProjectPickers(this.api, this.state.currentProjectId);
+    this.members.set(pickers.members);
+    this.labels.set(pickers.labels);
   }
 }
