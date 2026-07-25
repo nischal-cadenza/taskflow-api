@@ -43,8 +43,8 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Capture the backend OpenAPI document to `src/web/openapi/v1.json` (backend running per quickstart) and configure ng-openapi-gen in `src/web/ng-openapi-gen.json` behind the `generate:api` script
-- [ ] T009 Generate the committed API client into `src/web/src/app/api/` and verify it compiles strictly (models + services for auth, users, projects, members, tasks, labels, comments, activity)
+- [X] T008 Capture the backend OpenAPI document to `src/web/openapi/v1.json` (backend running per quickstart) and configure ng-openapi-gen in `src/web/ng-openapi-gen.json` behind the `generate:api` script
+- [X] T009 Generate the committed API client into `src/web/src/app/api/` and verify it compiles strictly (models + services for auth, users, projects, members, tasks, labels, comments, activity)
 - [ ] T010 [P] Test-first `AsyncState`/`PagedState` helpers: `src/web/src/app/core/state/async-state.spec.ts` → `src/web/src/app/core/state/async-state.ts` (idle/loading/loaded/error; paged accumulation for load-more)
 - [ ] T011 [P] Test-first RFC 9457 problem mapper (400 field-error map, 401/403/404/409/5xx/network → plain-language `UiProblem`, never raw text): `src/web/src/app/core/http/problem.spec.ts` → `src/web/src/app/core/http/problem.ts`
 - [ ] T012 Test-first session store (signals + `sessionStorage` persist/restore/clear; startup revalidation via current-user endpoint; token never serialized into URLs or logs): `src/web/src/app/core/auth/session-store.spec.ts` → `src/web/src/app/core/auth/session-store.ts`

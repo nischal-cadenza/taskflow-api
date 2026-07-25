@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "e2e": "playwright test --config e2e/playwright.config.ts",
-    "generate:api": "curl -sf http://localhost:5153/openapi/v1.json -o openapi/v1.json && ng-openapi-gen -i openapi/v1.json -o src/app/api"
+    "generate:api": "curl -sf http://localhost:5153/openapi/v1.json -o openapi/v1.json && ng-openapi-gen -c ng-openapi-gen.json"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -35,6 +35,7 @@
     "angular-eslint": "22.1.0",
     "eslint": "^10.6.0",
     "jsdom": "^28.0.0",
+    "ng-openapi-gen": "^1.0.5",
     "postcss": "^8.5.23",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.3.3",
