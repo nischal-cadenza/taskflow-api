@@ -65,9 +65,7 @@ public class MalformedRequestTests(ApiFixture app) : IClassFixture<ApiFixture>
     [InlineData("page=abc")]
     [InlineData("pageSize=abc")]
     [InlineData("pageSize=99999999999999999999")]
-    [InlineData("page=-1&pageSize=0")]
-    [InlineData("unknownParameter=whatever")]
-    public async Task Unparseable_paging_values_fall_back_to_the_defaults(string query)
+    public async Task Unreadable_paging_values_are_answered_400_in_the_problem_shape(string query)
     {
         var cancellationToken = TestContext.Current.CancellationToken;
         var user = await app.RegisterUserAsync(cancellationToken: cancellationToken);
@@ -75,10 +73,27 @@ public class MalformedRequestTests(ApiFixture app) : IClassFixture<ApiFixture>
 
         var response = await client.GetAsync($"/api/v1/projects?{query}", cancellationToken);
 
-        // Unreadable optional query values are ignored rather than rejected
-        // (ASP.NET binding); what matters is that they never fault the server
-        // and never escape the documented paging bounds.
-        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest,
+            "a query value the platform cannot read is a client error");
+        var problem = await ProblemJson.ReadAsync(response, cancellationToken);
+        problem.GetProperty("status").GetInt32().Should().Be(400);
+        problem.TryGetProperty("traceId", out _).Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData("page=-1&pageSize=0")]
+    [InlineData("page=0&pageSize=1000")]
+    [InlineData("unknownParameter=whatever")]
+    public async Task Readable_but_out_of_range_paging_is_clamped_not_rejected(string query)
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var user = await app.RegisterUserAsync(cancellationToken: cancellationToken);
+        using var client = app.ClientFor(user);
+
+        var response = await client.GetAsync($"/api/v1/projects?{query}", cancellationToken);
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK,
+            "values the platform can read are normalized, and unknown parameters are ignored");
         var page = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken);
         page.GetProperty("page").GetInt32().Should().BeGreaterThanOrEqualTo(1);
         page.GetProperty("pageSize").GetInt32().Should().BeInRange(1, 100);
