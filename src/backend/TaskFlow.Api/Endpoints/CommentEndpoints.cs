@@ -18,23 +18,27 @@ public static class CommentEndpoints
                     int page = 1, int pageSize = PagingParameters.DefaultPageSize)
                 => (await service.ListAsync(
                         principal.GetUserId(), taskId, new PagingParameters(page, pageSize), cancellationToken))
-                    .ToOk());
+                    .ToOk())
+            .Produces<PagedResult<CommentDto>>();
 
         taskComments.MapPost("",
             async (Guid taskId, CreateCommentRequest request, ClaimsPrincipal principal, CommentService service,
                     CancellationToken cancellationToken)
                 => (await service.AddAsync(principal.GetUserId(), taskId, request, cancellationToken))
-                    .ToCreated(c => $"/api/v1/comments/{c.Id}"));
+                    .ToCreated(c => $"/api/v1/comments/{c.Id}"))
+            .Produces<CommentDto>(StatusCodes.Status201Created);
 
         var comments = api.MapGroup("/comments").RequireAuthorization().WithTags("Comments");
 
         comments.MapPatch("/{commentId:guid}",
             async (Guid commentId, UpdateCommentRequest request, ClaimsPrincipal principal, CommentService service,
                     CancellationToken cancellationToken)
-                => (await service.UpdateAsync(principal.GetUserId(), commentId, request, cancellationToken)).ToOk());
+                => (await service.UpdateAsync(principal.GetUserId(), commentId, request, cancellationToken)).ToOk())
+            .Produces<CommentDto>();
 
         comments.MapDelete("/{commentId:guid}",
             async (Guid commentId, ClaimsPrincipal principal, CommentService service, CancellationToken cancellationToken)
-                => (await service.DeleteAsync(principal.GetUserId(), commentId, cancellationToken)).ToNoContent());
+                => (await service.DeleteAsync(principal.GetUserId(), commentId, cancellationToken)).ToNoContent())
+            .Produces(StatusCodes.Status204NoContent);
     }
 }

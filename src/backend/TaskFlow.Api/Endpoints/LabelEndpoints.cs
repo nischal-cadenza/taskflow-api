@@ -18,19 +18,22 @@ public static class LabelEndpoints
                     int page = 1, int pageSize = PagingParameters.DefaultPageSize)
                 => (await service.ListAsync(
                         principal.GetUserId(), projectId, new PagingParameters(page, pageSize), cancellationToken))
-                    .ToOk());
+                    .ToOk())
+            .Produces<PagedResult<LabelDto>>();
 
         projectLabels.MapPost("",
             async (Guid projectId, CreateLabelRequest request, ClaimsPrincipal principal, LabelService service,
                     CancellationToken cancellationToken)
                 => (await service.CreateAsync(principal.GetUserId(), projectId, request, cancellationToken))
-                    .ToCreated(l => $"/api/v1/labels/{l.Id}"));
+                    .ToCreated(l => $"/api/v1/labels/{l.Id}"))
+            .Produces<LabelDto>(StatusCodes.Status201Created);
 
         var labels = api.MapGroup("/labels").RequireAuthorization().WithTags("Labels");
 
         labels.MapDelete("/{labelId:guid}",
             async (Guid labelId, ClaimsPrincipal principal, LabelService service, CancellationToken cancellationToken)
-                => (await service.DeleteAsync(principal.GetUserId(), labelId, cancellationToken)).ToNoContent());
+                => (await service.DeleteAsync(principal.GetUserId(), labelId, cancellationToken)).ToNoContent())
+            .Produces(StatusCodes.Status204NoContent);
 
         var taskLabels = api.MapGroup("/tasks/{taskId:guid}/labels").RequireAuthorization().WithTags("Labels");
 
@@ -38,12 +41,14 @@ public static class LabelEndpoints
             async (Guid taskId, Guid labelId, ClaimsPrincipal principal, LabelService service,
                     CancellationToken cancellationToken)
                 => (await service.AttachAsync(principal.GetUserId(), taskId, labelId, cancellationToken))
-                    .ToNoContent());
+                    .ToNoContent())
+            .Produces(StatusCodes.Status204NoContent);
 
         taskLabels.MapDelete("/{labelId:guid}",
             async (Guid taskId, Guid labelId, ClaimsPrincipal principal, LabelService service,
                     CancellationToken cancellationToken)
                 => (await service.DetachAsync(principal.GetUserId(), taskId, labelId, cancellationToken))
-                    .ToNoContent());
+                    .ToNoContent())
+            .Produces(StatusCodes.Status204NoContent);
     }
 }
