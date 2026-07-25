@@ -4,6 +4,7 @@ import { Component, inject, input, signal } from '@angular/core';
 import type { CommentDto } from '../../platform/api/generated/models/comment-dto';
 import { SessionStore } from '../../platform/auth/session-store';
 import { hasMore } from '../../platform/state/async-state';
+import { AvatarComponent } from '../../design-system/avatar';
 import { ButtonDirective } from '../../design-system/button';
 import { AppDialog } from '../../design-system/dialog';
 import { SkeletonComponent } from '../../design-system/skeleton';
@@ -18,7 +19,7 @@ const MAX_COMMENT_LENGTH = 2000;
  */
 @Component({
   selector: 'app-comments',
-  imports: [DatePipe, ButtonDirective, SkeletonComponent],
+  imports: [DatePipe, AvatarComponent, ButtonDirective, SkeletonComponent],
   template: `
     <section aria-labelledby="comments-heading" class="flex flex-col gap-3">
       <h3 id="comments-heading" class="text-sm font-semibold text-ink">
@@ -60,12 +61,7 @@ const MAX_COMMENT_LENGTH = 2000;
                 <li data-testid="comment" class="rounded-card border border-line bg-surface p-3">
                   <div class="flex items-center justify-between gap-2 text-xs text-ink-faint">
                     <span class="flex items-center gap-1.5">
-                      <span
-                        class="grid size-5 place-items-center rounded-pill bg-accent-soft text-[10px] font-semibold text-accent-strong"
-                        aria-hidden="true"
-                      >
-                        {{ initialsOf(item.author.displayName) }}
-                      </span>
+                      <app-avatar [name]="item.author.displayName" />
                       <span class="font-medium text-ink">{{ item.author.displayName }}</span>
                       {{ item.createdAtUtc | date: 'MMM d, h:mm a' }}
                       @if (item.isEdited) {
@@ -263,14 +259,5 @@ export class Comments {
 
   protected loadMore(): void {
     void this.detail.loadComments(this.detail.comments().page + 1);
-  }
-
-  protected initialsOf(name: string): string {
-    return name
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join('');
   }
 }
