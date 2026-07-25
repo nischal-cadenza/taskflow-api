@@ -3,6 +3,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Api } from '../../api/api';
 import { apiV1ProjectsProjectIdGet } from '../../api/fn/projects/api-v-1-projects-project-id-get';
 import { apiV1ProjectsProjectIdTasksGet } from '../../api/fn/tasks/api-v-1-projects-project-id-tasks-get';
+import { apiV1TasksTaskIdDelete } from '../../api/fn/tasks/api-v-1-tasks-task-id-delete';
 import { apiV1TasksTaskIdPatch } from '../../api/fn/tasks/api-v-1-tasks-task-id-patch';
 import type { ProjectDto } from '../../api/models/project-dto';
 import type { TaskDto } from '../../api/models/task-dto';
@@ -226,6 +227,55 @@ export class WorkspaceState {
       ...current,
       items: current.items.map((item) => (item.id === task.id ? movedTask : item)),
     }));
+  }
+
+  /** A newly created task appears in its column and the list immediately. */
+  addTask(created: TaskDto): void {
+    this.columnsSig.update((map) => ({
+      ...map,
+      [created.status]: {
+        ...map[created.status],
+        items: [created, ...map[created.status].items],
+        totalCount: map[created.status].totalCount + 1,
+      },
+    }));
+    this.listSig.update((current) =>
+      current.status === 'idle'
+        ? current
+        : { ...current, items: [created, ...current.items], totalCount: current.totalCount + 1 },
+    );
+  }
+
+  /** Permanent deletion (FR-021): removes from every view after the platform confirms. */
+  async deleteTask(target: TaskDto): Promise<boolean> {
+    try {
+      await this.api.invoke(apiV1TasksTaskIdDelete, { taskId: target.id });
+      this.columnsSig.update((map) => {
+        const next = { ...map };
+        for (const status of BOARD_STATUSES) {
+          const wasHere = next[status].items.some((item) => item.id === target.id);
+          next[status] = {
+            ...next[status],
+            items: next[status].items.filter((item) => item.id !== target.id),
+            totalCount: Math.max(0, next[status].totalCount - (wasHere ? 1 : 0)),
+          };
+        }
+        return next;
+      });
+      this.listSig.update((current) => {
+        const wasHere = current.items.some((item) => item.id === target.id);
+        return {
+          ...current,
+          items: current.items.filter((item) => item.id !== target.id),
+          totalCount: Math.max(0, current.totalCount - (wasHere ? 1 : 0)),
+        };
+      });
+      this.toasts.show(`"${target.title}" was deleted.`, { tone: 'ok' });
+      return true;
+    } catch (error) {
+      this.toasts.show(toUiProblem(error).title, { tone: 'danger' });
+      return false;
+    }
   }
 
   /** Swap in the platform's authoritative task after a successful write. */

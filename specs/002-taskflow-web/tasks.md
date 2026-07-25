@@ -149,18 +149,18 @@
 
 ### Tests for User Story 4 (MANDATORY — write first, observe failing) ⚠️
 
-- [ ] T053 [P] [US4] Failing specs for the task form (visible defaults To Do/Medium; title required 1–200 inline; description ≤4000; due-date format; assignee list = project members only; label list = project labels only): `src/web/src/app/features/task/task-form.spec.ts`
-- [ ] T054 [P] [US4] Failing specs for edit semantics (dirty-fields-only submission, explicit null to clear due date/assignee, platform 400 `errors` mapped onto the offending controls, unknown errors → form-level) extending `src/web/src/app/features/task/task-form.spec.ts`
-- [ ] T055 [P] [US4] Failing specs for destructive protections (delete confirm names the task and warns permanent; unsaved-changes discard confirmation): `src/web/src/app/features/task/form-guard.spec.ts`
+- [X] T053 [P] [US4] Failing specs for the task form (visible defaults To Do/Medium; title required 1–200 inline; description ≤4000; due-date format; assignee list = project members only; label list = project labels only): `src/web/src/app/features/task/task-form.spec.ts`
+- [X] T054 [P] [US4] Failing specs for edit semantics (dirty-fields-only submission, explicit null to clear due date/assignee, platform 400 `errors` mapped onto the offending controls, unknown errors → form-level) extending `src/web/src/app/features/task/task-form.spec.ts`
+- [X] T055 [P] [US4] Failing specs for destructive protections (delete confirm names the task and warns permanent; unsaved-changes discard confirmation): `src/web/src/app/features/task/form-guard.spec.ts`
 
 ### Implementation for User Story 4
 
-- [ ] T056 [US4] Task form component (create + edit modes, typed reactive form, defaults, member/label pickers): `src/web/src/app/features/task/task-form.ts` + `task-form.html`
-- [ ] T057 [US4] Create/edit wiring (create entry from workspace; edit from detail; dirty-diff single-request save + label attach/detach diff; views refresh): `task-form.ts` + `src/web/src/app/features/workspace/workspace-state.ts`
-- [ ] T058 [US4] Server validation mapping into controls via the core problem mapper (input never lost on failure): `src/web/src/app/features/task/task-form.ts`
-- [ ] T059 [US4] Delete-task flow (confirmation naming the task; open detail closes; disappears from board/list): `src/web/src/app/features/task/task-detail.ts` + `workspace-state.ts`
-- [ ] T060 [US4] Unsaved-changes guard with discard confirmation on leave/close: `src/web/src/app/features/task/form-guard.ts`
-- [ ] T061 [US4] E2E journey + browser evidence (title-only create → To Do/Medium; validation blocks; multi-field edit reflects everywhere + audit rows per field; clear due/assignee; discard confirm; delete confirm): `src/web/e2e/us4-create-edit.spec.ts`
+- [X] T056 [US4] Task form component (create + edit modes, typed reactive form, defaults, member/label pickers): `src/web/src/app/features/task/task-form.ts` + `task-form.html`
+- [X] T057 [US4] Create/edit wiring (create entry from workspace; edit from detail; dirty-diff single-request save + label attach/detach diff; views refresh): `task-form.ts` + `src/web/src/app/features/workspace/workspace-state.ts`
+- [X] T058 [US4] Server validation mapping into controls via the core problem mapper (input never lost on failure): `src/web/src/app/features/task/task-form.ts`
+- [X] T059 [US4] Delete-task flow (confirmation naming the task; open detail closes; disappears from board/list): `src/web/src/app/features/task/task-detail.ts` + `workspace-state.ts`
+- [X] T060 [US4] Unsaved-changes guard with discard confirmation on leave/close: `src/web/src/app/features/task/form-guard.ts`
+- [X] T061 [US4] E2E journey + browser evidence (title-only create → To Do/Medium; validation blocks; multi-field edit reflects everywhere + audit rows per field; clear due/assignee; discard confirm; delete confirm): `src/web/e2e/us4-create-edit.spec.ts`
 
 **Checkpoint**: Full task lifecycle demonstrable with validation and confirmations
 

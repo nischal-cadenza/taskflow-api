@@ -25,8 +25,24 @@ export const routes: Routes = [
     loadComponent: () => import('./features/workspace/workspace').then((m) => m.Workspace),
     children: [
       {
+        path: 'new-task',
+        loadComponent: () => import('./features/task/task-form').then((m) => m.TaskForm),
+        canDeactivate: [
+          (component: import('./features/task/form-guard').ConfirmsDiscard) =>
+            component.confirmDiscard(),
+        ],
+      },
+      {
         path: 'tasks/:taskId',
         loadComponent: () => import('./features/task/task-detail').then((m) => m.TaskDetail),
+      },
+      {
+        path: 'tasks/:taskId/edit',
+        loadComponent: () => import('./features/task/task-form').then((m) => m.TaskForm),
+        canDeactivate: [
+          (component: import('./features/task/form-guard').ConfirmsDiscard) =>
+            component.confirmDiscard(),
+        ],
       },
     ],
   },

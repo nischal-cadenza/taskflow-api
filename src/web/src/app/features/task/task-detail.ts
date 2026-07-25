@@ -1,11 +1,12 @@
 import { A11yModule } from '@angular/cdk/a11y';
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, untracked } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import type { TaskItemStatus } from '../../api/models/task-item-status';
 import { BadgeComponent } from '../../shared/ui/badge';
 import { ButtonDirective } from '../../shared/ui/button';
+import { AppDialog } from '../../shared/ui/dialog';
 import { SkeletonComponent } from '../../shared/ui/skeleton';
 import { PRIORITY_TONE } from '../workspace/tones';
 import { BOARD_STATUSES, WorkspaceState } from '../workspace/workspace-state';
@@ -20,9 +21,11 @@ import { TaskDetailState } from './task-detail-state';
  */
 @Component({
   selector: 'app-task-detail',
+  host: { '(document:keydown.escape)': 'close()' },
   imports: [
     A11yModule,
     DatePipe,
+    RouterLink,
     Activity,
     BadgeComponent,
     ButtonDirective,
@@ -44,7 +47,6 @@ import { TaskDetailState } from './task-detail-state';
         aria-labelledby="task-detail-title"
         cdkTrapFocus
         cdkTrapFocusAutoCapture
-        (keydown.escape)="close()"
         class="relative flex h-full w-full max-w-xl flex-col overflow-y-auto bg-surface shadow-pop"
       >
         <header
@@ -65,16 +67,33 @@ import { TaskDetailState } from './task-detail-state';
               }
             }
           </div>
-          <button
-            appButton
-            variant="subtle"
-            size="sm"
-            type="button"
-            aria-label="Close"
-            (click)="close()"
-          >
-            ✕
-          </button>
+          <div class="flex shrink-0 items-center gap-1.5">
+            @if (loadedTask()) {
+              <a appButton variant="ghost" size="sm" routerLink="edit" data-testid="detail-edit">
+                Edit
+              </a>
+              <button
+                appButton
+                variant="subtle"
+                size="sm"
+                type="button"
+                data-testid="detail-delete"
+                (click)="remove()"
+              >
+                Delete
+              </button>
+            }
+            <button
+              appButton
+              variant="subtle"
+              size="sm"
+              type="button"
+              aria-label="Close"
+              (click)="close()"
+            >
+              ✕
+            </button>
+          </div>
         </header>
 
         <div class="flex flex-col gap-6 px-5 py-4">
@@ -200,6 +219,7 @@ export class TaskDetail {
   protected readonly detail = inject(TaskDetailState);
   private readonly workspace = inject(WorkspaceState);
   private readonly router = inject(Router);
+  private readonly dialog = inject(AppDialog);
 
   protected readonly statuses = BOARD_STATUSES;
 
@@ -228,6 +248,22 @@ export class TaskDetail {
 
   protected close(): void {
     void this.router.navigate(['/projects', this.projectId()]);
+  }
+
+  /** FR-021: deletion is confirmed by name and warns that it is permanent. */
+  protected async remove(): Promise<void> {
+    const task = this.loadedTask();
+    if (!task) return;
+
+    const confirmed = await this.dialog.confirm({
+      title: `Delete "${task.title}"?`,
+      message: 'This task, its comments, and its history will be permanently deleted.',
+      confirmLabel: 'Delete',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
+
+    if (await this.workspace.deleteTask(task)) this.close();
   }
 
   protected async onStatusChange(event: Event): Promise<void> {

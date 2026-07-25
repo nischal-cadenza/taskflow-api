@@ -1,5 +1,5 @@
 import { Component, effect, inject, input, untracked } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 import { ButtonDirective } from '../../shared/ui/button';
 import { SkeletonComponent } from '../../shared/ui/skeleton';
@@ -12,7 +12,16 @@ import { WorkspaceState } from './workspace-state';
 /** Project workspace page: header, filter bar, view toggle, board/list, detail outlet. */
 @Component({
   selector: 'app-workspace',
-  imports: [RouterOutlet, Board, FilterBar, List, ViewToggle, ButtonDirective, SkeletonComponent],
+  imports: [
+    RouterLink,
+    RouterOutlet,
+    Board,
+    FilterBar,
+    List,
+    ViewToggle,
+    ButtonDirective,
+    SkeletonComponent,
+  ],
   template: `
     <div class="flex flex-col gap-4">
       @switch (state.project().status) {
@@ -39,7 +48,10 @@ import { WorkspaceState } from './workspace-state';
                 <app-skeleton class="mt-2 h-4 w-72" />
               }
             </div>
-            <app-view-toggle />
+            <div class="flex items-center gap-2">
+              <app-view-toggle />
+              <a appButton size="sm" routerLink="new-task" data-testid="new-task">New task</a>
+            </div>
           </header>
 
           <app-filter-bar />
