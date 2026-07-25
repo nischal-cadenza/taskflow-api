@@ -13,7 +13,7 @@ module.exports = defineConfig([
       'coverage/',
       'test-results/',
       'playwright-report/',
-      'src/app/api/',
+      'src/app/platform/api/generated/',
     ],
   },
   {

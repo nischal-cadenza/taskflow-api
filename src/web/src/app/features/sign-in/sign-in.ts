@@ -2,8 +2,8 @@ import { Component, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
-import { Api } from '../../api/api';
-import { apiV1AuthLoginPost } from '../../api/fn/auth/api-v-1-auth-login-post';
+import { Api } from '../../platform/api/generated/api';
+import { apiV1AuthLoginPost } from '../../platform/api/generated/fn/auth/api-v-1-auth-login-post';
 import { SessionStore } from '../../platform/auth/session-store';
 import { toUiProblem } from '../../platform/http/problem';
 import { ButtonDirective } from '../../shared/ui/button';

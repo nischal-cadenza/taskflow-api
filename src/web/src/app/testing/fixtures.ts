@@ -1,11 +1,11 @@
-import type { AuthResponse } from '../api/models/auth-response';
-import type { LabelDto } from '../api/models/label-dto';
-import type { PagedResultOfProjectDto } from '../api/models/paged-result-of-project-dto';
-import type { PagedResultOfTaskDto } from '../api/models/paged-result-of-task-dto';
-import type { ProjectDto } from '../api/models/project-dto';
-import type { TaskDto } from '../api/models/task-dto';
-import type { UserDto } from '../api/models/user-dto';
-import type { UserSummaryDto } from '../api/models/user-summary-dto';
+import type { AuthResponse } from '../platform/api/generated/models/auth-response';
+import type { LabelDto } from '../platform/api/generated/models/label-dto';
+import type { PagedResultOfProjectDto } from '../platform/api/generated/models/paged-result-of-project-dto';
+import type { PagedResultOfTaskDto } from '../platform/api/generated/models/paged-result-of-task-dto';
+import type { ProjectDto } from '../platform/api/generated/models/project-dto';
+import type { TaskDto } from '../platform/api/generated/models/task-dto';
+import type { UserDto } from '../platform/api/generated/models/user-dto';
+import type { UserSummaryDto } from '../platform/api/generated/models/user-summary-dto';
 
 export const demoUser: UserDto = {
   id: 'user-1',
@@ -92,8 +92,8 @@ export const pagedProjects = (
 export const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve));
 
 export const comment = (
-  overrides: Partial<import('../api/models/comment-dto').CommentDto> = {},
-): import('../api/models/comment-dto').CommentDto => ({
+  overrides: Partial<import('../platform/api/generated/models/comment-dto').CommentDto> = {},
+): import('../platform/api/generated/models/comment-dto').CommentDto => ({
   id: 'comment-1',
   taskId: 'task-1',
   author: demoSummary,
@@ -105,8 +105,8 @@ export const comment = (
 });
 
 export const activityEntry = (
-  overrides: Partial<import('../api/models/activity-dto').ActivityDto> = {},
-): import('../api/models/activity-dto').ActivityDto => ({
+  overrides: Partial<import('../platform/api/generated/models/activity-dto').ActivityDto> = {},
+): import('../platform/api/generated/models/activity-dto').ActivityDto => ({
   id: 'activity-1',
   taskId: 'task-1',
   actor: demoSummary,

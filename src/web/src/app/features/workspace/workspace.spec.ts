@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideApiConfiguration } from '../../api/api-configuration';
+import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
 import { pagedTasks, settle } from '../../testing/fixtures';
 import { BOARD_STATUSES } from './workspace-state';
 import { Workspace } from './workspace';

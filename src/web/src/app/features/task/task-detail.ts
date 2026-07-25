@@ -3,7 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
-import type { TaskItemStatus } from '../../api/models/task-item-status';
+import type { TaskItemStatus } from '../../platform/api/generated/models/task-item-status';
 import { BadgeComponent } from '../../shared/ui/badge';
 import { ButtonDirective } from '../../shared/ui/button';
 import { AppDialog } from '../../shared/ui/dialog';

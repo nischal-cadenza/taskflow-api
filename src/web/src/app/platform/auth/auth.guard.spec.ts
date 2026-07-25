@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import type { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { UrlTree, provideRouter } from '@angular/router';
-import type { AuthResponse } from '../../api/models/auth-response';
+import type { AuthResponse } from '../api/generated/models/auth-response';
 import { authGuard, redirectIfAuthenticated } from './auth.guard';
 import { SessionStore } from './session-store';
 

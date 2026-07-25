@@ -1,4 +1,4 @@
-import type { AuthResponse } from '../../api/models/auth-response';
+import type { AuthResponse } from '../api/generated/models/auth-response';
 import { SESSION_STORAGE_KEY, SessionStore } from './session-store';
 
 const auth: AuthResponse = {

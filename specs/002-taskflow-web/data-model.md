@@ -12,7 +12,7 @@ NOT recompute it.
 
 Source of truth: the backend contract
 ([001 contract catalog](../001-taskflow-backend/contracts/rest-api.md)). Listed here for
-reference only; the generated code in `src/web/src/app/api/` is authoritative.
+reference only; the generated code in `src/web/src/app/platform/api/generated/` is authoritative.
 
 | Type | Key fields (camelCase) | Notes |
 |---|---|---|

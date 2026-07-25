@@ -2,8 +2,8 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { CdkDrag, CdkDropList, CdkDropListGroup, type CdkDragDrop } from '@angular/cdk/drag-drop';
 import { Component, inject, signal } from '@angular/core';
 
-import type { TaskDto } from '../../api/models/task-dto';
-import type { TaskItemStatus } from '../../api/models/task-item-status';
+import type { TaskDto } from '../../platform/api/generated/models/task-dto';
+import type { TaskItemStatus } from '../../platform/api/generated/models/task-item-status';
 import { BadgeComponent } from '../../shared/ui/badge';
 import { ButtonDirective } from '../../shared/ui/button';
 import { SkeletonComponent } from '../../shared/ui/skeleton';

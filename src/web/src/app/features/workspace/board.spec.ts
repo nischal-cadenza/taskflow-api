@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideApiConfiguration } from '../../api/api-configuration';
+import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
 import { provideRouter } from '@angular/router';
 import { demoSummary, label, pagedTasks, project, settle, task } from '../../testing/fixtures';
 import { Board } from './board';

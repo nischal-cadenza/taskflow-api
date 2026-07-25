@@ -6,7 +6,7 @@
 
 **Tests**: Test tasks are MANDATORY (Constitution Principle IV — Test-Driven Implementation). Every user story phase lists its test tasks before its implementation tasks; tests are written first and observed failing before implementation begins. As frontend user stories, every phase additionally carries unit-test, e2e-test, and browser-verification tasks (Constitution Principle XIII — Frontend Testing & Browser-Verified Evidence).
 
-**Organization**: Tasks are grouped by user story (US1–US5 from spec.md). The backend is never modified by any task; generated client code in `src/web/src/app/api/` is never hand-edited.
+**Organization**: Tasks are grouped by user story (US1–US5 from spec.md). The backend is never modified by any task; generated client code in `src/web/src/app/platform/api/generated/` is never hand-edited.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -29,7 +29,7 @@
 
 - [X] T001 Scaffold Angular 22 workspace at `src/web` (standalone, zoneless, `strict: true`, Vitest unit runner, CSS) with `src/web/package.json` scripts: `start`, `build`, `test`, `lint`, `format:check`, `e2e`, `generate:api`; verify the scaffold smoke spec passes
 - [X] T002 [P] Enforce `strictTemplates` and fail-on-warning budgets in `src/web/tsconfig.json` and `src/web/angular.json`
-- [X] T003 [P] Configure angular-eslint in `src/web/eslint.config.js` and Prettier in `src/web/.prettierrc` (generated `src/app/api/` excluded from both)
+- [X] T003 [P] Configure angular-eslint in `src/web/eslint.config.js` and Prettier in `src/web/.prettierrc` (generated `src/app/platform/api/generated/` excluded from both)
 - [X] T004 [P] Define the Tailwind v4 `@theme` design-token system (color palette, type scale, spacing, radii, elevation, motion durations + `prefers-reduced-motion` handling) in `src/web/src/styles.css`; commit the self-hosted variable font under `src/web/public/fonts/` (no CDN)
 - [X] T005 [P] Create dev proxy `src/web/proxy.conf.json` (`/api`, `/openapi` → `http://localhost:5153`) and wire it into `npm start`; confirm zero backend/CORS changes needed
 - [X] T006 [P] Configure Playwright in `src/web/e2e/playwright.config.ts` (baseURL `http://localhost:4200`, trace + screenshot retention as evidence artifacts)
@@ -44,7 +44,7 @@
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
 - [X] T008 Capture the backend OpenAPI document to `src/web/openapi/v1.json` (backend running per quickstart) and configure ng-openapi-gen in `src/web/ng-openapi-gen.json` behind the `generate:api` script
-- [X] T009 Generate the committed API client into `src/web/src/app/api/` and verify it compiles strictly (models + services for auth, users, projects, members, tasks, labels, comments, activity)
+- [X] T009 Generate the committed API client into `src/web/src/app/platform/api/generated/` and verify it compiles strictly (models + services for auth, users, projects, members, tasks, labels, comments, activity)
 - [X] T010 [P] Test-first `AsyncState`/`PagedState` helpers: `src/web/src/app/platform/state/async-state.spec.ts` → `src/web/src/app/platform/state/async-state.ts` (idle/loading/loaded/error; paged accumulation for load-more)
 - [X] T011 [P] Test-first RFC 9457 problem mapper (400 field-error map, 401/403/404/409/5xx/network → plain-language `UiProblem`, never raw text): `src/web/src/app/platform/http/problem.spec.ts` → `src/web/src/app/platform/http/problem.ts`
 - [X] T012 Test-first session store (signals + `sessionStorage` persist/restore/clear; startup revalidation via current-user endpoint; token never serialized into URLs or logs): `src/web/src/app/platform/auth/session-store.spec.ts` → `src/web/src/app/platform/auth/session-store.ts`
@@ -262,5 +262,5 @@ Task: "Projects overview in src/web/src/app/features/projects/"
 
 - [P] = different files, no incomplete dependencies
 - Verify each spec fails for the expected reason before implementing (Principle IV)
-- Generated `src/app/api/` is regenerated only via `npm run generate:api` — never edited
+- Generated `src/app/platform/api/generated/` is regenerated only via `npm run generate:api` — never edited
 - Any UI affordance not present in `contracts/api-consumption.md` is a scope violation (FR-033)

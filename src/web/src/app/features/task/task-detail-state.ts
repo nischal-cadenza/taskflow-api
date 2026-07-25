@@ -1,16 +1,16 @@
 import { Injectable, inject, signal } from '@angular/core';
 
-import { Api } from '../../api/api';
-import { apiV1TasksTaskIdActivityGet } from '../../api/fn/activity/api-v-1-tasks-task-id-activity-get';
-import { apiV1CommentsCommentIdDelete } from '../../api/fn/comments/api-v-1-comments-comment-id-delete';
-import { apiV1CommentsCommentIdPatch } from '../../api/fn/comments/api-v-1-comments-comment-id-patch';
-import { apiV1TasksTaskIdCommentsGet } from '../../api/fn/comments/api-v-1-tasks-task-id-comments-get';
-import { apiV1TasksTaskIdCommentsPost } from '../../api/fn/comments/api-v-1-tasks-task-id-comments-post';
-import { apiV1TasksTaskIdGet } from '../../api/fn/tasks/api-v-1-tasks-task-id-get';
-import type { ActivityDto } from '../../api/models/activity-dto';
-import type { CommentDto } from '../../api/models/comment-dto';
-import type { TaskDto } from '../../api/models/task-dto';
-import type { TaskItemStatus } from '../../api/models/task-item-status';
+import { Api } from '../../platform/api/generated/api';
+import { apiV1TasksTaskIdActivityGet } from '../../platform/api/generated/fn/activity/api-v-1-tasks-task-id-activity-get';
+import { apiV1CommentsCommentIdDelete } from '../../platform/api/generated/fn/comments/api-v-1-comments-comment-id-delete';
+import { apiV1CommentsCommentIdPatch } from '../../platform/api/generated/fn/comments/api-v-1-comments-comment-id-patch';
+import { apiV1TasksTaskIdCommentsGet } from '../../platform/api/generated/fn/comments/api-v-1-tasks-task-id-comments-get';
+import { apiV1TasksTaskIdCommentsPost } from '../../platform/api/generated/fn/comments/api-v-1-tasks-task-id-comments-post';
+import { apiV1TasksTaskIdGet } from '../../platform/api/generated/fn/tasks/api-v-1-tasks-task-id-get';
+import type { ActivityDto } from '../../platform/api/generated/models/activity-dto';
+import type { CommentDto } from '../../platform/api/generated/models/comment-dto';
+import type { TaskDto } from '../../platform/api/generated/models/task-dto';
+import type { TaskItemStatus } from '../../platform/api/generated/models/task-item-status';
 import { toUiProblem } from '../../platform/http/problem';
 import {
   errored,

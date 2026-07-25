@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideApiConfiguration } from '../../api/api-configuration';
+import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
 import { activityEntry, comment, paged, settle } from '../../testing/fixtures';
 import { Activity } from './activity';
 import { TaskDetailState } from './task-detail-state';

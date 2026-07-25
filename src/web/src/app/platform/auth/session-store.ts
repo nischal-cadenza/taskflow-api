@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import type { AuthResponse } from '../../api/models/auth-response';
+import type { AuthResponse } from '../api/generated/models/auth-response';
 
 export const SESSION_STORAGE_KEY = 'taskflow.session';
 

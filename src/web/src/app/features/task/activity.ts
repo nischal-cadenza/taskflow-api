@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
-import type { ActivityDto } from '../../api/models/activity-dto';
+import type { ActivityDto } from '../../platform/api/generated/models/activity-dto';
 import { hasMore } from '../../platform/state/async-state';
 import { ButtonDirective } from '../../shared/ui/button';
 import { SkeletonComponent } from '../../shared/ui/skeleton';

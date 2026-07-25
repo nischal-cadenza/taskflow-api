@@ -2,8 +2,8 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import type { TaskDto } from '../../api/models/task-dto';
-import type { TaskItemStatus } from '../../api/models/task-item-status';
+import type { TaskDto } from '../../platform/api/generated/models/task-dto';
+import type { TaskItemStatus } from '../../platform/api/generated/models/task-item-status';
 import { BadgeComponent } from '../../shared/ui/badge';
 import { PRIORITY_TONE } from './tones';
 import { BOARD_STATUSES } from './workspace-state';

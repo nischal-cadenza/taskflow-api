@@ -2,7 +2,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
 
-import { provideApiConfiguration } from './api/api-configuration';
+import { provideApiConfiguration } from './platform/api/generated/api-configuration';
 import { routes } from './app.routes';
 import { authInterceptor } from './platform/auth/auth.interceptor';
 

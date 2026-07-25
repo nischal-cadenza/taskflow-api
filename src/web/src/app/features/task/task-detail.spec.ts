@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { provideApiConfiguration } from '../../api/api-configuration';
+import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
 import { activityEntry, comment, label, paged, settle, task } from '../../testing/fixtures';
 import { TaskDetail } from './task-detail';
 
