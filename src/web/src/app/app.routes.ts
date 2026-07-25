@@ -12,7 +12,7 @@ export const routes: Routes = [
   {
     path: 'sign-in',
     canActivate: [redirectIfAuthenticated],
-    loadComponent: () => import('./features/sign-in/sign-in').then((m) => m.SignIn),
+    loadComponent: () => import('./features/auth/sign-in').then((m) => m.SignIn),
   },
   {
     path: 'projects',

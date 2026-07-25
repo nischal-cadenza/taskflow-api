@@ -127,7 +127,7 @@ src/web/                         # Angular 22 workspace (this feature; backend u
 │       │   ├── http/            # problem-details error mapping (RFC 9457 → UI states)
 │       │   └── state/           # AsyncState<T> helpers
 │       ├── features/
-│       │   ├── sign-in/
+│       │   ├── auth/
 │       │   ├── projects/        # overview list
 │       │   ├── workspace/       # board (columns, cards, drag), list view, filter bar,
 │       │   │                    #   view toggle, per-column paging

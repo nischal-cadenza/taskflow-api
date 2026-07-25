@@ -67,7 +67,7 @@
 
 ### Tests for User Story 1 (MANDATORY — write first, observe failing) ⚠️
 
-- [X] T019 [P] [US1] Failing specs for sign-in page (required fields, wrong-credentials message reveals nothing else, redirect-if-authenticated, return-address continuation): `src/web/src/app/features/sign-in/sign-in.spec.ts`
+- [X] T019 [P] [US1] Failing specs for sign-in page (required fields, wrong-credentials message reveals nothing else, redirect-if-authenticated, return-address continuation): `src/web/src/app/features/auth/sign-in.spec.ts`
 - [X] T020 [P] [US1] Failing specs for projects overview (loading/empty/error triad, card shows name/description/owner, open navigates): `src/web/src/app/features/projects/projects.spec.ts`
 - [X] T021 [P] [US1] Failing specs for workspace state service (one status-filtered query per column, truthful `totalCount` per column, project header load, view preference persisted to `sessionStorage` — restored after reload within the session, cleared on sign-out): `src/web/src/app/features/workspace/workspace-state.spec.ts`
 - [X] T022 [P] [US1] Failing specs for board view (exactly four columns with counts; card facts: title, priority, due date + overdue badge, assignee/unassigned, labels with +N overflow; swipeable single-column mode at narrow viewport with current-column indicator): `src/web/src/app/features/workspace/board.spec.ts`
@@ -75,7 +75,7 @@
 
 ### Implementation for User Story 1
 
-- [X] T024 [US1] Sign-in page (typed reactive form → generated auth service, store session, navigate to `/projects` or return address): `src/web/src/app/features/sign-in/sign-in.ts` + `sign-in.html`
+- [X] T024 [US1] Sign-in page (typed reactive form → generated auth service, store session, navigate to `/projects` or return address): `src/web/src/app/features/auth/sign-in.ts` + `sign-in.html`
 - [X] T025 [US1] Projects overview page + state (paged projects query, cards, open project): `src/web/src/app/features/projects/projects.ts` + `projects-state.ts`
 - [X] T026 [US1] Workspace state service (per-column queries via generated client, project header, view preference signal): `src/web/src/app/features/workspace/workspace-state.ts`
 - [X] T027 [US1] Board view + task card component (columns, truthful counts, card facts, overflow handling): `src/web/src/app/features/workspace/board.ts` + `task-card.ts`
@@ -174,13 +174,13 @@
 
 ### Tests for User Story 5 (MANDATORY — write first, observe failing) ⚠️
 
-- [X] T062 [P] [US5] Failing specs for the expired-session flow (mid-action rejection → session cleared + notice on sign-in + return to prior screen; no stale data rendered) extending `src/web/src/app/platform/auth/auth.interceptor.spec.ts` and `src/web/src/app/features/sign-in/sign-in.spec.ts`
+- [X] T062 [P] [US5] Failing specs for the expired-session flow (mid-action rejection → session cleared + notice on sign-in + return to prior screen; no stale data rendered) extending `src/web/src/app/platform/auth/auth.interceptor.spec.ts` and `src/web/src/app/features/auth/sign-in.spec.ts`
 - [X] T063 [P] [US5] Failing specs for error surfaces (retry action on every data-load failure; failed saves retain form input; refusals leave screens usable) extending `projects.spec.ts`, `workspace-state.spec.ts`, `task-detail-state.spec.ts`, `task-form.spec.ts`
 - [X] T064 [P] [US5] Failing specs for the state triad (loading skeletons per screen; designed empty states: no projects, empty column, filtered-empty vs error distinction, no comments, no history) extending the respective feature specs
 
 ### Implementation for User Story 5
 
-- [X] T065 [US5] Session-expired notice + return-to-place polish on sign-in; audit that no token or credential ever appears in addresses or logs: `src/web/src/app/features/sign-in/sign-in.ts` + `src/web/src/app/platform/auth/session-store.ts`
+- [X] T065 [US5] Session-expired notice + return-to-place polish on sign-in; audit that no token or credential ever appears in addresses or logs: `src/web/src/app/features/auth/sign-in.ts` + `src/web/src/app/platform/auth/session-store.ts`
 - [X] T066 [US5] Retry affordances and failed-save input retention across all surfaces: `projects.ts`, `workspace-state.ts`, `board.ts`, `list.ts`, `task-detail.ts`, `comments.ts`, `task-form.ts`
 - [X] T067 [US5] Loading skeletons + designed empty states for every data-bearing screen (FR-029 triad complete, raw technical text nowhere): feature templates + `src/web/src/app/shared/ui/empty-state.ts` usage
 - [X] T068 [US5] E2E resilience journey + browser evidence (forced expiry → return-to-place; unknown/foreign task address → not-available; API stopped → error state → retry after restart succeeds; failed save retains input; mid-session reload restores signed-in view): `src/web/e2e/us5-resilience.spec.ts`
@@ -229,14 +229,14 @@ increment per the spec's independent-test criteria.
 
 ```bash
 # Write all US1 failing specs together (before any implementation):
-Task: "Failing specs for sign-in page in src/web/src/app/features/sign-in/sign-in.spec.ts"
+Task: "Failing specs for sign-in page in src/web/src/app/features/auth/sign-in.spec.ts"
 Task: "Failing specs for projects overview in src/web/src/app/features/projects/projects.spec.ts"
 Task: "Failing specs for workspace state in src/web/src/app/features/workspace/workspace-state.spec.ts"
 Task: "Failing specs for board view in src/web/src/app/features/workspace/board.spec.ts"
 Task: "Failing specs for list view + toggle in src/web/src/app/features/workspace/list.spec.ts"
 
 # Then implement, parallel where files differ:
-Task: "Sign-in page in src/web/src/app/features/sign-in/"
+Task: "Sign-in page in src/web/src/app/features/auth/"
 Task: "Projects overview in src/web/src/app/features/projects/"
 ```
 
