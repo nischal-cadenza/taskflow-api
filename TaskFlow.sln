@@ -17,9 +17,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.Infrastructure", "
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.UnitTests", "tests\TaskFlow.UnitTests\TaskFlow.UnitTests.csproj", "{6CAFB830-2023-4168-9C05-BE56C6E20093}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.UnitTests", "tests\backend\TaskFlow.UnitTests\TaskFlow.UnitTests.csproj", "{6CAFB830-2023-4168-9C05-BE56C6E20093}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.IntegrationTests", "tests\TaskFlow.IntegrationTests\TaskFlow.IntegrationTests.csproj", "{0BA385C6-499D-4388-AE0D-1D842019C639}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskFlow.IntegrationTests", "tests\backend\TaskFlow.IntegrationTests\TaskFlow.IntegrationTests.csproj", "{0BA385C6-499D-4388-AE0D-1D842019C639}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

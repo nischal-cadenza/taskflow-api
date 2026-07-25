@@ -89,9 +89,9 @@ regeneration workflow: [src/web/README.md](src/web/README.md) · full run/test g
 ## Tests
 
 ```bash
-dotnet test tests/TaskFlow.UnitTests          # pure logic — no Docker needed
-dotnet test tests/TaskFlow.IntegrationTests   # real PostgreSQL 17 via Testcontainers
-dotnet test tests/TaskFlow.IntegrationTests --filter "Category=Smoke"   # demo journey only
+dotnet test tests/backend/TaskFlow.UnitTests          # pure logic — no Docker needed
+dotnet test tests/backend/TaskFlow.IntegrationTests   # real PostgreSQL 17 via Testcontainers
+dotnet test tests/backend/TaskFlow.IntegrationTests --filter "Category=Smoke"   # demo journey only
 
 # Everything, exactly as CI runs it:
 dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test
@@ -143,7 +143,7 @@ anyone who clones it.
 ```text
 src/backend/TaskFlow.{Api,Application,Domain,Infrastructure}
 src/web/                  # Angular 22 web client (feature 002) — see src/web/README.md
-tests/TaskFlow.{UnitTests,IntegrationTests}
+tests/backend/TaskFlow.{UnitTests,IntegrationTests}
 docs/                     # ARCHITECTURE.md · INTERVIEW_GUIDE.md · adr/
 specs/                    # spec-kit artifacts: spec, plan, research, tasks
 ```

@@ -44,13 +44,13 @@ Open Swagger UI at the launch URL (`/swagger`). Health: `GET /health`.
 
 ```bash
 # Unit tests (no Docker needed)
-dotnet test tests/TaskFlow.UnitTests
+dotnet test tests/backend/TaskFlow.UnitTests
 
 # Integration tests — real PostgreSQL 17 via Testcontainers (Docker required)
-dotnet test tests/TaskFlow.IntegrationTests
+dotnet test tests/backend/TaskFlow.IntegrationTests
 
 # Endpoint smoke subset only
-dotnet test tests/TaskFlow.IntegrationTests --filter "Category=Smoke"
+dotnet test tests/backend/TaskFlow.IntegrationTests --filter "Category=Smoke"
 
 # Everything, as CI runs it
 dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test

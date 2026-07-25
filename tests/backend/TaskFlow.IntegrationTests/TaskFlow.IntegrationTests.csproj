@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\backend\TaskFlow.Api\TaskFlow.Api.csproj" />
-    <ProjectReference Include="..\..\src\backend\TaskFlow.Application\TaskFlow.Application.csproj" />
-    <ProjectReference Include="..\..\src\backend\TaskFlow.Domain\TaskFlow.Domain.csproj" />
-    <ProjectReference Include="..\..\src\backend\TaskFlow.Infrastructure\TaskFlow.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\backend\TaskFlow.Api\TaskFlow.Api.csproj" />
+    <ProjectReference Include="..\..\..\src\backend\TaskFlow.Application\TaskFlow.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\backend\TaskFlow.Domain\TaskFlow.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\backend\TaskFlow.Infrastructure\TaskFlow.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

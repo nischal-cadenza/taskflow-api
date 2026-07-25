@@ -62,7 +62,7 @@ Auto-managed by the spec-kit workflow (manually maintained: this scaffold has no
   deps: Api → Application+Infrastructure; Infrastructure → Application;
   Application → Domain. Only two custom interfaces: `ITaskFlowDbContext`,
   `IJwtTokenService`.
-- `tests/TaskFlow.{UnitTests,IntegrationTests}` · `src/web` — Angular 22 client
+- `tests/backend/TaskFlow.{UnitTests,IntegrationTests}` · `src/web` — Angular 22 client
   (feature 002; unit specs co-located, e2e in `src/web/e2e`)
 - `docs/` (ARCHITECTURE.md Mermaid, INTERVIEW_GUIDE.md, adr/) · `docker-compose.yml`
   (postgres only) · `.github/workflows/ci.yml`
@@ -72,8 +72,8 @@ Auto-managed by the spec-kit workflow (manually maintained: this scaffold has no
 ```bash
 docker compose up -d                                   # PostgreSQL 17
 dotnet run --project src/backend/TaskFlow.Api          # dev: auto-migrate + seed-if-empty
-dotnet test tests/TaskFlow.UnitTests                   # fast loop
-dotnet test tests/TaskFlow.IntegrationTests            # real PG (Docker)
+dotnet test tests/backend/TaskFlow.UnitTests                   # fast loop
+dotnet test tests/backend/TaskFlow.IntegrationTests            # real PG (Docker)
 dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test  # CI parity
 cd src/web && npm start                                # dev client :4200 (proxy → :5153)
 cd src/web && npm run lint && npm run format:check && npm run build && npm test  # frontend CI parity
