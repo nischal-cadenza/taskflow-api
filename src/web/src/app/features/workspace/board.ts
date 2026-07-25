@@ -7,7 +7,7 @@ import type { TaskItemStatus } from '../../api/models/task-item-status';
 import { BadgeComponent } from '../../shared/ui/badge';
 import { ButtonDirective } from '../../shared/ui/button';
 import { SkeletonComponent } from '../../shared/ui/skeleton';
-import { hasMore } from '../../core/state/async-state';
+import { hasMore } from '../../platform/state/async-state';
 import { TaskCard } from './task-card';
 import { WorkspaceState } from './workspace-state';
 

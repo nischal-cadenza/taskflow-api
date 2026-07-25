@@ -4,7 +4,7 @@ import { provideRouter, withComponentInputBinding, withRouterConfig } from '@ang
 
 import { provideApiConfiguration } from './api/api-configuration';
 import { routes } from './app.routes';
-import { authInterceptor } from './core/auth/auth.interceptor';
+import { authInterceptor } from './platform/auth/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [

@@ -2,8 +2,8 @@ import { DatePipe } from '@angular/common';
 import { Component, inject, input, signal } from '@angular/core';
 
 import type { CommentDto } from '../../api/models/comment-dto';
-import { SessionStore } from '../../core/auth/session-store';
-import { hasMore } from '../../core/state/async-state';
+import { SessionStore } from '../../platform/auth/session-store';
+import { hasMore } from '../../platform/state/async-state';
 import { ButtonDirective } from '../../shared/ui/button';
 import { AppDialog } from '../../shared/ui/dialog';
 import { SkeletonComponent } from '../../shared/ui/skeleton';

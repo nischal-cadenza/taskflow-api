@@ -42,7 +42,7 @@ refresh endpoint — signing in again is the only recovery).
 
 ## Layout
 
-- `src/app/core/` — session store, auth interceptor + guards, RFC 9457 problem mapper,
+- `src/app/platform/` — session store, auth interceptor + guards, RFC 9457 problem mapper,
   AsyncState/PagedState helpers
 - `src/app/api/` — generated client (see above)
 - `src/app/shared/ui/` — token-styled primitives (button, badge, skeleton, empty

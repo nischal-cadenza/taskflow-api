@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideApiConfiguration } from '../../api/api-configuration';
 import { Router, provideRouter } from '@angular/router';
-import { SessionStore } from '../../core/auth/session-store';
+import { SessionStore } from '../../platform/auth/session-store';
 import { demoAuth, settle } from '../../testing/fixtures';
 import { SignIn } from './sign-in';
 

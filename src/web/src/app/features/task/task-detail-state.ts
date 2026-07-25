@@ -11,7 +11,7 @@ import type { ActivityDto } from '../../api/models/activity-dto';
 import type { CommentDto } from '../../api/models/comment-dto';
 import type { TaskDto } from '../../api/models/task-dto';
 import type { TaskItemStatus } from '../../api/models/task-item-status';
-import { toUiProblem } from '../../core/http/problem';
+import { toUiProblem } from '../../platform/http/problem';
 import {
   errored,
   idle,
@@ -24,7 +24,7 @@ import {
   type AsyncState,
   type PagedState,
   type UiProblem,
-} from '../../core/state/async-state';
+} from '../../platform/state/async-state';
 
 const PAGE_SIZE = 20;
 

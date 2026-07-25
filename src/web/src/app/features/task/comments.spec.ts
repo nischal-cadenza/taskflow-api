@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideApiConfiguration } from '../../api/api-configuration';
-import { SessionStore } from '../../core/auth/session-store';
+import { SessionStore } from '../../platform/auth/session-store';
 import { demoAuth, comment, paged, settle } from '../../testing/fixtures';
 import { Comments } from './comments';
 import { TaskDetailState } from './task-detail-state';

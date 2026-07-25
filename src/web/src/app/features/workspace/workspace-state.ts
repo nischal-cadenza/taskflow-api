@@ -9,7 +9,7 @@ import type { ProjectDto } from '../../api/models/project-dto';
 import type { TaskDto } from '../../api/models/task-dto';
 import type { TaskItemStatus } from '../../api/models/task-item-status';
 import type { TaskPriority } from '../../api/models/task-priority';
-import { toUiProblem } from '../../core/http/problem';
+import { toUiProblem } from '../../platform/http/problem';
 import {
   errored,
   idle,
@@ -21,7 +21,7 @@ import {
   pagedLoading,
   type AsyncState,
   type PagedState,
-} from '../../core/state/async-state';
+} from '../../platform/state/async-state';
 import { ToastService } from '../../shared/ui/toast';
 
 export const BOARD_STATUSES = ['To Do', 'In Progress', 'In Review', 'Done'] as const;

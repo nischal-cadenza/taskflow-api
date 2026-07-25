@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authGuard, redirectIfAuthenticated } from './core/auth/auth.guard';
+import { authGuard, redirectIfAuthenticated } from './platform/auth/auth.guard';
 
 /**
  * Route map per contracts/api-consumption.md. The task-detail child route

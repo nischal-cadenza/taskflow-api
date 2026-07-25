@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
 import type { AuthResponse } from './api/models/auth-response';
-import { SessionStore } from './core/auth/session-store';
+import { SessionStore } from './platform/auth/session-store';
 
 const auth: AuthResponse = {
   accessToken: 'jwt',

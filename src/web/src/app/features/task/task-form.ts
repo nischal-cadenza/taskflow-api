@@ -16,7 +16,7 @@ import type { LabelDto } from '../../api/models/label-dto';
 import type { PatchTaskRequest } from '../../api/models/patch-task-request';
 import type { TaskDto } from '../../api/models/task-dto';
 import type { UserSummaryDto } from '../../api/models/user-summary-dto';
-import { toUiProblem } from '../../core/http/problem';
+import { toUiProblem } from '../../platform/http/problem';
 import { ButtonDirective } from '../../shared/ui/button';
 import { AppDialog } from '../../shared/ui/dialog';
 import { SkeletonComponent } from '../../shared/ui/skeleton';

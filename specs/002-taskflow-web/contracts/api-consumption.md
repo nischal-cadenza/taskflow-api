@@ -61,7 +61,7 @@ after success (FR-002); a `returnUrl` never contains credentials (FR-004).
 | 5xx / network failure | screen-level error state with retry; forms retain input (FR-029, US5-4) |
 
 Raw problem-details text (`title`, `traceId`, stack-free detail) is never shown
-verbatim; mapping lives in one place (`core/http`).
+verbatim; mapping lives in one place (`platform/http`).
 
 ## Deliberately unconsumed endpoints (FR-033 / Out of Scope audit)
 

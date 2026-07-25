@@ -30,7 +30,7 @@ reference only; the generated code in `src/web/src/app/api/` is authoritative.
 
 ## Client-owned state (signals; no persistence beyond noted)
 
-### AuthSession (core/auth)
+### AuthSession (platform/auth)
 
 - **Shape**: `{ accessToken: string, expiresAtUtc: string, user: UserDto }`
 - **Persistence**: `sessionStorage` (survives reload — FR-003; clears with the tab);
@@ -40,7 +40,7 @@ reference only; the generated code in `src/web/src/app/api/` is authoritative.
 - **Lifecycle**: `signed-out → signing-in → active → (rejection) → signed-out(expired,
   returnUrl retained) → signing-in → active`.
 
-### AsyncState\<T\> (core/state)
+### AsyncState\<T\> (platform/state)
 
 - **Shape**: `{ status: 'idle' | 'loading' | 'loaded' | 'error', data?: T,
   problem?: UiProblem }` — the uniform backing for FR-029's loading/empty/error

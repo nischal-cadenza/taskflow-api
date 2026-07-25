@@ -45,11 +45,11 @@
 
 - [X] T008 Capture the backend OpenAPI document to `src/web/openapi/v1.json` (backend running per quickstart) and configure ng-openapi-gen in `src/web/ng-openapi-gen.json` behind the `generate:api` script
 - [X] T009 Generate the committed API client into `src/web/src/app/api/` and verify it compiles strictly (models + services for auth, users, projects, members, tasks, labels, comments, activity)
-- [X] T010 [P] Test-first `AsyncState`/`PagedState` helpers: `src/web/src/app/core/state/async-state.spec.ts` → `src/web/src/app/core/state/async-state.ts` (idle/loading/loaded/error; paged accumulation for load-more)
-- [X] T011 [P] Test-first RFC 9457 problem mapper (400 field-error map, 401/403/404/409/5xx/network → plain-language `UiProblem`, never raw text): `src/web/src/app/core/http/problem.spec.ts` → `src/web/src/app/core/http/problem.ts`
-- [X] T012 Test-first session store (signals + `sessionStorage` persist/restore/clear; startup revalidation via current-user endpoint; token never serialized into URLs or logs): `src/web/src/app/core/auth/session-store.spec.ts` → `src/web/src/app/core/auth/session-store.ts`
-- [X] T013 Test-first auth interceptor (attach bearer to API calls; on 401 clear session and route to `/sign-in` carrying the return address): `src/web/src/app/core/auth/auth.interceptor.spec.ts` → `src/web/src/app/core/auth/auth.interceptor.ts`
-- [X] T014 [P] Test-first route guards (`authGuard` for protected routes, `redirectIfAuthenticated` for `/sign-in`): `src/web/src/app/core/auth/auth.guard.spec.ts` → `src/web/src/app/core/auth/auth.guard.ts`
+- [X] T010 [P] Test-first `AsyncState`/`PagedState` helpers: `src/web/src/app/platform/state/async-state.spec.ts` → `src/web/src/app/platform/state/async-state.ts` (idle/loading/loaded/error; paged accumulation for load-more)
+- [X] T011 [P] Test-first RFC 9457 problem mapper (400 field-error map, 401/403/404/409/5xx/network → plain-language `UiProblem`, never raw text): `src/web/src/app/platform/http/problem.spec.ts` → `src/web/src/app/platform/http/problem.ts`
+- [X] T012 Test-first session store (signals + `sessionStorage` persist/restore/clear; startup revalidation via current-user endpoint; token never serialized into URLs or logs): `src/web/src/app/platform/auth/session-store.spec.ts` → `src/web/src/app/platform/auth/session-store.ts`
+- [X] T013 Test-first auth interceptor (attach bearer to API calls; on 401 clear session and route to `/sign-in` carrying the return address): `src/web/src/app/platform/auth/auth.interceptor.spec.ts` → `src/web/src/app/platform/auth/auth.interceptor.ts`
+- [X] T014 [P] Test-first route guards (`authGuard` for protected routes, `redirectIfAuthenticated` for `/sign-in`): `src/web/src/app/platform/auth/auth.guard.spec.ts` → `src/web/src/app/platform/auth/auth.guard.ts`
 - [X] T015 App shell, config, and routes: `src/web/src/app/app.config.ts` (zoneless, router, `withInterceptors`), `src/web/src/app/app.routes.ts` (`/sign-in`, `/projects`, `/projects/:projectId`, `/projects/:projectId/tasks/:taskId`, `**` → not-available; lazy features), `src/web/src/app/app.ts` shell (skip link, header with signed-in name + always-reachable sign-out, `main` landmark) with `src/web/src/app/app.spec.ts`
 - [X] T016 [P] Test-first shared primitives (token-styled, visible focus states): button, badge, skeleton, empty-state in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
 - [X] T017 [P] Test-first overlay primitives: CDK Dialog shell (focus trap, Escape, labelled-by) + confirm dialog + toast/announcer service (CDK `LiveAnnouncer`) in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
@@ -174,13 +174,13 @@
 
 ### Tests for User Story 5 (MANDATORY — write first, observe failing) ⚠️
 
-- [X] T062 [P] [US5] Failing specs for the expired-session flow (mid-action rejection → session cleared + notice on sign-in + return to prior screen; no stale data rendered) extending `src/web/src/app/core/auth/auth.interceptor.spec.ts` and `src/web/src/app/features/sign-in/sign-in.spec.ts`
+- [X] T062 [P] [US5] Failing specs for the expired-session flow (mid-action rejection → session cleared + notice on sign-in + return to prior screen; no stale data rendered) extending `src/web/src/app/platform/auth/auth.interceptor.spec.ts` and `src/web/src/app/features/sign-in/sign-in.spec.ts`
 - [X] T063 [P] [US5] Failing specs for error surfaces (retry action on every data-load failure; failed saves retain form input; refusals leave screens usable) extending `projects.spec.ts`, `workspace-state.spec.ts`, `task-detail-state.spec.ts`, `task-form.spec.ts`
 - [X] T064 [P] [US5] Failing specs for the state triad (loading skeletons per screen; designed empty states: no projects, empty column, filtered-empty vs error distinction, no comments, no history) extending the respective feature specs
 
 ### Implementation for User Story 5
 
-- [X] T065 [US5] Session-expired notice + return-to-place polish on sign-in; audit that no token or credential ever appears in addresses or logs: `src/web/src/app/features/sign-in/sign-in.ts` + `src/web/src/app/core/auth/session-store.ts`
+- [X] T065 [US5] Session-expired notice + return-to-place polish on sign-in; audit that no token or credential ever appears in addresses or logs: `src/web/src/app/features/sign-in/sign-in.ts` + `src/web/src/app/platform/auth/session-store.ts`
 - [X] T066 [US5] Retry affordances and failed-save input retention across all surfaces: `projects.ts`, `workspace-state.ts`, `board.ts`, `list.ts`, `task-detail.ts`, `comments.ts`, `task-form.ts`
 - [X] T067 [US5] Loading skeletons + designed empty states for every data-bearing screen (FR-029 triad complete, raw technical text nowhere): feature templates + `src/web/src/app/shared/ui/empty-state.ts` usage
 - [X] T068 [US5] E2E resilience journey + browser evidence (forced expiry → return-to-place; unknown/foreign task address → not-available; API stopped → error state → retry after restart succeeds; failed save retains input; mid-session reload restores signed-in view): `src/web/e2e/us5-resilience.spec.ts`

@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import type { TaskDto } from '../../api/models/task-dto';
 import type { TaskItemStatus } from '../../api/models/task-item-status';
-import { hasMore } from '../../core/state/async-state';
+import { hasMore } from '../../platform/state/async-state';
 import { BadgeComponent } from '../../shared/ui/badge';
 import { ButtonDirective } from '../../shared/ui/button';
 import { EmptyStateComponent } from '../../shared/ui/empty-state';

@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 
-import { SessionStore } from './core/auth/session-store';
+import { SessionStore } from './platform/auth/session-store';
 import { ButtonDirective } from './shared/ui/button';
 import { ToastOutletComponent } from './shared/ui/toast';
 

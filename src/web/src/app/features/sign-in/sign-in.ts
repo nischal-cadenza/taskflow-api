@@ -4,8 +4,8 @@ import { Router } from '@angular/router';
 
 import { Api } from '../../api/api';
 import { apiV1AuthLoginPost } from '../../api/fn/auth/api-v-1-auth-login-post';
-import { SessionStore } from '../../core/auth/session-store';
-import { toUiProblem } from '../../core/http/problem';
+import { SessionStore } from '../../platform/auth/session-store';
+import { toUiProblem } from '../../platform/http/problem';
 import { ButtonDirective } from '../../shared/ui/button';
 
 @Component({
