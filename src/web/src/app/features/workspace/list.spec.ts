@@ -81,4 +81,45 @@ describe('List view', () => {
     expect(boardButton.getAttribute('aria-pressed')).toBe('false');
     expect(sessionStorage.getItem(VIEW_STORAGE_KEY)).toBe('list');
   });
+
+  it('sorts by due date ascending via the header control, null due dates last (server-side)', async () => {
+    const state = TestBed.inject(WorkspaceState);
+    state.currentProjectId = 'project-1';
+    void state.loadList();
+    await settle();
+    controller
+      .expectOne(
+        (r) => r.url === '/api/v1/projects/project-1/tasks' && r.params.get('Status') === null,
+      )
+      .flush(pagedTasks([task({ id: 't1' })]));
+    await settle();
+
+    const fixture = TestBed.createComponent(List);
+    await fixture.whenStable();
+
+    const dueHeader = fixture.nativeElement.querySelector(
+      'button[data-testid="sort-dueDate"]',
+    ) as HTMLButtonElement;
+    expect(dueHeader).not.toBeNull();
+    dueHeader.click();
+    await settle();
+
+    const sorted = controller.expectOne(
+      (r) => r.url === '/api/v1/projects/project-1/tasks' && r.params.get('SortBy') === 'dueDate',
+    );
+    expect(sorted.request.params.get('SortDir')).toBe('asc');
+    sorted.flush(
+      pagedTasks([
+        task({ id: 'near', dueDate: '2026-07-25' }),
+        task({ id: 'far', dueDate: '2026-09-01' }),
+      ]),
+    );
+    await settle();
+    await fixture.whenStable();
+
+    const rows = fixture.nativeElement.querySelectorAll('[data-testid="list-row"]');
+    expect(rows).toHaveLength(2);
+    expect(state.sort().by).toBe('dueDate');
+    expect(state.sort().dir).toBe('asc');
+  });
 });

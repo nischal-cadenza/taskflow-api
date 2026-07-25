@@ -1,10 +1,12 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import type { TaskDto } from '../../api/models/task-dto';
+import type { TaskItemStatus } from '../../api/models/task-item-status';
 import { BadgeComponent } from '../../shared/ui/badge';
 import { PRIORITY_TONE } from './tones';
+import { BOARD_STATUSES } from './workspace-state';
 
 const VISIBLE_LABELS = 3;
 
@@ -12,12 +14,33 @@ const VISIBLE_LABELS = 3;
   selector: 'app-task-card',
   imports: [DatePipe, RouterLink, BadgeComponent],
   template: `
-    <a
+    <article
       data-testid="task-card"
-      [routerLink]="['/projects', task().projectId, 'tasks', task().id]"
-      class="block rounded-card border border-line bg-surface p-3 shadow-raise transition-shadow hover:shadow-pop"
+      class="rounded-card border border-line bg-surface p-3 shadow-raise transition-shadow hover:shadow-pop"
     >
-      <h3 class="line-clamp-2 text-sm font-medium text-ink">{{ task().title }}</h3>
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="line-clamp-2 text-sm font-medium">
+          <a
+            [routerLink]="['/projects', task().projectId, 'tasks', task().id]"
+            class="text-ink hover:text-accent-strong"
+          >
+            {{ task().title }}
+          </a>
+        </h3>
+        <label class="shrink-0">
+          <span class="sr-only">Move "{{ task().title }}" to status</span>
+          <select
+            data-testid="status-menu"
+            [attr.aria-label]="'Move &quot;' + task().title + '&quot; to status'"
+            class="h-6 max-w-24 cursor-pointer rounded-ctl border border-line bg-surface text-[11px] text-ink-muted"
+            (change)="onMenuChange($event)"
+          >
+            @for (status of statuses; track status) {
+              <option [value]="status" [selected]="status === task().status">{{ status }}</option>
+            }
+          </select>
+        </label>
+      </div>
 
       <div class="mt-2 flex flex-wrap items-center gap-1.5">
         <app-badge [tone]="priorityTone()">{{ task().priority }}</app-badge>
@@ -62,12 +85,14 @@ const VISIBLE_LABELS = 3;
           Unassigned
         }
       </p>
-    </a>
+    </article>
   `,
 })
 export class TaskCard {
   readonly task = input.required<TaskDto>();
+  readonly moved = output<TaskItemStatus>();
 
+  protected readonly statuses = BOARD_STATUSES;
   protected readonly priorityTone = computed(() => PRIORITY_TONE[this.task().priority]);
   protected readonly visibleLabels = computed(() => this.task().labels.slice(0, VISIBLE_LABELS));
   protected readonly extraLabels = computed(() =>
@@ -81,4 +106,9 @@ export class TaskCard {
       .map((part) => part[0]?.toUpperCase())
       .join(''),
   );
+
+  protected onMenuChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value as TaskItemStatus;
+    if (value !== this.task().status) this.moved.emit(value);
+  }
 }

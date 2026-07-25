@@ -95,22 +95,22 @@
 
 ### Tests for User Story 2 (MANDATORY — write first, observe failing) ⚠️
 
-- [ ] T031 [P] [US2] Failing specs for filter model → query-param mapping (one value per dimension: status, priority, assignee, label, due range, overdue; combinable with search; defaults createdAt/desc): `src/web/src/app/features/workspace/filters.spec.ts`
-- [ ] T032 [P] [US2] Failing specs for filter bar UI (active-filter chips, individual remove, clear-all, member/label pickers fed from project data): `src/web/src/app/features/workspace/filter-bar.spec.ts`
-- [ ] T033 [P] [US2] Failing specs for search + filtered-empty state (case-insensitive term, visible result count, designed no-match state with clear action distinct from error) extending `src/web/src/app/features/workspace/workspace-state.spec.ts`
-- [ ] T034 [P] [US2] Failing specs for status moves (optimistic move, rollback + plain-language retry on failure, keyboard move menu asserted from both a board card and a list row, board collapse to matching column under status filter with one-step clear): `src/web/src/app/features/workspace/status-move.spec.ts`
-- [ ] T035 [P] [US2] Failing specs for list sorting (createdAt default newest, dueDate asc puts null-due last, priority, title) extending `src/web/src/app/features/workspace/list.spec.ts`
+- [X] T031 [P] [US2] Failing specs for filter model → query-param mapping (one value per dimension: status, priority, assignee, label, due range, overdue; combinable with search; defaults createdAt/desc): `src/web/src/app/features/workspace/filters.spec.ts`
+- [X] T032 [P] [US2] Failing specs for filter bar UI (active-filter chips, individual remove, clear-all, member/label pickers fed from project data): `src/web/src/app/features/workspace/filter-bar.spec.ts`
+- [X] T033 [P] [US2] Failing specs for search + filtered-empty state (case-insensitive term, visible result count, designed no-match state with clear action distinct from error) extending `src/web/src/app/features/workspace/workspace-state.spec.ts`
+- [X] T034 [P] [US2] Failing specs for status moves (optimistic move, rollback + plain-language retry on failure, keyboard move menu asserted from both a board card and a list row, board collapse to matching column under status filter with one-step clear): `src/web/src/app/features/workspace/status-move.spec.ts`
+- [X] T035 [P] [US2] Failing specs for list sorting (createdAt default newest, dueDate asc puts null-due last, priority, title) extending `src/web/src/app/features/workspace/list.spec.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T036 [US2] Filter state + query mapping driving board columns and list from one `WorkspaceFilters` signal: `src/web/src/app/features/workspace/workspace-state.ts`
-- [ ] T037 [US2] Filter bar + search components (chips, clear-all, pickers; members/labels loaded via generated client): `src/web/src/app/features/workspace/filter-bar.ts`
-- [ ] T038 [US2] Board collapse to the matching column while a status filter is active (visible cue + one-step clear): `src/web/src/app/features/workspace/board.ts`
-- [ ] T039 [US2] CDK drag-drop between columns + keyboard status-move control + `LiveAnnouncer` move announcements: `src/web/src/app/features/workspace/board.ts`, `task-card.ts`, `status-menu.ts`
-- [ ] T040 [US2] Optimistic single-field status update with rollback and retry toast: `src/web/src/app/features/workspace/workspace-state.ts`
-- [ ] T041 [US2] List sorting controls bound to sortBy/sortDir: `src/web/src/app/features/workspace/list.ts`
-- [ ] T042 [US2] Truthful-count load-more: per-column on the board, pagination on the list (`totalCount`-driven): `workspace-state.ts`, `board.ts`, `list.ts`
-- [ ] T043 [US2] E2E journey + browser evidence (search → stacked filters → filtered-empty + clear → drag To Do→In Review persists after reload → keyboard-only move): `src/web/e2e/us2-triage.spec.ts`
+- [X] T036 [US2] Filter state + query mapping driving board columns and list from one `WorkspaceFilters` signal: `src/web/src/app/features/workspace/workspace-state.ts`
+- [X] T037 [US2] Filter bar + search components (chips, clear-all, pickers; members/labels loaded via generated client): `src/web/src/app/features/workspace/filter-bar.ts`
+- [X] T038 [US2] Board collapse to the matching column while a status filter is active (visible cue + one-step clear): `src/web/src/app/features/workspace/board.ts`
+- [X] T039 [US2] CDK drag-drop between columns + keyboard status-move control + `LiveAnnouncer` move announcements: `src/web/src/app/features/workspace/board.ts`, `task-card.ts`, `status-menu.ts`
+- [X] T040 [US2] Optimistic single-field status update with rollback and retry toast: `src/web/src/app/features/workspace/workspace-state.ts`
+- [X] T041 [US2] List sorting controls bound to sortBy/sortDir: `src/web/src/app/features/workspace/list.ts`
+- [X] T042 [US2] Truthful-count load-more: per-column on the board, pagination on the list (`totalCount`-driven): `workspace-state.ts`, `board.ts`, `list.ts`
+- [X] T043 [US2] E2E journey + browser evidence (search → stacked filters → filtered-empty + clear → drag To Do→In Review persists after reload → keyboard-only move): `src/web/e2e/us2-triage.spec.ts`
 
 **Checkpoint**: Board triage loop complete — the demo's visual core works end to end
 

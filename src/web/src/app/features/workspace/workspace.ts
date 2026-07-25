@@ -4,14 +4,15 @@ import { RouterOutlet } from '@angular/router';
 import { ButtonDirective } from '../../shared/ui/button';
 import { SkeletonComponent } from '../../shared/ui/skeleton';
 import { Board } from './board';
+import { FilterBar } from './filter-bar';
 import { List } from './list';
 import { ViewToggle } from './view-toggle';
 import { WorkspaceState } from './workspace-state';
 
-/** Project workspace page: header, view toggle, board/list, detail outlet. */
+/** Project workspace page: header, filter bar, view toggle, board/list, detail outlet. */
 @Component({
   selector: 'app-workspace',
-  imports: [RouterOutlet, Board, List, ViewToggle, ButtonDirective, SkeletonComponent],
+  imports: [RouterOutlet, Board, FilterBar, List, ViewToggle, ButtonDirective, SkeletonComponent],
   template: `
     <div class="flex flex-col gap-4">
       @switch (state.project().status) {
@@ -40,6 +41,8 @@ import { WorkspaceState } from './workspace-state';
             </div>
             <app-view-toggle />
           </header>
+
+          <app-filter-bar />
 
           @if (state.view() === 'board') {
             <app-board />

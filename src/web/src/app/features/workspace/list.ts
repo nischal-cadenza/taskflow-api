@@ -2,14 +2,17 @@ import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import type { TaskDto } from '../../api/models/task-dto';
+import type { TaskItemStatus } from '../../api/models/task-item-status';
+import { hasMore } from '../../core/state/async-state';
 import { BadgeComponent } from '../../shared/ui/badge';
 import { ButtonDirective } from '../../shared/ui/button';
 import { EmptyStateComponent } from '../../shared/ui/empty-state';
 import { SkeletonComponent } from '../../shared/ui/skeleton';
 import { PRIORITY_TONE, STATUS_TONE } from './tones';
-import { WorkspaceState } from './workspace-state';
+import { BOARD_STATUSES, WorkspaceState, type SortBy } from './workspace-state';
 
-/** The organized-list alternative (FR-010); newest first by platform default. */
+/** The organized-list alternative (FR-010) with server-side sorting. */
 @Component({
   selector: 'app-list',
   imports: [
@@ -41,20 +44,79 @@ import { WorkspaceState } from './workspace-state';
       }
       @default {
         @if (state.list().items.length === 0) {
-          <app-empty-state
-            title="No tasks here yet"
-            description="Tasks created in this project will show up in this list."
-          />
+          @if (state.activeFilterCount() > 0) {
+            <app-empty-state
+              title="No tasks match"
+              description="Nothing matches the current search and filters."
+            >
+              <button
+                appButton
+                variant="ghost"
+                size="sm"
+                type="button"
+                (click)="state.clearFilters()"
+              >
+                Clear filters
+              </button>
+            </app-empty-state>
+          } @else {
+            <app-empty-state
+              title="No tasks here yet"
+              description="Tasks created in this project will show up in this list."
+            />
+          }
         } @else {
           <div class="overflow-x-auto rounded-card border border-line bg-surface">
             <table class="w-full min-w-160 border-collapse text-sm">
               <thead>
                 <tr class="border-b border-line text-left text-xs text-ink-muted">
-                  <th scope="col" class="px-3 py-2 font-medium">Task</th>
+                  <th
+                    scope="col"
+                    class="px-3 py-2 font-medium"
+                    [attr.aria-sort]="ariaSort('title')"
+                  >
+                    <button
+                      type="button"
+                      data-testid="sort-title"
+                      class="cursor-pointer font-medium hover:text-ink"
+                      (click)="toggleSort('title')"
+                    >
+                      Task {{ sortMarker('title') }}
+                    </button>
+                  </th>
                   <th scope="col" class="px-3 py-2 font-medium">Status</th>
-                  <th scope="col" class="px-3 py-2 font-medium">Priority</th>
-                  <th scope="col" class="px-3 py-2 font-medium">Due</th>
+                  <th
+                    scope="col"
+                    class="px-3 py-2 font-medium"
+                    [attr.aria-sort]="ariaSort('priority')"
+                  >
+                    <button
+                      type="button"
+                      data-testid="sort-priority"
+                      class="cursor-pointer font-medium hover:text-ink"
+                      (click)="toggleSort('priority')"
+                    >
+                      Priority {{ sortMarker('priority') }}
+                    </button>
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-3 py-2 font-medium"
+                    [attr.aria-sort]="ariaSort('dueDate')"
+                  >
+                    <button
+                      type="button"
+                      data-testid="sort-dueDate"
+                      class="cursor-pointer font-medium hover:text-ink"
+                      (click)="toggleSort('dueDate')"
+                    >
+                      Due {{ sortMarker('dueDate') }}
+                    </button>
+                  </th>
                   <th scope="col" class="px-3 py-2 font-medium">Assignee</th>
+                  <th scope="col" class="px-3 py-2 font-medium">
+                    <span class="sr-only">Move to status</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -89,11 +151,35 @@ import { WorkspaceState } from './workspace-state';
                     <td class="px-3 py-2.5 text-ink-muted">
                       {{ item.assignee?.displayName ?? 'Unassigned' }}
                     </td>
+                    <td class="px-3 py-2.5">
+                      <label>
+                        <span class="sr-only">Move "{{ item.title }}" to status</span>
+                        <select
+                          data-testid="status-menu"
+                          [attr.aria-label]="'Move &quot;' + item.title + '&quot; to status'"
+                          class="h-7 cursor-pointer rounded-ctl border border-line bg-surface text-xs text-ink-muted"
+                          (change)="onMenuChange(item, $event)"
+                        >
+                          @for (status of statuses; track status) {
+                            <option [value]="status" [selected]="status === item.status">
+                              {{ status }}
+                            </option>
+                          }
+                        </select>
+                      </label>
+                    </td>
                   </tr>
                 }
               </tbody>
             </table>
           </div>
+          @if (canLoadMore()) {
+            <div class="mt-3 text-center">
+              <button appButton variant="subtle" size="sm" type="button" (click)="loadMore()">
+                Load more ({{ state.list().items.length }} of {{ state.list().totalCount }})
+              </button>
+            </div>
+          }
         }
       }
     }
@@ -103,8 +189,39 @@ export class List {
   protected readonly state = inject(WorkspaceState);
   protected readonly statusTone = STATUS_TONE;
   protected readonly priorityTone = PRIORITY_TONE;
+  protected readonly statuses = BOARD_STATUSES;
 
   protected retry(): void {
     void this.state.loadList();
+  }
+
+  protected canLoadMore(): boolean {
+    return hasMore(this.state.list());
+  }
+
+  protected loadMore(): void {
+    void this.state.loadList(this.state.list().page + 1);
+  }
+
+  protected toggleSort(by: SortBy): void {
+    const current = this.state.sort();
+    this.state.setSort(by, current.by === by && current.dir === 'asc' ? 'desc' : 'asc');
+  }
+
+  protected ariaSort(by: SortBy): string | null {
+    const current = this.state.sort();
+    if (current.by !== by) return null;
+    return current.dir === 'asc' ? 'ascending' : 'descending';
+  }
+
+  protected sortMarker(by: SortBy): string {
+    const current = this.state.sort();
+    if (current.by !== by) return '';
+    return current.dir === 'asc' ? '↑' : '↓';
+  }
+
+  protected onMenuChange(item: TaskDto, event: Event): void {
+    const value = (event.target as HTMLSelectElement).value as TaskItemStatus;
+    if (value !== item.status) void this.state.moveTask(item, value);
   }
 }
