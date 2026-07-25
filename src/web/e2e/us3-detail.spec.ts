@@ -40,17 +40,16 @@ test.describe('US3 — inspect a task in detail', () => {
     await expect(dialog.getByTestId('activity-entry').first()).toContainText(/created this task/i);
 
     // Comment lifecycle: add → edited marker → delete (confirmation) — self-cleaning.
-    const commentText = `E2E demo comment ${testInfo.project.name}`;
+    const commentText = `E2E demo comment ${testInfo.project.name} ${Date.now()}`;
     await dialog.locator('#new-comment').fill(commentText);
     await dialog.getByRole('button', { name: 'Comment' }).click();
-    // The thread is oldest-first, so the fresh comment is the last item.
-    const myComment = dialog.getByTestId('comment').last();
+    const myComment = dialog.getByTestId('comment').filter({ hasText: commentText });
     await expect(myComment).toContainText(commentText);
     await expect(myComment).toContainText('Ada Admin');
 
     await myComment.getByTestId('comment-edit').click();
-    await myComment.locator('textarea').fill(`${commentText} — revised`);
-    await myComment.getByTestId('comment-save').click();
+    await dialog.getByRole('textbox', { name: 'Edit comment' }).fill(`${commentText} — revised`);
+    await dialog.getByTestId('comment-save').click();
     await expect(myComment).toContainText('revised');
     await expect(myComment).toContainText('Edited');
 
@@ -69,7 +68,7 @@ test.describe('US3 — inspect a task in detail', () => {
     await myComment.getByTestId('comment-delete').click();
     await expect(page.getByText('Delete comment?')).toBeVisible();
     await page.getByTestId('confirm-accept').click();
-    await expect(dialog.getByTestId('comment').filter({ hasText: 'revised' })).toHaveCount(0);
+    await expect(myComment).toHaveCount(0);
 
     // Deep link: a straight reload reopens the same task detail (FR-007).
     const detailUrl = page.url();
