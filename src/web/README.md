@@ -45,6 +45,7 @@ refresh endpoint — signing in again is the only recovery).
 - `src/app/platform/` — session store, auth interceptor + guards, RFC 9457 problem mapper,
   AsyncState/PagedState helpers
 - `src/app/platform/api/generated/` — generated client (see above)
+- `src/app/shell/` — application frame and route-level not-available screen
 - `src/app/shared/ui/` — token-styled primitives (button, badge, skeleton, empty
   state, confirm dialog, toasts)
 - `src/app/features/` — auth, projects, and tasks (workspace, board/list/filters,

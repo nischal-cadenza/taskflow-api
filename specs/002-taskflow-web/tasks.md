@@ -50,10 +50,10 @@
 - [X] T012 Test-first session store (signals + `sessionStorage` persist/restore/clear; startup revalidation via current-user endpoint; token never serialized into URLs or logs): `src/web/src/app/platform/auth/session-store.spec.ts` → `src/web/src/app/platform/auth/session-store.ts`
 - [X] T013 Test-first auth interceptor (attach bearer to API calls; on 401 clear session and route to `/sign-in` carrying the return address): `src/web/src/app/platform/auth/auth.interceptor.spec.ts` → `src/web/src/app/platform/auth/auth.interceptor.ts`
 - [X] T014 [P] Test-first route guards (`authGuard` for protected routes, `redirectIfAuthenticated` for `/sign-in`): `src/web/src/app/platform/auth/auth.guard.spec.ts` → `src/web/src/app/platform/auth/auth.guard.ts`
-- [X] T015 App shell, config, and routes: `src/web/src/app/app.config.ts` (zoneless, router, `withInterceptors`), `src/web/src/app/app.routes.ts` (`/sign-in`, `/projects`, `/projects/:projectId`, `/projects/:projectId/tasks/:taskId`, `**` → not-available; lazy features), `src/web/src/app/app.ts` shell (skip link, header with signed-in name + always-reachable sign-out, `main` landmark) with `src/web/src/app/app.spec.ts`
+- [X] T015 App shell, config, and routes: `src/web/src/app/app.config.ts` (zoneless, router, `withInterceptors`), `src/web/src/app/app.routes.ts` (`/sign-in`, `/projects`, `/projects/:projectId`, `/projects/:projectId/tasks/:taskId`, `**` → not-available; lazy features), `src/web/src/app/shell/app.ts` shell (skip link, header with signed-in name + always-reachable sign-out, `main` landmark) with `src/web/src/app/shell/app.spec.ts`
 - [X] T016 [P] Test-first shared primitives (token-styled, visible focus states): button, badge, skeleton, empty-state in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
 - [X] T017 [P] Test-first overlay primitives: CDK Dialog shell (focus trap, Escape, labelled-by) + confirm dialog + toast/announcer service (CDK `LiveAnnouncer`) in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
-- [X] T018 Test-first "not available" screen (concealment-preserving copy, path back to `/projects`) wired to the `**` route and reusable for 404 treatments: `src/web/src/app/features/not-available/not-available.spec.ts` → `not-available.ts`
+- [X] T018 Test-first "not available" screen (concealment-preserving copy, path back to `/projects`) wired to the `**` route and reusable for 404 treatments: `src/web/src/app/shell/not-available/not-available.spec.ts` → `not-available.ts`
 
 **Checkpoint**: Foundation ready — user story phases can begin
 

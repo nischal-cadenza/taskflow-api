@@ -49,6 +49,6 @@ export const routes: Routes = [
   {
     path: '**',
     loadComponent: () =>
-      import('./features/not-available/not-available').then((m) => m.NotAvailableComponent),
+      import('./shell/not-available/not-available').then((m) => m.NotAvailableComponent),
   },
 ];
