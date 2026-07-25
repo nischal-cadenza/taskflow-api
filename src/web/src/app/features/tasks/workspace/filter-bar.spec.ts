@@ -1,8 +1,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
-import { demoSummary, label, settle } from '../../testing/fixtures';
+import { provideApiConfiguration } from '../../../platform/api/generated/api-configuration';
+import { demoSummary, label, settle } from '../../../testing/fixtures';
 import { FilterBar } from './filter-bar';
 import { WorkspaceState } from './workspace-state';
 

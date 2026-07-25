@@ -5,7 +5,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
 import { AppDialog } from '../../shared/ui/dialog';
 import { pagedTasks, settle, task } from '../../testing/fixtures';
-import { BOARD_STATUSES, WorkspaceState } from '../workspace/workspace-state';
+import { BOARD_STATUSES, WorkspaceState } from './workspace/workspace-state';
 import { unsavedChangesGuard, type ConfirmsDiscard } from './form-guard';
 
 describe('unsavedChangesGuard (FR-021 discard confirmation)', () => {

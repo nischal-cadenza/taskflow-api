@@ -1,8 +1,8 @@
 import { Component, effect, inject, input, untracked } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
-import { ButtonDirective } from '../../shared/ui/button';
-import { SkeletonComponent } from '../../shared/ui/skeleton';
+import { ButtonDirective } from '../../../shared/ui/button';
+import { SkeletonComponent } from '../../../shared/ui/skeleton';
 import { Board } from './board';
 import { FilterBar } from './filter-bar';
 import { List } from './list';

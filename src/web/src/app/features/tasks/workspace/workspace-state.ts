@@ -1,15 +1,15 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 
-import { Api } from '../../platform/api/generated/api';
-import { apiV1ProjectsProjectIdGet } from '../../platform/api/generated/fn/projects/api-v-1-projects-project-id-get';
-import { apiV1ProjectsProjectIdTasksGet } from '../../platform/api/generated/fn/tasks/api-v-1-projects-project-id-tasks-get';
-import { apiV1TasksTaskIdDelete } from '../../platform/api/generated/fn/tasks/api-v-1-tasks-task-id-delete';
-import { apiV1TasksTaskIdPatch } from '../../platform/api/generated/fn/tasks/api-v-1-tasks-task-id-patch';
-import type { ProjectDto } from '../../platform/api/generated/models/project-dto';
-import type { TaskDto } from '../../platform/api/generated/models/task-dto';
-import type { TaskItemStatus } from '../../platform/api/generated/models/task-item-status';
-import type { TaskPriority } from '../../platform/api/generated/models/task-priority';
-import { toUiProblem } from '../../platform/http/problem';
+import { Api } from '../../../platform/api/generated/api';
+import { apiV1ProjectsProjectIdGet } from '../../../platform/api/generated/fn/projects/api-v-1-projects-project-id-get';
+import { apiV1ProjectsProjectIdTasksGet } from '../../../platform/api/generated/fn/tasks/api-v-1-projects-project-id-tasks-get';
+import { apiV1TasksTaskIdDelete } from '../../../platform/api/generated/fn/tasks/api-v-1-tasks-task-id-delete';
+import { apiV1TasksTaskIdPatch } from '../../../platform/api/generated/fn/tasks/api-v-1-tasks-task-id-patch';
+import type { ProjectDto } from '../../../platform/api/generated/models/project-dto';
+import type { TaskDto } from '../../../platform/api/generated/models/task-dto';
+import type { TaskItemStatus } from '../../../platform/api/generated/models/task-item-status';
+import type { TaskPriority } from '../../../platform/api/generated/models/task-priority';
+import { toUiProblem } from '../../../platform/http/problem';
 import {
   errored,
   idle,
@@ -21,8 +21,8 @@ import {
   pagedLoading,
   type AsyncState,
   type PagedState,
-} from '../../platform/state/async-state';
-import { ToastService } from '../../shared/ui/toast';
+} from '../../../platform/state/async-state';
+import { ToastService } from '../../../shared/ui/toast';
 
 export const BOARD_STATUSES = ['To Do', 'In Progress', 'In Review', 'Done'] as const;
 export const VIEW_STORAGE_KEY = 'taskflow.view';

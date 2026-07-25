@@ -1,9 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
-import { SessionStore } from '../../platform/auth/session-store';
-import { demoAuth, pagedTasks, project, settle, task } from '../../testing/fixtures';
+import { provideApiConfiguration } from '../../../platform/api/generated/api-configuration';
+import { SessionStore } from '../../../platform/auth/session-store';
+import { demoAuth, pagedTasks, project, settle, task } from '../../../testing/fixtures';
 import { BOARD_STATUSES, VIEW_STORAGE_KEY, WorkspaceState } from './workspace-state';
 
 describe('WorkspaceState', () => {

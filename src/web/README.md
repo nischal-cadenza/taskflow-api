@@ -47,8 +47,8 @@ refresh endpoint — signing in again is the only recovery).
 - `src/app/platform/api/generated/` — generated client (see above)
 - `src/app/shared/ui/` — token-styled primitives (button, badge, skeleton, empty
   state, confirm dialog, toasts)
-- `src/app/features/` — auth, projects, workspace (board/list/filters), task
-  (detail, comments, activity, form)
+- `src/app/features/` — auth, projects, and tasks (workspace, board/list/filters,
+  detail, comments, activity, form)
 - `e2e/` — Playwright journeys per user story plus keyboard, reduced-motion, and
   performance evidence suites (desktop + 360 px projects)
 

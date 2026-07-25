@@ -47,7 +47,7 @@ reference only; the generated code in `src/web/src/app/platform/api/generated/` 
   triad; `UiProblem` is the mapped, plain-language form of a problem-details response
   (never raw technical text).
 
-### WorkspaceFilters (features/workspace)
+### WorkspaceFilters (features/tasks/workspace)
 
 - **Shape**: `{ search?: string, status?: TaskStatus, priority?: TaskPriority,
   assigneeId?: string, labelId?: string, dueFrom?: string, dueTo?: string,
@@ -58,7 +58,7 @@ reference only; the generated code in `src/web/src/app/platform/api/generated/` 
   `sortDir: desc` (API defaults). Identical filter state drives board and list; an
   active `status` collapses the board to that column (clarification).
 
-### BoardState (features/workspace)
+### BoardState (features/tasks/workspace)
 
 - **Shape**: per status column `{ status, tasks: TaskDto[], totalCount: number,
   page: number, state: AsyncState }` — one status-filtered query per column
@@ -68,14 +68,14 @@ reference only; the generated code in `src/web/src/app/platform/api/generated/` 
   issues the single-field update, and on failure restores the card to its source
   column with a retryable message (FR-016).
 
-### ViewPreference (features/workspace)
+### ViewPreference (features/tasks/workspace)
 
 - `'board' | 'list'`, default `'board'`; session-scoped (FR-011) and persisted to
   `sessionStorage` beside the session envelope, so it survives reloads within the
   same session (FR-003/SC-009) and clears with sign-out. Not encoded in the URL —
   addresses identify resources (FR-007), not view modes.
 
-### TaskDetailState (features/task)
+### TaskDetailState (features/tasks)
 
 - **Shape**: `{ task: AsyncState<TaskDto>, comments: PagedState<CommentDto>,
   activity: PagedState<ActivityDto> }` where `PagedState` = AsyncState + accumulated

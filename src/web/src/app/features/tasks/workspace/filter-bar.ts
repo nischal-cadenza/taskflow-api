@@ -1,12 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 
-import { Api } from '../../platform/api/generated/api';
-import { apiV1ProjectsProjectIdLabelsGet } from '../../platform/api/generated/fn/labels/api-v-1-projects-project-id-labels-get';
-import { apiV1ProjectsProjectIdMembersGet } from '../../platform/api/generated/fn/projects/api-v-1-projects-project-id-members-get';
-import type { LabelDto } from '../../platform/api/generated/models/label-dto';
-import type { TaskPriority } from '../../platform/api/generated/models/task-priority';
-import type { UserSummaryDto } from '../../platform/api/generated/models/user-summary-dto';
-import { ButtonDirective } from '../../shared/ui/button';
+import { Api } from '../../../platform/api/generated/api';
+import { apiV1ProjectsProjectIdLabelsGet } from '../../../platform/api/generated/fn/labels/api-v-1-projects-project-id-labels-get';
+import { apiV1ProjectsProjectIdMembersGet } from '../../../platform/api/generated/fn/projects/api-v-1-projects-project-id-members-get';
+import type { LabelDto } from '../../../platform/api/generated/models/label-dto';
+import type { TaskPriority } from '../../../platform/api/generated/models/task-priority';
+import type { UserSummaryDto } from '../../../platform/api/generated/models/user-summary-dto';
+import { ButtonDirective } from '../../../shared/ui/button';
 import { BOARD_STATUSES, WorkspaceState, type WorkspaceFilters } from './workspace-state';
 
 const PRIORITIES: readonly TaskPriority[] = ['Low', 'Medium', 'High', 'Critical'];

@@ -1,8 +1,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
-import { pagedTasks, settle, task } from '../../testing/fixtures';
+import { provideApiConfiguration } from '../../../platform/api/generated/api-configuration';
+import { pagedTasks, settle, task } from '../../../testing/fixtures';
 import { BOARD_STATUSES, WorkspaceState } from './workspace-state';
 
 describe('Workspace filters (single-select per dimension → query mapping)', () => {

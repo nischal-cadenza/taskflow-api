@@ -2,12 +2,12 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { CdkDrag, CdkDropList, CdkDropListGroup, type CdkDragDrop } from '@angular/cdk/drag-drop';
 import { Component, inject, signal } from '@angular/core';
 
-import type { TaskDto } from '../../platform/api/generated/models/task-dto';
-import type { TaskItemStatus } from '../../platform/api/generated/models/task-item-status';
-import { BadgeComponent } from '../../shared/ui/badge';
-import { ButtonDirective } from '../../shared/ui/button';
-import { SkeletonComponent } from '../../shared/ui/skeleton';
-import { hasMore } from '../../platform/state/async-state';
+import type { TaskDto } from '../../../platform/api/generated/models/task-dto';
+import type { TaskItemStatus } from '../../../platform/api/generated/models/task-item-status';
+import { BadgeComponent } from '../../../shared/ui/badge';
+import { ButtonDirective } from '../../../shared/ui/button';
+import { SkeletonComponent } from '../../../shared/ui/skeleton';
+import { hasMore } from '../../../platform/state/async-state';
 import { TaskCard } from './task-card';
 import { WorkspaceState } from './workspace-state';
 

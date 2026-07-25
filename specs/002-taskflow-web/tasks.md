@@ -69,18 +69,18 @@
 
 - [X] T019 [P] [US1] Failing specs for sign-in page (required fields, wrong-credentials message reveals nothing else, redirect-if-authenticated, return-address continuation): `src/web/src/app/features/auth/sign-in.spec.ts`
 - [X] T020 [P] [US1] Failing specs for projects overview (loading/empty/error triad, card shows name/description/owner, open navigates): `src/web/src/app/features/projects/projects.spec.ts`
-- [X] T021 [P] [US1] Failing specs for workspace state service (one status-filtered query per column, truthful `totalCount` per column, project header load, view preference persisted to `sessionStorage` — restored after reload within the session, cleared on sign-out): `src/web/src/app/features/workspace/workspace-state.spec.ts`
-- [X] T022 [P] [US1] Failing specs for board view (exactly four columns with counts; card facts: title, priority, due date + overdue badge, assignee/unassigned, labels with +N overflow; swipeable single-column mode at narrow viewport with current-column indicator): `src/web/src/app/features/workspace/board.spec.ts`
-- [X] T023 [P] [US1] Failing specs for list view + view toggle (same tasks and facts, toggle persists for the session): `src/web/src/app/features/workspace/list.spec.ts`
+- [X] T021 [P] [US1] Failing specs for workspace state service (one status-filtered query per column, truthful `totalCount` per column, project header load, view preference persisted to `sessionStorage` — restored after reload within the session, cleared on sign-out): `src/web/src/app/features/tasks/workspace/workspace-state.spec.ts`
+- [X] T022 [P] [US1] Failing specs for board view (exactly four columns with counts; card facts: title, priority, due date + overdue badge, assignee/unassigned, labels with +N overflow; swipeable single-column mode at narrow viewport with current-column indicator): `src/web/src/app/features/tasks/workspace/board.spec.ts`
+- [X] T023 [P] [US1] Failing specs for list view + view toggle (same tasks and facts, toggle persists for the session): `src/web/src/app/features/tasks/workspace/list.spec.ts`
 
 ### Implementation for User Story 1
 
 - [X] T024 [US1] Sign-in page (typed reactive form → generated auth service, store session, navigate to `/projects` or return address): `src/web/src/app/features/auth/sign-in.ts` + `sign-in.html`
 - [X] T025 [US1] Projects overview page + state (paged projects query, cards, open project): `src/web/src/app/features/projects/projects.ts` + `projects-state.ts`
-- [X] T026 [US1] Workspace state service (per-column queries via generated client, project header, view preference signal): `src/web/src/app/features/workspace/workspace-state.ts`
-- [X] T027 [US1] Board view + task card component (columns, truthful counts, card facts, overflow handling): `src/web/src/app/features/workspace/board.ts` + `task-card.ts`
+- [X] T026 [US1] Workspace state service (per-column queries via generated client, project header, view preference signal): `src/web/src/app/features/tasks/workspace/workspace-state.ts`
+- [X] T027 [US1] Board view + task card component (columns, truthful counts, card facts, overflow handling): `src/web/src/app/features/tasks/workspace/board.ts` + `task-card.ts`
 - [X] T028 [US1] Swipeable single-column board at narrow widths (one column at a time, swipe/tab navigation, current-column indicator, no horizontal page scroll): `board.ts` + `board.html` responsive styles
-- [X] T029 [US1] List view + board/list toggle: `src/web/src/app/features/workspace/list.ts` + `view-toggle.ts`
+- [X] T029 [US1] List view + board/list toggle: `src/web/src/app/features/tasks/workspace/list.ts` + `view-toggle.ts`
 - [X] T030 [US1] E2E journey + browser evidence at desktop and ~360 px (sign-in → projects → board → toggle → deep-link redirect → sign-out; traces/screenshots retained): `src/web/e2e/us1-signin-survey.spec.ts`
 
 **Checkpoint**: MVP — demonstrable sign-in-to-board slice against the live stack
@@ -95,20 +95,20 @@
 
 ### Tests for User Story 2 (MANDATORY — write first, observe failing) ⚠️
 
-- [X] T031 [P] [US2] Failing specs for filter model → query-param mapping (one value per dimension: status, priority, assignee, label, due range, overdue; combinable with search; defaults createdAt/desc): `src/web/src/app/features/workspace/filters.spec.ts`
-- [X] T032 [P] [US2] Failing specs for filter bar UI (active-filter chips, individual remove, clear-all, member/label pickers fed from project data): `src/web/src/app/features/workspace/filter-bar.spec.ts`
-- [X] T033 [P] [US2] Failing specs for search + filtered-empty state (case-insensitive term, visible result count, designed no-match state with clear action distinct from error) extending `src/web/src/app/features/workspace/workspace-state.spec.ts`
-- [X] T034 [P] [US2] Failing specs for status moves (optimistic move, rollback + plain-language retry on failure, keyboard move menu asserted from both a board card and a list row, board collapse to matching column under status filter with one-step clear): `src/web/src/app/features/workspace/status-move.spec.ts`
-- [X] T035 [P] [US2] Failing specs for list sorting (createdAt default newest, dueDate asc puts null-due last, priority, title) extending `src/web/src/app/features/workspace/list.spec.ts`
+- [X] T031 [P] [US2] Failing specs for filter model → query-param mapping (one value per dimension: status, priority, assignee, label, due range, overdue; combinable with search; defaults createdAt/desc): `src/web/src/app/features/tasks/workspace/filters.spec.ts`
+- [X] T032 [P] [US2] Failing specs for filter bar UI (active-filter chips, individual remove, clear-all, member/label pickers fed from project data): `src/web/src/app/features/tasks/workspace/filter-bar.spec.ts`
+- [X] T033 [P] [US2] Failing specs for search + filtered-empty state (case-insensitive term, visible result count, designed no-match state with clear action distinct from error) extending `src/web/src/app/features/tasks/workspace/workspace-state.spec.ts`
+- [X] T034 [P] [US2] Failing specs for status moves (optimistic move, rollback + plain-language retry on failure, keyboard move menu asserted from both a board card and a list row, board collapse to matching column under status filter with one-step clear): `src/web/src/app/features/tasks/workspace/status-move.spec.ts`
+- [X] T035 [P] [US2] Failing specs for list sorting (createdAt default newest, dueDate asc puts null-due last, priority, title) extending `src/web/src/app/features/tasks/workspace/list.spec.ts`
 
 ### Implementation for User Story 2
 
-- [X] T036 [US2] Filter state + query mapping driving board columns and list from one `WorkspaceFilters` signal: `src/web/src/app/features/workspace/workspace-state.ts`
-- [X] T037 [US2] Filter bar + search components (chips, clear-all, pickers; members/labels loaded via generated client): `src/web/src/app/features/workspace/filter-bar.ts`
-- [X] T038 [US2] Board collapse to the matching column while a status filter is active (visible cue + one-step clear): `src/web/src/app/features/workspace/board.ts`
-- [X] T039 [US2] CDK drag-drop between columns + keyboard status-move control + `LiveAnnouncer` move announcements: `src/web/src/app/features/workspace/board.ts`, `task-card.ts`, `status-menu.ts`
-- [X] T040 [US2] Optimistic single-field status update with rollback and retry toast: `src/web/src/app/features/workspace/workspace-state.ts`
-- [X] T041 [US2] List sorting controls bound to sortBy/sortDir: `src/web/src/app/features/workspace/list.ts`
+- [X] T036 [US2] Filter state + query mapping driving board columns and list from one `WorkspaceFilters` signal: `src/web/src/app/features/tasks/workspace/workspace-state.ts`
+- [X] T037 [US2] Filter bar + search components (chips, clear-all, pickers; members/labels loaded via generated client): `src/web/src/app/features/tasks/workspace/filter-bar.ts`
+- [X] T038 [US2] Board collapse to the matching column while a status filter is active (visible cue + one-step clear): `src/web/src/app/features/tasks/workspace/board.ts`
+- [X] T039 [US2] CDK drag-drop between columns + keyboard status-move control + `LiveAnnouncer` move announcements: `src/web/src/app/features/tasks/workspace/board.ts`, `task-card.ts`, `status-menu.ts`
+- [X] T040 [US2] Optimistic single-field status update with rollback and retry toast: `src/web/src/app/features/tasks/workspace/workspace-state.ts`
+- [X] T041 [US2] List sorting controls bound to sortBy/sortDir: `src/web/src/app/features/tasks/workspace/list.ts`
 - [X] T042 [US2] Truthful-count load-more: per-column on the board, pagination on the list (`totalCount`-driven): `workspace-state.ts`, `board.ts`, `list.ts`
 - [X] T043 [US2] E2E journey + browser evidence (search → stacked filters → filtered-empty + clear → drag To Do→In Review persists after reload → keyboard-only move): `src/web/e2e/us2-triage.spec.ts`
 
@@ -124,17 +124,17 @@
 
 ### Tests for User Story 3 (MANDATORY — write first, observe failing) ⚠️
 
-- [X] T044 [P] [US3] Failing specs for detail state service (task + comments + activity as paged state, load-more appends without losing place): `src/web/src/app/features/task/task-detail-state.spec.ts`
-- [X] T045 [P] [US3] Failing specs for detail panel (title, description, status, priority, assignee, due date + overdue, full label list, created/updated times; "No description"/"Unassigned"/"No due date" presentations; Escape/close returns to workspace; direct-address open): `src/web/src/app/features/task/task-detail.spec.ts`
-- [X] T046 [P] [US3] Failing specs for comments (oldest-first with author + time, edited marker, add form 1–2000 validation, edit control on own comments only, delete per author/owner/Admin matrix with confirm): `src/web/src/app/features/task/comments.spec.ts`
-- [X] T047 [P] [US3] Failing specs for activity rendering (Created, FieldChanged with old→new values, LabelAdded/LabelRemoved; chronological; read-only): `src/web/src/app/features/task/activity.spec.ts`
+- [X] T044 [P] [US3] Failing specs for detail state service (task + comments + activity as paged state, load-more appends without losing place): `src/web/src/app/features/tasks/task-detail-state.spec.ts`
+- [X] T045 [P] [US3] Failing specs for detail panel (title, description, status, priority, assignee, due date + overdue, full label list, created/updated times; "No description"/"Unassigned"/"No due date" presentations; Escape/close returns to workspace; direct-address open): `src/web/src/app/features/tasks/task-detail.spec.ts`
+- [X] T046 [P] [US3] Failing specs for comments (oldest-first with author + time, edited marker, add form 1–2000 validation, edit control on own comments only, delete per author/owner/Admin matrix with confirm): `src/web/src/app/features/tasks/comments.spec.ts`
+- [X] T047 [P] [US3] Failing specs for activity rendering (Created, FieldChanged with old→new values, LabelAdded/LabelRemoved; chronological; read-only): `src/web/src/app/features/tasks/activity.spec.ts`
 
 ### Implementation for User Story 3
 
-- [X] T048 [US3] Task detail state service: `src/web/src/app/features/task/task-detail-state.ts`
-- [X] T049 [US3] Detail overlay panel on the routed task address (focus-trapped dialog over the workspace, close/Escape navigates back): `src/web/src/app/features/task/task-detail.ts` + `task-detail.html`
-- [X] T050 [US3] Comments section (thread, add, edit-own, permission-gated delete via confirm dialog): `src/web/src/app/features/task/comments.ts`
-- [X] T051 [US3] Activity section with load-more (user-facing label: "Activity" — the spec's "audit history" concept): `src/web/src/app/features/task/activity.ts`
+- [X] T048 [US3] Task detail state service: `src/web/src/app/features/tasks/task-detail-state.ts`
+- [X] T049 [US3] Detail overlay panel on the routed task address (focus-trapped dialog over the workspace, close/Escape navigates back): `src/web/src/app/features/tasks/task-detail.ts` + `task-detail.html`
+- [X] T050 [US3] Comments section (thread, add, edit-own, permission-gated delete via confirm dialog): `src/web/src/app/features/tasks/comments.ts`
+- [X] T051 [US3] Activity section with load-more (user-facing label: "Activity" — the spec's "audit history" concept): `src/web/src/app/features/tasks/activity.ts`
 - [X] T052 [US3] E2E journey + browser evidence (open from board, list, and direct link; absent-value task; add + edit own comment; verify no edit control on another author's; delete with confirm; audit entries appear): `src/web/e2e/us3-detail.spec.ts`
 
 **Checkpoint**: Data depth + permission model visibly demonstrable
@@ -149,17 +149,17 @@
 
 ### Tests for User Story 4 (MANDATORY — write first, observe failing) ⚠️
 
-- [X] T053 [P] [US4] Failing specs for the task form (visible defaults To Do/Medium; title required 1–200 inline; description ≤4000; due-date format; assignee list = project members only; label list = project labels only): `src/web/src/app/features/task/task-form.spec.ts`
-- [X] T054 [P] [US4] Failing specs for edit semantics (dirty-fields-only submission, explicit null to clear due date/assignee, platform 400 `errors` mapped onto the offending controls, unknown errors → form-level) extending `src/web/src/app/features/task/task-form.spec.ts`
-- [X] T055 [P] [US4] Failing specs for destructive protections (delete confirm names the task and warns permanent; unsaved-changes discard confirmation): `src/web/src/app/features/task/form-guard.spec.ts`
+- [X] T053 [P] [US4] Failing specs for the task form (visible defaults To Do/Medium; title required 1–200 inline; description ≤4000; due-date format; assignee list = project members only; label list = project labels only): `src/web/src/app/features/tasks/task-form.spec.ts`
+- [X] T054 [P] [US4] Failing specs for edit semantics (dirty-fields-only submission, explicit null to clear due date/assignee, platform 400 `errors` mapped onto the offending controls, unknown errors → form-level) extending `src/web/src/app/features/tasks/task-form.spec.ts`
+- [X] T055 [P] [US4] Failing specs for destructive protections (delete confirm names the task and warns permanent; unsaved-changes discard confirmation): `src/web/src/app/features/tasks/form-guard.spec.ts`
 
 ### Implementation for User Story 4
 
-- [X] T056 [US4] Task form component (create + edit modes, typed reactive form, defaults, member/label pickers): `src/web/src/app/features/task/task-form.ts` + `task-form.html`
-- [X] T057 [US4] Create/edit wiring (create entry from workspace; edit from detail; dirty-diff single-request save + label attach/detach diff; views refresh): `task-form.ts` + `src/web/src/app/features/workspace/workspace-state.ts`
-- [X] T058 [US4] Server validation mapping into controls via the core problem mapper (input never lost on failure): `src/web/src/app/features/task/task-form.ts`
-- [X] T059 [US4] Delete-task flow (confirmation naming the task; open detail closes; disappears from board/list): `src/web/src/app/features/task/task-detail.ts` + `workspace-state.ts`
-- [X] T060 [US4] Unsaved-changes guard with discard confirmation on leave/close: `src/web/src/app/features/task/form-guard.ts`
+- [X] T056 [US4] Task form component (create + edit modes, typed reactive form, defaults, member/label pickers): `src/web/src/app/features/tasks/task-form.ts` + `task-form.html`
+- [X] T057 [US4] Create/edit wiring (create entry from workspace; edit from detail; dirty-diff single-request save + label attach/detach diff; views refresh): `task-form.ts` + `src/web/src/app/features/tasks/workspace/workspace-state.ts`
+- [X] T058 [US4] Server validation mapping into controls via the core problem mapper (input never lost on failure): `src/web/src/app/features/tasks/task-form.ts`
+- [X] T059 [US4] Delete-task flow (confirmation naming the task; open detail closes; disappears from board/list): `src/web/src/app/features/tasks/task-detail.ts` + `workspace-state.ts`
+- [X] T060 [US4] Unsaved-changes guard with discard confirmation on leave/close: `src/web/src/app/features/tasks/form-guard.ts`
 - [X] T061 [US4] E2E journey + browser evidence (title-only create → To Do/Medium; validation blocks; multi-field edit reflects everywhere + audit rows per field; clear due/assignee; discard confirm; delete confirm): `src/web/e2e/us4-create-edit.spec.ts`
 
 **Checkpoint**: Full task lifecycle demonstrable with validation and confirmations
@@ -231,9 +231,9 @@ increment per the spec's independent-test criteria.
 # Write all US1 failing specs together (before any implementation):
 Task: "Failing specs for sign-in page in src/web/src/app/features/auth/sign-in.spec.ts"
 Task: "Failing specs for projects overview in src/web/src/app/features/projects/projects.spec.ts"
-Task: "Failing specs for workspace state in src/web/src/app/features/workspace/workspace-state.spec.ts"
-Task: "Failing specs for board view in src/web/src/app/features/workspace/board.spec.ts"
-Task: "Failing specs for list view + toggle in src/web/src/app/features/workspace/list.spec.ts"
+Task: "Failing specs for workspace state in src/web/src/app/features/tasks/workspace/workspace-state.spec.ts"
+Task: "Failing specs for board view in src/web/src/app/features/tasks/workspace/board.spec.ts"
+Task: "Failing specs for list view + toggle in src/web/src/app/features/tasks/workspace/list.spec.ts"
 
 # Then implement, parallel where files differ:
 Task: "Sign-in page in src/web/src/app/features/auth/"

@@ -20,7 +20,7 @@ import { toUiProblem } from '../../platform/http/problem';
 import { ButtonDirective } from '../../shared/ui/button';
 import { AppDialog } from '../../shared/ui/dialog';
 import { SkeletonComponent } from '../../shared/ui/skeleton';
-import { BOARD_STATUSES, WorkspaceState } from '../workspace/workspace-state';
+import { BOARD_STATUSES, WorkspaceState } from './workspace/workspace-state';
 import type { ConfirmsDiscard } from './form-guard';
 
 const PRIORITIES = ['Low', 'Medium', 'High', 'Critical'] as const;
