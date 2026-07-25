@@ -196,12 +196,21 @@ public sealed class TaskQueryService(
         return query;
     }
 
+    /// <summary>
+    /// Every branch ends on Id. Without a unique final key the tied rows have
+    /// no defined order, so PostgreSQL may order them differently per query
+    /// and a paged read then repeats some tasks and never reaches others
+    /// (FR-023). Guid v7 ids are monotonic, so this also keeps ties in
+    /// creation order.
+    /// </summary>
     private static IQueryable<TaskItem> ApplySort(IQueryable<TaskItem> query, ParsedQuery parsed)
         => parsed.SortBy switch
         {
             "dueDate" => parsed.Descending
                 ? query.OrderBy(t => t.DueDate == null).ThenByDescending(t => t.DueDate)
-                : query.OrderBy(t => t.DueDate == null).ThenBy(t => t.DueDate),
+                    .ThenByDescending(t => t.Id)
+                : query.OrderBy(t => t.DueDate == null).ThenBy(t => t.DueDate)
+                    .ThenBy(t => t.Id),
             // The rank conditional is inlined so EF can translate it to a SQL
             // CASE; PostgreSQL must sort Low < Medium < High < Critical, not
             // the alphabetical order of the stored text (FR-022).
@@ -211,17 +220,19 @@ public sealed class TaskQueryService(
                         : t.Priority == TaskPriority.High ? 2
                         : t.Priority == TaskPriority.Medium ? 1 : 0)
                     .ThenByDescending(t => t.CreatedAtUtc)
+                    .ThenByDescending(t => t.Id)
                 : query.OrderBy(t =>
                         t.Priority == TaskPriority.Critical ? 3
                         : t.Priority == TaskPriority.High ? 2
                         : t.Priority == TaskPriority.Medium ? 1 : 0)
-                    .ThenBy(t => t.CreatedAtUtc),
+                    .ThenBy(t => t.CreatedAtUtc)
+                    .ThenBy(t => t.Id),
             "title" => parsed.Descending
-                ? query.OrderByDescending(t => t.Title)
-                : query.OrderBy(t => t.Title),
+                ? query.OrderByDescending(t => t.Title).ThenByDescending(t => t.Id)
+                : query.OrderBy(t => t.Title).ThenBy(t => t.Id),
             _ => parsed.Descending
-                ? query.OrderByDescending(t => t.CreatedAtUtc)
-                : query.OrderBy(t => t.CreatedAtUtc),
+                ? query.OrderByDescending(t => t.CreatedAtUtc).ThenByDescending(t => t.Id)
+                : query.OrderBy(t => t.CreatedAtUtc).ThenBy(t => t.Id),
         };
 
     private DateOnly TodayUtc() => DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
