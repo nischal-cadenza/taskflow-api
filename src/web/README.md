@@ -20,12 +20,12 @@ npm run e2e           # Playwright journeys vs the REAL API + PostgreSQL (stack 
 npm run lint          # angular-eslint
 npm run format:check  # Prettier verification (npm run format to fix)
 npm run build         # production build, fully strict
-npm run generate:api  # refresh openapi/v1.json + regenerate src/app/api (backend running)
+npm run generate:api  # refresh openapi/v1.json + regenerate src/app/platform/api/generated
 ```
 
 ## Generated API client — never hand-edit
 
-`src/app/api/` is **generated** by ng-openapi-gen from the committed snapshot
+`src/app/platform/api/generated/` is **generated** by ng-openapi-gen from the committed snapshot
 [`openapi/v1.json`](openapi/v1.json) (Constitution X). When the backend contract
 changes: run `npm run generate:api` and commit the snapshot and the regenerated output
 together in the same change. The folder is excluded from lint/format.
@@ -42,13 +42,14 @@ refresh endpoint — signing in again is the only recovery).
 
 ## Layout
 
-- `src/app/core/` — session store, auth interceptor + guards, RFC 9457 problem mapper,
+- `src/app/platform/` — session store, auth interceptor + guards, RFC 9457 problem mapper,
   AsyncState/PagedState helpers
-- `src/app/api/` — generated client (see above)
-- `src/app/shared/ui/` — token-styled primitives (button, badge, skeleton, empty
+- `src/app/platform/api/generated/` — generated client (see above)
+- `src/app/shell/` — application frame and route-level not-available screen
+- `src/app/design-system/` — token-styled primitives (button, badge, skeleton, empty
   state, confirm dialog, toasts)
-- `src/app/features/` — sign-in, projects, workspace (board/list/filters), task
-  (detail, comments, activity, form)
+- `src/app/features/` — auth, projects, and tasks (workspace, board/list/filters,
+  detail, comments, activity, form)
 - `e2e/` — Playwright journeys per user story plus keyboard, reduced-motion, and
   performance evidence suites (desktop + 360 px projects)
 

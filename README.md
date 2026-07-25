@@ -89,9 +89,9 @@ regeneration workflow: [src/web/README.md](src/web/README.md) · full run/test g
 ## Tests
 
 ```bash
-dotnet test tests/TaskFlow.UnitTests          # pure logic — no Docker needed
-dotnet test tests/TaskFlow.IntegrationTests   # real PostgreSQL 17 via Testcontainers
-dotnet test tests/TaskFlow.IntegrationTests --filter "Category=Smoke"   # demo journey only
+dotnet test tests/backend/TaskFlow.UnitTests          # pure logic — no Docker needed
+dotnet test tests/backend/TaskFlow.IntegrationTests   # real PostgreSQL 17 via Testcontainers
+dotnet test tests/backend/TaskFlow.IntegrationTests --filter "Category=Smoke"   # demo journey only
 
 # Everything, exactly as CI runs it:
 dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test
@@ -118,7 +118,8 @@ each a genuine DI/test seam. No microservices, no CQRS libraries, no event
 sourcing, no repository layer: every "why not X?" is answered in
 [docs/adr](docs/adr) and the diagrams live in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Interview walkthrough:
-[docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md).
+[docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md). Folder boundaries and placement
+rules: [docs/architecture/REPOSITORY_STRUCTURE.md](docs/architecture/REPOSITORY_STRUCTURE.md).
 
 ## Configuration & secrets
 
@@ -127,7 +128,7 @@ sourcing, no repository layer: every "why not X?" is answered in
 | `ConnectionStrings:taskflow` | appsettings / env | Committed default targets the local compose database only |
 | `Jwt:SigningKey` | **user-secrets / env only** | Required, ≥32 bytes; startup fails fast without it; never committed |
 | `Jwt:AccessTokenMinutes` | appsettings | Token lifetime (default 60) |
-| `Cors:AllowedOrigins` | appsettings / env | Empty by default; set when the future `src/web` client appears |
+| `Cors:AllowedOrigins` | appsettings / env | Empty by default; the dev web client uses a same-origin proxy; set only for a separately hosted origin |
 
 Known, deliberate simplifications (documented for interviews): no refresh
 tokens, no sign-in throttling/lockout (local demo instance — revisit before
@@ -143,7 +144,9 @@ anyone who clones it.
 ```text
 src/backend/TaskFlow.{Api,Application,Domain,Infrastructure}
 src/web/                  # Angular 22 web client (feature 002) — see src/web/README.md
-tests/TaskFlow.{UnitTests,IntegrationTests}
-docs/                     # ARCHITECTURE.md · INTERVIEW_GUIDE.md · adr/
+tests/backend/TaskFlow.{UnitTests,IntegrationTests}
+docs/                     # architecture guides · interview guide · ADRs
 specs/                    # spec-kit artifacts: spec, plan, research, tasks
+global.json               # compatible .NET 10 SDK selection
+Directory.Build.props     # shared .NET compiler and analyzer settings
 ```

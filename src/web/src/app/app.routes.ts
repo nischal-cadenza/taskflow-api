@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authGuard, redirectIfAuthenticated } from './core/auth/auth.guard';
+import { authGuard, redirectIfAuthenticated } from './platform/auth/auth.guard';
 
 /**
  * Route map per contracts/api-consumption.md. The task-detail child route
@@ -12,7 +12,7 @@ export const routes: Routes = [
   {
     path: 'sign-in',
     canActivate: [redirectIfAuthenticated],
-    loadComponent: () => import('./features/sign-in/sign-in').then((m) => m.SignIn),
+    loadComponent: () => import('./features/auth/sign-in').then((m) => m.SignIn),
   },
   {
     path: 'projects',
@@ -22,25 +22,25 @@ export const routes: Routes = [
   {
     path: 'projects/:projectId',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/workspace/workspace').then((m) => m.Workspace),
+    loadComponent: () => import('./features/tasks/workspace/workspace').then((m) => m.Workspace),
     children: [
       {
         path: 'new-task',
-        loadComponent: () => import('./features/task/task-form').then((m) => m.TaskForm),
+        loadComponent: () => import('./features/tasks/task-form').then((m) => m.TaskForm),
         canDeactivate: [
-          (component: import('./features/task/form-guard').ConfirmsDiscard) =>
+          (component: import('./features/tasks/form-guard').ConfirmsDiscard) =>
             component.confirmDiscard(),
         ],
       },
       {
         path: 'tasks/:taskId',
-        loadComponent: () => import('./features/task/task-detail').then((m) => m.TaskDetail),
+        loadComponent: () => import('./features/tasks/task-detail').then((m) => m.TaskDetail),
       },
       {
         path: 'tasks/:taskId/edit',
-        loadComponent: () => import('./features/task/task-form').then((m) => m.TaskForm),
+        loadComponent: () => import('./features/tasks/task-form').then((m) => m.TaskForm),
         canDeactivate: [
-          (component: import('./features/task/form-guard').ConfirmsDiscard) =>
+          (component: import('./features/tasks/form-guard').ConfirmsDiscard) =>
             component.confirmDiscard(),
         ],
       },
@@ -49,6 +49,6 @@ export const routes: Routes = [
   {
     path: '**',
     loadComponent: () =>
-      import('./features/not-available/not-available').then((m) => m.NotAvailableComponent),
+      import('./shell/not-available/not-available').then((m) => m.NotAvailableComponent),
   },
 ];

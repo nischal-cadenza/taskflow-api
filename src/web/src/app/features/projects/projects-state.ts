@@ -1,16 +1,16 @@
 import { Injectable, inject, signal } from '@angular/core';
 
-import { Api } from '../../api/api';
-import { apiV1ProjectsGet } from '../../api/fn/projects/api-v-1-projects-get';
-import type { ProjectDto } from '../../api/models/project-dto';
-import { toUiProblem } from '../../core/http/problem';
+import { Api } from '../../platform/api/generated/api';
+import { apiV1ProjectsGet } from '../../platform/api/generated/fn/projects/api-v-1-projects-get';
+import type { ProjectDto } from '../../platform/api/generated/models/project-dto';
+import { toUiProblem } from '../../platform/http/problem';
 import {
   pagedError,
   pagedIdle,
   pagedLoaded,
   pagedLoading,
   type PagedState,
-} from '../../core/state/async-state';
+} from '../../platform/state/async-state';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsState {

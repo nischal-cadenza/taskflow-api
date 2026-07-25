@@ -12,7 +12,7 @@ NOT recompute it.
 
 Source of truth: the backend contract
 ([001 contract catalog](../001-taskflow-backend/contracts/rest-api.md)). Listed here for
-reference only; the generated code in `src/web/src/app/api/` is authoritative.
+reference only; the generated code in `src/web/src/app/platform/api/generated/` is authoritative.
 
 | Type | Key fields (camelCase) | Notes |
 |---|---|---|
@@ -30,7 +30,7 @@ reference only; the generated code in `src/web/src/app/api/` is authoritative.
 
 ## Client-owned state (signals; no persistence beyond noted)
 
-### AuthSession (core/auth)
+### AuthSession (platform/auth)
 
 - **Shape**: `{ accessToken: string, expiresAtUtc: string, user: UserDto }`
 - **Persistence**: `sessionStorage` (survives reload — FR-003; clears with the tab);
@@ -40,14 +40,14 @@ reference only; the generated code in `src/web/src/app/api/` is authoritative.
 - **Lifecycle**: `signed-out → signing-in → active → (rejection) → signed-out(expired,
   returnUrl retained) → signing-in → active`.
 
-### AsyncState\<T\> (core/state)
+### AsyncState\<T\> (platform/state)
 
 - **Shape**: `{ status: 'idle' | 'loading' | 'loaded' | 'error', data?: T,
   problem?: UiProblem }` — the uniform backing for FR-029's loading/empty/error
   triad; `UiProblem` is the mapped, plain-language form of a problem-details response
   (never raw technical text).
 
-### WorkspaceFilters (features/workspace)
+### WorkspaceFilters (features/tasks/workspace)
 
 - **Shape**: `{ search?: string, status?: TaskStatus, priority?: TaskPriority,
   assigneeId?: string, labelId?: string, dueFrom?: string, dueTo?: string,
@@ -58,7 +58,7 @@ reference only; the generated code in `src/web/src/app/api/` is authoritative.
   `sortDir: desc` (API defaults). Identical filter state drives board and list; an
   active `status` collapses the board to that column (clarification).
 
-### BoardState (features/workspace)
+### BoardState (features/tasks/workspace)
 
 - **Shape**: per status column `{ status, tasks: TaskDto[], totalCount: number,
   page: number, state: AsyncState }` — one status-filtered query per column
@@ -68,14 +68,14 @@ reference only; the generated code in `src/web/src/app/api/` is authoritative.
   issues the single-field update, and on failure restores the card to its source
   column with a retryable message (FR-016).
 
-### ViewPreference (features/workspace)
+### ViewPreference (features/tasks/workspace)
 
 - `'board' | 'list'`, default `'board'`; session-scoped (FR-011) and persisted to
   `sessionStorage` beside the session envelope, so it survives reloads within the
   same session (FR-003/SC-009) and clears with sign-out. Not encoded in the URL —
   addresses identify resources (FR-007), not view modes.
 
-### TaskDetailState (features/task)
+### TaskDetailState (features/tasks)
 
 - **Shape**: `{ task: AsyncState<TaskDto>, comments: PagedState<CommentDto>,
   activity: PagedState<ActivityDto> }` where `PagedState` = AsyncState + accumulated

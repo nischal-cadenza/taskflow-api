@@ -13,8 +13,8 @@ contracts/rest-api.md, quickstart.md — all present
 **Tests**: MANDATORY (Constitution Principle IV — Test-Driven Implementation). Every
 story phase lists its test tasks before its implementation tasks; tests MUST be
 written first and observed failing for the expected reason before implementation.
-Test split per research R11: pure logic → `tests/TaskFlow.UnitTests`; all data paths
-and endpoint behavior → `tests/TaskFlow.IntegrationTests` against real PostgreSQL
+Test split per research R11: pure logic → `tests/backend/TaskFlow.UnitTests`; all data paths
+and endpoint behavior → `tests/backend/TaskFlow.IntegrationTests` against real PostgreSQL
 (Testcontainers). No InMemory/SQLite anywhere (Principle V).
 
 **Organization**: Tasks grouped by user story (US1–US5 from spec.md) so each story is
@@ -33,8 +33,8 @@ logical change, builds green (constitution Workflow gate).
 - [x] T001 Create solution scaffold: `TaskFlow.sln`; projects
       `src/backend/TaskFlow.Api` (web), `src/backend/TaskFlow.Application`,
       `src/backend/TaskFlow.Domain`, `src/backend/TaskFlow.Infrastructure`
-      (classlib, net10.0); test projects `tests/TaskFlow.UnitTests`,
-      `tests/TaskFlow.IntegrationTests` (xUnit v3); project references per plan
+      (classlib, net10.0); test projects `tests/backend/TaskFlow.UnitTests`,
+      `tests/backend/TaskFlow.IntegrationTests` (xUnit v3); project references per plan
       (Api→Application+Infrastructure; Infrastructure→Application;
       Application→Domain; tests→Api+Application+Domain+Infrastructure); verify
       existing `.gitignore` covers .NET artifacts and local secret files
@@ -88,27 +88,27 @@ harness that every story builds on
       `(project_id, lower(name))`), composite PKs (project_members, task_labels),
       cascades and `date`/DateOnly due_date per data-model.md; plus
       `Persistence/DesignTimeDbContextFactory.cs`
-- [x] T010 Build integration test harness in `tests/TaskFlow.IntegrationTests/`:
+- [x] T010 Build integration test harness in `tests/backend/TaskFlow.IntegrationTests/`:
       Testcontainers `postgres:17-alpine` assembly fixture (one container per
       assembly), `TaskFlowWebApplicationFactory` (WebApplicationFactory with
       connection-string + test JWT signing key overrides via configuration),
       per-test-class database reset strategy, auth helper to register/login test
       users (research R11)
-- [x] T011 Write failing integration test `tests/TaskFlow.IntegrationTests/
+- [x] T011 Write failing integration test `tests/backend/TaskFlow.IntegrationTests/
       Persistence/MigrationTests.cs`: applying all EF migrations to an empty
       PostgreSQL database succeeds and creates the 8 expected tables (Principle V) —
       observe it fail (no migration exists yet)
 - [x] T012 Create initial EF Core migration in
       `src/backend/TaskFlow.Infrastructure/Persistence/Migrations/` (`dotnet ef
       migrations add InitialSchema`); run T011 test and show it green
-- [x] T013 [P] Write failing unit tests `tests/TaskFlow.UnitTests/Security/
+- [x] T013 [P] Write failing unit tests `tests/backend/TaskFlow.UnitTests/Security/
       JwtTokenServiceTests.cs`: token carries user id/email/role claims and expiry;
       startup options validation rejects missing/short (<32 bytes) signing key
 - [x] T014 Implement `src/backend/TaskFlow.Infrastructure/Security/JwtTokenService.cs`
       + `JwtSettings` (60-min default lifetime, fail-fast validation per research R4)
       and register `PasswordHasher<User>` in
       `src/backend/TaskFlow.Infrastructure/DependencyInjection.cs`; T013 green
-- [x] T015 [P] Write failing unit tests `tests/TaskFlow.UnitTests/Api/
+- [x] T015 [P] Write failing unit tests `tests/backend/TaskFlow.UnitTests/Api/
       ResultMappingTests.cs`: each ServiceResult failure kind maps to the correct
       RFC 9457 response (400/401/403/404/409) with no internal details
 - [x] T016 Compose the host in `src/backend/TaskFlow.Api/Program.cs` +
@@ -143,20 +143,20 @@ calls refused (spec US1 acceptance scenarios 1–7)
 
 > Write these, observe them fail (404s — endpoints don't exist), then implement
 
-- [x] T018 [P] [US1] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T018 [P] [US1] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Auth/AuthEndpointTests.cs`: register 201 (Member role, no password echo —
       FR-006), duplicate email 409, invalid payloads 400 with field-level `errors`
       (email format, password 8–128, displayName ≤100), login 200 with
       token+expiry+user, wrong credentials 401, `GET /api/v1/users/me` 200 with
       token / 401 without (contract Auth section)
-- [x] T019 [P] [US1] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T019 [P] [US1] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Projects/ProjectEndpointTests.cs`: create 201 → creator is owner AND member
       (FR-007), list shows only caller's projects (FR-009), get 200 for member /
       404 for non-member (concealment), patch/delete by owner 200/204 with cascade,
       name validation 400; members: list 200 with names+emails, add-by-email 201 /
       unknown email 404 / duplicate 409 (Edge Cases), remove 204 → removed user's
       tasks unassigned (FR-010), owner removal 409
-- [x] T020 [P] [US1] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T020 [P] [US1] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Tasks/TaskCrudEndpointTests.cs`: create with title only → ToDo/Medium/no
       assignee/no due date defaults (US1-S4), create full 201, non-member assignee
       400 (FR-014), get 200/404-concealment, PATCH merge semantics — only provided
@@ -215,14 +215,14 @@ effect; last Admin demotion refused (spec US2 scenarios)
 
 ### Tests for User Story 2 (MANDATORY — write first, per Constitution Principle IV) ⚠️
 
-- [x] T028 [P] [US2] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T028 [P] [US2] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Authorization/AuthorizationMatrixTests.cs` implementing the contract's
       authorization matrix row-by-row: anon 401 everywhere; non-member 404
       concealment on every project-scoped route; plain member 403 on project
       edit/membership/delete (US2-S5); Admin succeeds on view + modify + author
       (create task, comment once US3 lands — task authoring now) in a project they
       don't belong to (US2-S2, FR-004)
-- [x] T029 [P] [US2] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T029 [P] [US2] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Users/UserAdminEndpointTests.cs`: `GET /api/v1/users` Admin-only paged list
       (403 for Member — US2-S6), `PUT /api/v1/users/{id}/role` promote/demote 200
       taking effect on next request (US2-S3), unknown user 404, last-admin demotion
@@ -260,13 +260,13 @@ label deletion detaches everywhere (spec US3 scenarios)
 
 ### Tests for User Story 3 (MANDATORY — write first, per Constitution Principle IV) ⚠️
 
-- [x] T034 [P] [US3] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T034 [P] [US3] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Comments/CommentEndpointTests.cs`: post 201, list oldest-first paged
       (FR-016), body validation 1–2000 400, author edit 200 sets `isEdited`
       (US3-S2), non-author edit 403 including owner and Admin (FR-017 edit is
       author-only), delete matrix author/owner/Admin 204 vs plain member 403,
       non-member 404
-- [x] T035 [P] [US3] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T035 [P] [US3] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Labels/LabelEndpointTests.cs`: create 201 with color pattern validation,
       case-insensitive duplicate 409 (US3-S6), paged list, attach 204 idempotent +
       `LabelAdded` activity once, cross-project attach 400 (Edge Cases), detach 204
@@ -306,7 +306,7 @@ ones (spec US4 scenarios 1–7)
 
 ### Tests for User Story 4 (MANDATORY — write first, per Constitution Principle IV) ⚠️
 
-- [x] T041 [P] [US4] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T041 [P] [US4] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Tasks/TaskQueryEndpointTests.cs`: filter by status, priority, assigneeId,
       labelId, dueFrom/dueTo, overdue (dueDate < today UTC && status != Done —
       research R14) individually and combined (FR-020); case-insensitive search
@@ -316,7 +316,7 @@ ones (spec US4 scenarios 1–7)
       items/page/pageSize/totalCount/totalPages, pageSize cap 100, beyond-last-page
       → empty items + real metadata (FR-023, Edge Cases); unknown status/priority/
       sortBy 400 listing allowed values
-- [x] T042 [P] [US4] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T042 [P] [US4] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Tasks/AssignedToMeEndpointTests.cs`: `GET /api/v1/tasks/assigned-to-me`
       returns caller's assigned tasks across their projects with `project {id,name}`
       per item, honors the same filters/sort/paging minus assigneeId, never
@@ -353,7 +353,7 @@ every field change with actor, timestamp, old/new values, in order; non-member 4
 
 ### Tests for User Story 5 (MANDATORY — write first, per Constitution Principle IV) ⚠️
 
-- [x] T046 [P] [US5] Failing integration tests `tests/TaskFlow.IntegrationTests/
+- [x] T046 [P] [US5] Failing integration tests `tests/backend/TaskFlow.IntegrationTests/
       Activity/ActivityEndpointTests.cs`: `GET /api/v1/tasks/{taskId}/activity`
       chronological + paginated (FR-025); Created entry present (US5-S1); one entry
       per changed field with actor, occurredAtUtc, field, old/new display values —
@@ -380,7 +380,7 @@ every field change with actor, timestamp, old/new values, in order; non-member 4
 **Purpose**: Seed data, smoke suite, documentation, and final evidence — the
 "clone → run → demo" experience (SC-001, SC-002, SC-007)
 
-- [x] T049 [P] Failing-first integration test `tests/TaskFlow.IntegrationTests/
+- [x] T049 [P] Failing-first integration test `tests/backend/TaskFlow.IntegrationTests/
       Seeding/SeedTests.cs` (idempotent: seeds when empty, no-ops when data exists;
       volumes match data-model profile) → implement deterministic seeder in
       `src/backend/TaskFlow.Infrastructure/Persistence/Seeding/DemoDataSeeder.cs`
@@ -388,7 +388,7 @@ every field change with actor, timestamp, old/new values, in order; non-member 4
       ~240 tasks with ~15% overdue, 12–16 labels, ~150 comments, generated activity
       — research R12) + Development-only startup migrate+seed hook in
       `src/backend/TaskFlow.Api/Program.cs` (FR-028)
-- [x] T050 [P] Add smoke suite `tests/TaskFlow.IntegrationTests/Smoke/
+- [x] T050 [P] Add smoke suite `tests/backend/TaskFlow.IntegrationTests/Smoke/
       DemoJourneyTests.cs` with `[Trait("Category","Smoke")]`: full SC-007 journey
       (login → project → member → task → Done → activity) through the HTTP surface,
       plus `/health` 200 with database component and `/openapi/v1.json` reachable
@@ -459,9 +459,9 @@ every field change with actor, timestamp, old/new values, in order; non-member 4
 
 ```bash
 # Write all three failing endpoint test suites concurrently (different files):
-Task: "Failing integration tests in tests/TaskFlow.IntegrationTests/Auth/AuthEndpointTests.cs"
-Task: "Failing integration tests in tests/TaskFlow.IntegrationTests/Projects/ProjectEndpointTests.cs"
-Task: "Failing integration tests in tests/TaskFlow.IntegrationTests/Tasks/TaskCrudEndpointTests.cs"
+Task: "Failing integration tests in tests/backend/TaskFlow.IntegrationTests/Auth/AuthEndpointTests.cs"
+Task: "Failing integration tests in tests/backend/TaskFlow.IntegrationTests/Projects/ProjectEndpointTests.cs"
+Task: "Failing integration tests in tests/backend/TaskFlow.IntegrationTests/Tasks/TaskCrudEndpointTests.cs"
 
 # Then implement sequentially (shared Program.cs/route wiring): T021→T022→T023→T024→T025→T026
 ```

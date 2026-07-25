@@ -112,9 +112,10 @@ src/
 └── web/                               # Reserved for future frontend — README stub only
 
 tests/
-├── TaskFlow.UnitTests/                # Domain rules, service logic at real seams,
-│                                      #   validation, result mapping
-└── TaskFlow.IntegrationTests/         # Testcontainers PostgreSQL: data paths,
+└── backend/
+    ├── TaskFlow.UnitTests/            # Domain rules, service logic at real seams,
+    │                                  #   validation, result mapping
+    └── TaskFlow.IntegrationTests/     # Testcontainers PostgreSQL: data paths,
                                        #   migrations-apply-clean, full request flows,
                                        #   authz matrix, and [Trait("Category","Smoke")]
                                        #   endpoint smoke tests via WebApplicationFactory

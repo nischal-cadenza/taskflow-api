@@ -26,10 +26,10 @@ jobs:
         run: dotnet build --no-restore -warnaserror
 
       - name: Unit tests
-        run: dotnet test tests/TaskFlow.UnitTests --no-build
+        run: dotnet test tests/backend/TaskFlow.UnitTests --no-build
 
       - name: Integration tests (Testcontainers PostgreSQL)
-        run: dotnet test tests/TaskFlow.IntegrationTests --no-build
+        run: dotnet test tests/backend/TaskFlow.IntegrationTests --no-build
 
   frontend:
     runs-on: ubuntu-latest

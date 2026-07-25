@@ -78,6 +78,14 @@ test.describe('US2 — find and triage tasks', () => {
     page,
   }, testInfo) => {
     const isMobile = testInfo.project.name === 'mobile-360';
+    const waitForStatus = (status: string) =>
+      page.waitForResponse(
+        (response) =>
+          response.request().method() === 'PATCH' &&
+          response.url().includes('/api/v1/tasks/') &&
+          response.request().postDataJSON().status === status &&
+          response.ok(),
+      );
     // On mobile only one column is visible at a time — bring a status forward.
     const showColumn = async (status: string) => {
       if (isMobile) await page.getByTestId('board-tab').filter({ hasText: status }).click();
@@ -91,6 +99,7 @@ test.describe('US2 — find and triage tasks', () => {
     await expect(card).toBeVisible();
     const title = (await card.locator('h3').innerText()).trim();
 
+    const moved = waitForStatus('In Review');
     if (isMobile) {
       // Keyboard-equivalent control (FR-015): the per-card status menu.
       await card.getByTestId('status-menu').selectOption('In Review');
@@ -111,6 +120,7 @@ test.describe('US2 — find and triage tasks', () => {
       await page.waitForTimeout(100);
       await page.mouse.up();
     }
+    await moved;
 
     await expect(reviewColumn.getByText(title, { exact: false }).first()).toBeVisible();
 
@@ -132,7 +142,9 @@ test.describe('US2 — find and triage tasks', () => {
       .getByTestId('task-card')
       .filter({ hasText: title })
       .first();
+    const restored = waitForStatus('To Do');
     await movedCard.getByTestId('status-menu').selectOption('To Do');
+    await restored;
     await showColumn('To Do');
     await expect(
       page.locator('section[aria-label="To Do"]').getByText(title, { exact: false }).first(),

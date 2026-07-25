@@ -24,7 +24,7 @@ member account or the filter bar (empty), reload with devtools throttling (loadi
 | Toast / announcer | — | — | announces every notice politely | `toast.spec.ts` |
 
 No surface ever renders raw technical text: every failure passes through the single
-RFC 9457 mapper (`core/http/problem.ts`, `problem.spec.ts` pins traceId exclusion).
+RFC 9457 mapper (`platform/http/problem.ts`, `problem.spec.ts` pins traceId exclusion).
 
 ## SC-008 — Capability audit (zero unsupported affordances)
 

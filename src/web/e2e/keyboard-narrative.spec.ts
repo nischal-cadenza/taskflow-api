@@ -24,7 +24,13 @@ test.describe('keyboard-only narrative', () => {
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'desktop-only evidence');
+    // Navigation completes before the async project cards render.
+    await page.route('**/api/v1/projects?*', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      await route.continue();
+    });
     await page.goto('/sign-in');
+    await expect(page.getByLabel('Email')).toBeVisible();
 
     // On a fresh document the skip link is the very first tab stop (FR-031).
     await page.keyboard.press('Tab');
@@ -41,6 +47,7 @@ test.describe('keyboard-only narrative', () => {
     await page.keyboard.press('Enter'); // submits the form
 
     await expect(page).toHaveURL(/\/projects$/);
+    await expect(page.getByTestId('project-card').first()).toBeVisible();
 
     // After the SPA navigation, sequential focus continues into the content:
     // the first Tab reaches a project card directly, with visible focus.

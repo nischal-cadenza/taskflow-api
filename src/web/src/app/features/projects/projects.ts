@@ -2,9 +2,9 @@ import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { ButtonDirective } from '../../shared/ui/button';
-import { EmptyStateComponent } from '../../shared/ui/empty-state';
-import { SkeletonComponent } from '../../shared/ui/skeleton';
+import { ButtonDirective } from '../../design-system/button';
+import { EmptyStateComponent } from '../../design-system/empty-state';
+import { SkeletonComponent } from '../../design-system/skeleton';
 import { ProjectsState } from './projects-state';
 
 @Component({

@@ -5,5 +5,5 @@ coverage/
 test-results/
 playwright-report/
 package-lock.json
-src/app/api/
+src/app/platform/api/generated/
 openapi/

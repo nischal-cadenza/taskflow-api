@@ -63,7 +63,7 @@ cd src/web && npm run generate:api
 ```
 
 Fetches `/openapi/v1.json` from the running backend, refreshes the committed snapshot
-(`src/web/openapi/v1.json`), and regenerates `src/app/api/` via ng-openapi-gen. Commit
+(`src/web/openapi/v1.json`), and regenerates `src/app/platform/api/generated/` via ng-openapi-gen. Commit
 the snapshot and generated output together in the same change (Constitution X). Never
 hand-edit generated files.
 
