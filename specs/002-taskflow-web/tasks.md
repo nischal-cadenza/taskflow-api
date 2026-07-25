@@ -191,12 +191,12 @@
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T069 [P] Produce the state inventory (SC-006) and the capability audit against `specs/002-taskflow-web/contracts/api-consumption.md` (SC-008: zero unsupported affordances, zero admin screens): `specs/002-taskflow-web/state-inventory.md`
-- [ ] T070 [P] Keyboard-only full-narrative pass with visible-focus audit (SC-004) recorded as e2e evidence: `src/web/e2e/keyboard-narrative.spec.ts`
-- [ ] T071 [P] Reduced-motion honoring + ~360 px sweep of all five journeys (SC-005, FR-031): viewport/motion projects in `src/web/e2e/playwright.config.ts` + evidence
-- [ ] T072 Performance verification at demo volume (SC-001: board ≤3 interactions/≤2 s waits; SC-003: <1 s interactions; SC-009: reload <2 s) with measured evidence stored in `specs/002-taskflow-web/evidence/`
-- [ ] T073 [P] Documentation: `src/web/README.md` (setup, scripts, client regeneration, sessionStorage trade-off) + root `README.md` frontend section linking `specs/002-taskflow-web/quickstart.md`
-- [ ] T074 Final gates + demo dry-run: backend CI parity (`dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test`) and frontend parity (`npm run lint && npm run format:check && npm run build && npm test && npm run e2e`); verify `git diff` shows zero `src/backend` changes; execute the quickstart 10-minute demo path (SC-002) with final browser evidence
+- [X] T069 [P] Produce the state inventory (SC-006) and the capability audit against `specs/002-taskflow-web/contracts/api-consumption.md` (SC-008: zero unsupported affordances, zero admin screens): `specs/002-taskflow-web/state-inventory.md`
+- [X] T070 [P] Keyboard-only full-narrative pass with visible-focus audit (SC-004) recorded as e2e evidence: `src/web/e2e/keyboard-narrative.spec.ts`
+- [X] T071 [P] Reduced-motion honoring + ~360 px sweep of all five journeys (SC-005, FR-031): viewport/motion projects in `src/web/e2e/playwright.config.ts` + evidence
+- [X] T072 Performance verification at demo volume (SC-001: board ≤3 interactions/≤2 s waits; SC-003: <1 s interactions; SC-009: reload <2 s) with measured evidence stored in `specs/002-taskflow-web/evidence/`
+- [X] T073 [P] Documentation: `src/web/README.md` (setup, scripts, client regeneration, sessionStorage trade-off) + root `README.md` frontend section linking `specs/002-taskflow-web/quickstart.md`
+- [X] T074 Final gates + demo dry-run: backend CI parity (`dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test`) and frontend parity (`npm run lint && npm run format:check && npm run build && npm test && npm run e2e`); verify `git diff` shows zero `src/backend` changes; execute the quickstart 10-minute demo path (SC-002) with final browser evidence
 
 ---
 

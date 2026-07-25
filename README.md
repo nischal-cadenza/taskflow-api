@@ -69,6 +69,23 @@ make search, filtering, and pagination worth demonstrating.
 6. `GET /api/v1/tasks/{taskId}/activity` → the full audited trail.
 7. Bonus: `GET /api/v1/projects/{id}/tasks?overdue=true&sortBy=dueDate`.
 
+## Web client
+
+A polished Angular 22 demonstration UI lives in [`src/web`](src/web) (feature
+`002-taskflow-web`): sign-in, projects, a Kanban board with drag + keyboard status
+moves (swipeable single column at phone widths), search and single-select filters,
+a task detail panel with comments and the audit trail, and full
+loading/empty/error/expired-session states.
+
+```bash
+cd src/web && npm ci && npm start     # http://localhost:4200 — backend must be running
+```
+
+The dev server proxies `/api` to `localhost:5153`, so no CORS or backend changes are
+needed. Sign in with a demo account above. Details, scripts, and the API-client
+regeneration workflow: [src/web/README.md](src/web/README.md) · full run/test guide:
+[specs/002-taskflow-web/quickstart.md](specs/002-taskflow-web/quickstart.md).
+
 ## Tests
 
 ```bash
@@ -78,6 +95,10 @@ dotnet test tests/TaskFlow.IntegrationTests --filter "Category=Smoke"   # demo j
 
 # Everything, exactly as CI runs it:
 dotnet format --verify-no-changes && dotnet build -warnaserror && dotnet test
+
+# Frontend gates (CI parity) and e2e journeys against the live stack:
+cd src/web && npm run lint && npm run format:check && npm run build && npm test -- --watch=false
+cd src/web && npm run e2e
 ```
 
 Testing philosophy: **no in-memory database anywhere**. Every data path is
@@ -121,7 +142,7 @@ anyone who clones it.
 
 ```text
 src/backend/TaskFlow.{Api,Application,Domain,Infrastructure}
-src/web/                  # reserved for a future frontend — no UI in this feature
+src/web/                  # Angular 22 web client (feature 002) — see src/web/README.md
 tests/TaskFlow.{UnitTests,IntegrationTests}
 docs/                     # ARCHITECTURE.md · INTERVIEW_GUIDE.md · adr/
 specs/                    # spec-kit artifacts: spec, plan, research, tasks
