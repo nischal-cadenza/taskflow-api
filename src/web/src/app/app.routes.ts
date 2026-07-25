@@ -23,6 +23,12 @@ export const routes: Routes = [
     path: 'projects/:projectId',
     canActivate: [authGuard],
     loadComponent: () => import('./features/workspace/workspace').then((m) => m.Workspace),
+    children: [
+      {
+        path: 'tasks/:taskId',
+        loadComponent: () => import('./features/task/task-detail').then((m) => m.TaskDetail),
+      },
+    ],
   },
   {
     path: '**',

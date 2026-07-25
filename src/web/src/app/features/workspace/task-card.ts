@@ -20,14 +20,21 @@ const VISIBLE_LABELS = 3;
     >
       <div class="flex items-start justify-between gap-2">
         <h3 class="line-clamp-2 text-sm font-medium">
+          <!-- stopPropagation: keep CDK drag from swallowing clicks on links/controls -->
           <a
             [routerLink]="['/projects', task().projectId, 'tasks', task().id]"
             class="text-ink hover:text-accent-strong"
+            (mousedown)="$event.stopPropagation()"
+            (touchstart)="$event.stopPropagation()"
           >
             {{ task().title }}
           </a>
         </h3>
-        <label class="shrink-0">
+        <label
+          class="shrink-0"
+          (mousedown)="$event.stopPropagation()"
+          (touchstart)="$event.stopPropagation()"
+        >
           <span class="sr-only">Move "{{ task().title }}" to status</span>
           <select
             data-testid="status-menu"

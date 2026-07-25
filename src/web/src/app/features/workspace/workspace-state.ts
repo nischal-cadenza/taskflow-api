@@ -180,9 +180,9 @@ export class WorkspaceState {
    * dirty field is saved (per-field merge), and a failure visibly restores
    * the previous position with a retry.
    */
-  async moveTask(task: TaskDto, to: TaskItemStatus): Promise<void> {
+  async moveTask(task: TaskDto, to: TaskItemStatus): Promise<boolean> {
     const from = task.status;
-    if (from === to) return;
+    if (from === to) return true;
 
     this.applyMove(task, from, to);
     try {
@@ -191,12 +191,14 @@ export class WorkspaceState {
         body: { status: to },
       });
       this.replaceTask(updated);
+      return true;
     } catch {
       this.applyMove({ ...task, status: to }, to, from);
       this.toasts.show(`"${task.title}" wasn't saved. The move was undone.`, {
         tone: 'danger',
         action: { label: 'Retry', run: () => void this.moveTask(task, to) },
       });
+      return false;
     }
   }
 

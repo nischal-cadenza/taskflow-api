@@ -124,18 +124,18 @@
 
 ### Tests for User Story 3 (MANDATORY — write first, observe failing) ⚠️
 
-- [ ] T044 [P] [US3] Failing specs for detail state service (task + comments + activity as paged state, load-more appends without losing place): `src/web/src/app/features/task/task-detail-state.spec.ts`
-- [ ] T045 [P] [US3] Failing specs for detail panel (title, description, status, priority, assignee, due date + overdue, full label list, created/updated times; "No description"/"Unassigned"/"No due date" presentations; Escape/close returns to workspace; direct-address open): `src/web/src/app/features/task/task-detail.spec.ts`
-- [ ] T046 [P] [US3] Failing specs for comments (oldest-first with author + time, edited marker, add form 1–2000 validation, edit control on own comments only, delete per author/owner/Admin matrix with confirm): `src/web/src/app/features/task/comments.spec.ts`
-- [ ] T047 [P] [US3] Failing specs for activity rendering (Created, FieldChanged with old→new values, LabelAdded/LabelRemoved; chronological; read-only): `src/web/src/app/features/task/activity.spec.ts`
+- [X] T044 [P] [US3] Failing specs for detail state service (task + comments + activity as paged state, load-more appends without losing place): `src/web/src/app/features/task/task-detail-state.spec.ts`
+- [X] T045 [P] [US3] Failing specs for detail panel (title, description, status, priority, assignee, due date + overdue, full label list, created/updated times; "No description"/"Unassigned"/"No due date" presentations; Escape/close returns to workspace; direct-address open): `src/web/src/app/features/task/task-detail.spec.ts`
+- [X] T046 [P] [US3] Failing specs for comments (oldest-first with author + time, edited marker, add form 1–2000 validation, edit control on own comments only, delete per author/owner/Admin matrix with confirm): `src/web/src/app/features/task/comments.spec.ts`
+- [X] T047 [P] [US3] Failing specs for activity rendering (Created, FieldChanged with old→new values, LabelAdded/LabelRemoved; chronological; read-only): `src/web/src/app/features/task/activity.spec.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T048 [US3] Task detail state service: `src/web/src/app/features/task/task-detail-state.ts`
-- [ ] T049 [US3] Detail overlay panel on the routed task address (focus-trapped dialog over the workspace, close/Escape navigates back): `src/web/src/app/features/task/task-detail.ts` + `task-detail.html`
-- [ ] T050 [US3] Comments section (thread, add, edit-own, permission-gated delete via confirm dialog): `src/web/src/app/features/task/comments.ts`
-- [ ] T051 [US3] Activity section with load-more (user-facing label: "Activity" — the spec's "audit history" concept): `src/web/src/app/features/task/activity.ts`
-- [ ] T052 [US3] E2E journey + browser evidence (open from board, list, and direct link; absent-value task; add + edit own comment; verify no edit control on another author's; delete with confirm; audit entries appear): `src/web/e2e/us3-detail.spec.ts`
+- [X] T048 [US3] Task detail state service: `src/web/src/app/features/task/task-detail-state.ts`
+- [X] T049 [US3] Detail overlay panel on the routed task address (focus-trapped dialog over the workspace, close/Escape navigates back): `src/web/src/app/features/task/task-detail.ts` + `task-detail.html`
+- [X] T050 [US3] Comments section (thread, add, edit-own, permission-gated delete via confirm dialog): `src/web/src/app/features/task/comments.ts`
+- [X] T051 [US3] Activity section with load-more (user-facing label: "Activity" — the spec's "audit history" concept): `src/web/src/app/features/task/activity.ts`
+- [X] T052 [US3] E2E journey + browser evidence (open from board, list, and direct link; absent-value task; add + edit own comment; verify no edit control on another author's; delete with confirm; audit entries appear): `src/web/e2e/us3-detail.spec.ts`
 
 **Checkpoint**: Data depth + permission model visibly demonstrable
 

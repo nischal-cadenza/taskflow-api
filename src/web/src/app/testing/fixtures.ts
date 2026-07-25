@@ -90,3 +90,39 @@ export const pagedProjects = (
 
 /** Lets pending promises and signal effects settle in zoneless tests. */
 export const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve));
+
+export const comment = (
+  overrides: Partial<import('../api/models/comment-dto').CommentDto> = {},
+): import('../api/models/comment-dto').CommentDto => ({
+  id: 'comment-1',
+  taskId: 'task-1',
+  author: demoSummary,
+  body: 'Looks good to me.',
+  isEdited: false,
+  createdAtUtc: '2026-07-10T10:00:00Z',
+  updatedAtUtc: '2026-07-10T10:00:00Z',
+  ...overrides,
+});
+
+export const activityEntry = (
+  overrides: Partial<import('../api/models/activity-dto').ActivityDto> = {},
+): import('../api/models/activity-dto').ActivityDto => ({
+  id: 'activity-1',
+  taskId: 'task-1',
+  actor: demoSummary,
+  type: 'Created',
+  field: null,
+  oldValue: null,
+  newValue: null,
+  occurredAtUtc: '2026-07-01T09:00:00Z',
+  ...overrides,
+});
+
+export const paged = <T>(items: T[], overrides: Record<string, unknown> = {}) => ({
+  items,
+  page: 1,
+  pageSize: 20,
+  totalCount: items.length,
+  totalPages: items.length > 0 ? 1 : 0,
+  ...overrides,
+});
