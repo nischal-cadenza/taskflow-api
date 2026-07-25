@@ -69,7 +69,7 @@
 
 - [ ] T019 [P] [US1] Failing specs for sign-in page (required fields, wrong-credentials message reveals nothing else, redirect-if-authenticated, return-address continuation): `src/web/src/app/features/sign-in/sign-in.spec.ts`
 - [ ] T020 [P] [US1] Failing specs for projects overview (loading/empty/error triad, card shows name/description/owner, open navigates): `src/web/src/app/features/projects/projects.spec.ts`
-- [ ] T021 [P] [US1] Failing specs for workspace state service (one status-filtered query per column, truthful `totalCount` per column, project header load, session-scoped view preference): `src/web/src/app/features/workspace/workspace-state.spec.ts`
+- [ ] T021 [P] [US1] Failing specs for workspace state service (one status-filtered query per column, truthful `totalCount` per column, project header load, view preference persisted to `sessionStorage` — restored after reload within the session, cleared on sign-out): `src/web/src/app/features/workspace/workspace-state.spec.ts`
 - [ ] T022 [P] [US1] Failing specs for board view (exactly four columns with counts; card facts: title, priority, due date + overdue badge, assignee/unassigned, labels with +N overflow; swipeable single-column mode at narrow viewport with current-column indicator): `src/web/src/app/features/workspace/board.spec.ts`
 - [ ] T023 [P] [US1] Failing specs for list view + view toggle (same tasks and facts, toggle persists for the session): `src/web/src/app/features/workspace/list.spec.ts`
 
@@ -98,7 +98,7 @@
 - [ ] T031 [P] [US2] Failing specs for filter model → query-param mapping (one value per dimension: status, priority, assignee, label, due range, overdue; combinable with search; defaults createdAt/desc): `src/web/src/app/features/workspace/filters.spec.ts`
 - [ ] T032 [P] [US2] Failing specs for filter bar UI (active-filter chips, individual remove, clear-all, member/label pickers fed from project data): `src/web/src/app/features/workspace/filter-bar.spec.ts`
 - [ ] T033 [P] [US2] Failing specs for search + filtered-empty state (case-insensitive term, visible result count, designed no-match state with clear action distinct from error) extending `src/web/src/app/features/workspace/workspace-state.spec.ts`
-- [ ] T034 [P] [US2] Failing specs for status moves (optimistic move, rollback + plain-language retry on failure, keyboard move menu, board collapse to matching column under status filter with one-step clear): `src/web/src/app/features/workspace/status-move.spec.ts`
+- [ ] T034 [P] [US2] Failing specs for status moves (optimistic move, rollback + plain-language retry on failure, keyboard move menu asserted from both a board card and a list row, board collapse to matching column under status filter with one-step clear): `src/web/src/app/features/workspace/status-move.spec.ts`
 - [ ] T035 [P] [US2] Failing specs for list sorting (createdAt default newest, dueDate asc puts null-due last, priority, title) extending `src/web/src/app/features/workspace/list.spec.ts`
 
 ### Implementation for User Story 2
@@ -134,7 +134,7 @@
 - [ ] T048 [US3] Task detail state service: `src/web/src/app/features/task/task-detail-state.ts`
 - [ ] T049 [US3] Detail overlay panel on the routed task address (focus-trapped dialog over the workspace, close/Escape navigates back): `src/web/src/app/features/task/task-detail.ts` + `task-detail.html`
 - [ ] T050 [US3] Comments section (thread, add, edit-own, permission-gated delete via confirm dialog): `src/web/src/app/features/task/comments.ts`
-- [ ] T051 [US3] Activity section with load-more: `src/web/src/app/features/task/activity.ts`
+- [ ] T051 [US3] Activity section with load-more (user-facing label: "Activity" — the spec's "audit history" concept): `src/web/src/app/features/task/activity.ts`
 - [ ] T052 [US3] E2E journey + browser evidence (open from board, list, and direct link; absent-value task; add + edit own comment; verify no edit control on another author's; delete with confirm; audit entries appear): `src/web/e2e/us3-detail.spec.ts`
 
 **Checkpoint**: Data depth + permission model visibly demonstrable

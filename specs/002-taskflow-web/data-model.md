@@ -70,8 +70,10 @@ reference only; the generated code in `src/web/src/app/api/` is authoritative.
 
 ### ViewPreference (features/workspace)
 
-- `'board' | 'list'`, default `'board'`; session-scoped (FR-011). Not encoded in the
-  URL — addresses identify resources (FR-007), not view modes.
+- `'board' | 'list'`, default `'board'`; session-scoped (FR-011) and persisted to
+  `sessionStorage` beside the session envelope, so it survives reloads within the
+  same session (FR-003/SC-009) and clears with sign-out. Not encoded in the URL —
+  addresses identify resources (FR-007), not view modes.
 
 ### TaskDetailState (features/task)
 
