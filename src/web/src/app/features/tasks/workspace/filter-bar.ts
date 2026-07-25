@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 
 import { Api } from '../../../platform/api/generated/api';
 import type { LabelDto } from '../../../platform/api/generated/models/label-dto';
@@ -207,6 +207,9 @@ export class FilterBar {
 
   constructor() {
     void this.loadPickers();
+    // A debounced search that outlives the bar would re-filter whichever
+    // project the workspace has moved on to.
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.searchTimer));
   }
 
   protected onSearch(event: Event): void {
