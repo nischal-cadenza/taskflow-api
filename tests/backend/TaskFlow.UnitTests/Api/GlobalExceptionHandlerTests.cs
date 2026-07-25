@@ -1,5 +1,7 @@
+using System.Data.Common;
 using FluentAssertions;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using TaskFlow.Api.Infrastructure;
@@ -52,6 +54,49 @@ public class GlobalExceptionHandlerTests
         context.Response.StatusCode.Should().Be(StatusCodes.Status413PayloadTooLarge);
         written.Should().ContainSingle()
             .Which.ProblemDetails.Status.Should().Be(StatusCodes.Status413PayloadTooLarge);
+    }
+
+    [Fact]
+    public async Task A_lost_race_on_a_unique_index_is_answered_409()
+    {
+        var (handler, context, written) = Build();
+
+        // Every "already exists" check is read-then-write, so two concurrent
+        // callers can both pass it and the database decides the loser. That is
+        // the same conflict the sequential path answers 409 for.
+        await handler.TryHandleAsync(
+            context,
+            new DbUpdateException("insert failed", new UniqueViolation()),
+            CancellationToken.None);
+
+        context.Response.StatusCode.Should().Be(StatusCodes.Status409Conflict);
+        written.Should().ContainSingle()
+            .Which.ProblemDetails.Status.Should().Be(StatusCodes.Status409Conflict);
+    }
+
+    [Fact]
+    public async Task Any_other_persistence_failure_is_still_a_500()
+    {
+        var (handler, context, written) = Build();
+
+        await handler.TryHandleAsync(
+            context,
+            new DbUpdateException("deadlock", new ForeignKeyViolation()),
+            CancellationToken.None);
+
+        context.Response.StatusCode.Should().Be(StatusCodes.Status500InternalServerError);
+    }
+
+    /// <summary>SQLSTATE 23505 — unique_violation.</summary>
+    private sealed class UniqueViolation : DbException
+    {
+        public override string SqlState => "23505";
+    }
+
+    /// <summary>SQLSTATE 23503 — foreign_key_violation, a genuine fault here.</summary>
+    private sealed class ForeignKeyViolation : DbException
+    {
+        public override string SqlState => "23503";
     }
 
     [Fact]

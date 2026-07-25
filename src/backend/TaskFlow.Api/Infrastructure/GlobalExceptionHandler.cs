@@ -1,4 +1,6 @@
+using System.Data.Common;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 
 namespace TaskFlow.Api.Infrastructure;
 
@@ -11,6 +13,10 @@ public sealed class GlobalExceptionHandler(
     ILogger<GlobalExceptionHandler> logger,
     IProblemDetailsService problemDetailsService) : IExceptionHandler
 {
+    /// <summary>SQLSTATE unique_violation.</summary>
+    private const string UniqueViolation = "23505";
+
+
     public async ValueTask<bool> TryHandleAsync(
         HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
@@ -24,6 +30,19 @@ public sealed class GlobalExceptionHandler(
                 httpContext.Request.Method, httpContext.Request.Path);
 
             return await WriteAsync(httpContext, badRequest.StatusCode, "The request could not be read.");
+        }
+
+        // Every "already exists" rule is read-then-write, so two concurrent
+        // callers can both pass the check and the unique index decides the
+        // loser. That is the same conflict the sequential path answers 409 for,
+        // not a server fault.
+        if (exception is DbUpdateException { InnerException: DbException { SqlState: UniqueViolation } })
+        {
+            logger.LogInformation("Conflicting concurrent write for {Method} {Path}",
+                httpContext.Request.Method, httpContext.Request.Path);
+
+            return await WriteAsync(
+                httpContext, StatusCodes.Status409Conflict, "That change conflicts with an existing record.");
         }
 
         logger.LogError(exception, "Unhandled exception handling {Method} {Path}",
