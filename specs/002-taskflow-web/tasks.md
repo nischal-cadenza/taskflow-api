@@ -27,13 +27,13 @@
 
 **Purpose**: Scaffold the Angular workspace and every quality gate before any feature code
 
-- [ ] T001 Scaffold Angular 22 workspace at `src/web` (standalone, zoneless, `strict: true`, Vitest unit runner, CSS) with `src/web/package.json` scripts: `start`, `build`, `test`, `lint`, `format:check`, `e2e`, `generate:api`; verify the scaffold smoke spec passes
-- [ ] T002 [P] Enforce `strictTemplates` and fail-on-warning budgets in `src/web/tsconfig.json` and `src/web/angular.json`
-- [ ] T003 [P] Configure angular-eslint in `src/web/eslint.config.js` and Prettier in `src/web/.prettierrc` (generated `src/app/api/` excluded from both)
-- [ ] T004 [P] Define the Tailwind v4 `@theme` design-token system (color palette, type scale, spacing, radii, elevation, motion durations + `prefers-reduced-motion` handling) in `src/web/src/styles.css`; commit the self-hosted variable font under `src/web/public/fonts/` (no CDN)
-- [ ] T005 [P] Create dev proxy `src/web/proxy.conf.json` (`/api`, `/openapi` → `http://localhost:5153`) and wire it into `npm start`; confirm zero backend/CORS changes needed
-- [ ] T006 [P] Configure Playwright in `src/web/e2e/playwright.config.ts` (baseURL `http://localhost:4200`, trace + screenshot retention as evidence artifacts)
-- [ ] T007 Add `frontend` job to `.github/workflows/ci.yml` (Node 22: `npm ci`, lint, format check, strict build, unit tests) running alongside — never instead of — the existing backend job
+- [X] T001 Scaffold Angular 22 workspace at `src/web` (standalone, zoneless, `strict: true`, Vitest unit runner, CSS) with `src/web/package.json` scripts: `start`, `build`, `test`, `lint`, `format:check`, `e2e`, `generate:api`; verify the scaffold smoke spec passes
+- [X] T002 [P] Enforce `strictTemplates` and fail-on-warning budgets in `src/web/tsconfig.json` and `src/web/angular.json`
+- [X] T003 [P] Configure angular-eslint in `src/web/eslint.config.js` and Prettier in `src/web/.prettierrc` (generated `src/app/api/` excluded from both)
+- [X] T004 [P] Define the Tailwind v4 `@theme` design-token system (color palette, type scale, spacing, radii, elevation, motion durations + `prefers-reduced-motion` handling) in `src/web/src/styles.css`; commit the self-hosted variable font under `src/web/public/fonts/` (no CDN)
+- [X] T005 [P] Create dev proxy `src/web/proxy.conf.json` (`/api`, `/openapi` → `http://localhost:5153`) and wire it into `npm start`; confirm zero backend/CORS changes needed
+- [X] T006 [P] Configure Playwright in `src/web/e2e/playwright.config.ts` (baseURL `http://localhost:4200`, trace + screenshot retention as evidence artifacts)
+- [X] T007 Add `frontend` job to `.github/workflows/ci.yml` (Node 22: `npm ci`, lint, format check, strict build, unit tests) running alongside — never instead of — the existing backend job
 
 ---
 
