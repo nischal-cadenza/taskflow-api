@@ -135,4 +135,30 @@ describe('Comments section', () => {
     expect(element.textContent).toContain('Revised remark');
     expect(element.textContent).toContain('Edited');
   });
+
+  it('keeps the draft and explains when posting fails (US5-4)', async () => {
+    await seedThread([comment()]);
+    const fixture = await create();
+    const element = fixture.nativeElement as HTMLElement;
+
+    const textarea = element.querySelector('#new-comment') as HTMLTextAreaElement;
+    textarea.value = 'Precious unsent words';
+    textarea.dispatchEvent(new Event('input'));
+    (element.querySelector('form button[type="submit"]') as HTMLButtonElement).click();
+    await settle();
+    controller
+      .expectOne((r) => r.url === '/api/v1/tasks/task-1/comments' && r.method === 'POST')
+      .flush(null, { status: 503, statusText: 'Service Unavailable' });
+    await settle();
+    await fixture.whenStable();
+
+    expect(textarea.value).toBe('Precious unsent words');
+    expect(element.textContent).toMatch(/your text is still here/i);
+  });
+
+  it('shows a designed empty state for a comment-less task', async () => {
+    await seedThread([]);
+    const fixture = await create();
+    expect((fixture.nativeElement as HTMLElement).textContent).toMatch(/no comments yet/i);
+  });
 });

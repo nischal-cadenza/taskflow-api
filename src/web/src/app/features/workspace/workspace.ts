@@ -26,12 +26,25 @@ import { WorkspaceState } from './workspace-state';
     <div class="flex flex-col gap-4">
       @switch (state.project().status) {
         @case ('error') {
-          <div
-            class="flex flex-col items-center gap-3 rounded-card border border-danger/30 bg-danger-soft px-6 py-10 text-center"
-          >
-            <p class="text-sm text-danger">Couldn't open this project.</p>
-            <button appButton variant="ghost" type="button" (click)="reload()">Try again</button>
-          </div>
+          @if (isConcealed()) {
+            <!-- Missing and inaccessible are indistinguishable (FR-028). -->
+            <section
+              class="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-24 text-center"
+            >
+              <h1 class="text-xl font-semibold text-ink">This project isn't available</h1>
+              <p class="text-sm leading-relaxed text-ink-muted">
+                The address may be wrong, or this project may no longer be here.
+              </p>
+              <a appButton routerLink="/projects">Go to projects</a>
+            </section>
+          } @else {
+            <div
+              class="flex flex-col items-center gap-3 rounded-card border border-danger/30 bg-danger-soft px-6 py-10 text-center"
+            >
+              <p class="text-sm text-danger">Couldn't open this project.</p>
+              <button appButton variant="ghost" type="button" (click)="reload()">Try again</button>
+            </div>
+          }
         }
         @default {
           <header class="flex flex-wrap items-end justify-between gap-3">
@@ -82,6 +95,11 @@ export class Workspace {
         untracked(() => void this.state.loadList());
       }
     });
+  }
+
+  protected isConcealed(): boolean {
+    const project = this.state.project();
+    return project.status === 'error' && project.problem.kind === 'not-found';
   }
 
   protected projectName(): string {

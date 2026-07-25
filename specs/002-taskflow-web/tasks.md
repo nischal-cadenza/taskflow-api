@@ -174,16 +174,16 @@
 
 ### Tests for User Story 5 (MANDATORY — write first, observe failing) ⚠️
 
-- [ ] T062 [P] [US5] Failing specs for the expired-session flow (mid-action rejection → session cleared + notice on sign-in + return to prior screen; no stale data rendered) extending `src/web/src/app/core/auth/auth.interceptor.spec.ts` and `src/web/src/app/features/sign-in/sign-in.spec.ts`
-- [ ] T063 [P] [US5] Failing specs for error surfaces (retry action on every data-load failure; failed saves retain form input; refusals leave screens usable) extending `projects.spec.ts`, `workspace-state.spec.ts`, `task-detail-state.spec.ts`, `task-form.spec.ts`
-- [ ] T064 [P] [US5] Failing specs for the state triad (loading skeletons per screen; designed empty states: no projects, empty column, filtered-empty vs error distinction, no comments, no history) extending the respective feature specs
+- [X] T062 [P] [US5] Failing specs for the expired-session flow (mid-action rejection → session cleared + notice on sign-in + return to prior screen; no stale data rendered) extending `src/web/src/app/core/auth/auth.interceptor.spec.ts` and `src/web/src/app/features/sign-in/sign-in.spec.ts`
+- [X] T063 [P] [US5] Failing specs for error surfaces (retry action on every data-load failure; failed saves retain form input; refusals leave screens usable) extending `projects.spec.ts`, `workspace-state.spec.ts`, `task-detail-state.spec.ts`, `task-form.spec.ts`
+- [X] T064 [P] [US5] Failing specs for the state triad (loading skeletons per screen; designed empty states: no projects, empty column, filtered-empty vs error distinction, no comments, no history) extending the respective feature specs
 
 ### Implementation for User Story 5
 
-- [ ] T065 [US5] Session-expired notice + return-to-place polish on sign-in; audit that no token or credential ever appears in addresses or logs: `src/web/src/app/features/sign-in/sign-in.ts` + `src/web/src/app/core/auth/session-store.ts`
-- [ ] T066 [US5] Retry affordances and failed-save input retention across all surfaces: `projects.ts`, `workspace-state.ts`, `board.ts`, `list.ts`, `task-detail.ts`, `comments.ts`, `task-form.ts`
-- [ ] T067 [US5] Loading skeletons + designed empty states for every data-bearing screen (FR-029 triad complete, raw technical text nowhere): feature templates + `src/web/src/app/shared/ui/empty-state.ts` usage
-- [ ] T068 [US5] E2E resilience journey + browser evidence (forced expiry → return-to-place; unknown/foreign task address → not-available; API stopped → error state → retry after restart succeeds; failed save retains input; mid-session reload restores signed-in view): `src/web/e2e/us5-resilience.spec.ts`
+- [X] T065 [US5] Session-expired notice + return-to-place polish on sign-in; audit that no token or credential ever appears in addresses or logs: `src/web/src/app/features/sign-in/sign-in.ts` + `src/web/src/app/core/auth/session-store.ts`
+- [X] T066 [US5] Retry affordances and failed-save input retention across all surfaces: `projects.ts`, `workspace-state.ts`, `board.ts`, `list.ts`, `task-detail.ts`, `comments.ts`, `task-form.ts`
+- [X] T067 [US5] Loading skeletons + designed empty states for every data-bearing screen (FR-029 triad complete, raw technical text nowhere): feature templates + `src/web/src/app/shared/ui/empty-state.ts` usage
+- [X] T068 [US5] E2E resilience journey + browser evidence (forced expiry → return-to-place; unknown/foreign task address → not-available; API stopped → error state → retry after restart succeeds; failed save retains input; mid-session reload restores signed-in view): `src/web/e2e/us5-resilience.spec.ts`
 
 **Checkpoint**: All five stories complete and independently demonstrated
 

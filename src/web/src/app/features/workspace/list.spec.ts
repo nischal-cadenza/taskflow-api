@@ -122,4 +122,53 @@ describe('List view', () => {
     expect(state.sort().by).toBe('dueDate');
     expect(state.sort().dir).toBe('asc');
   });
+
+  it('distinguishes a filtered-empty state (clear action) from a plain empty project', async () => {
+    const state = TestBed.inject(WorkspaceState);
+    state.currentProjectId = 'project-1';
+    state.updateFilters({ search: 'zzz' });
+    await settle();
+    for (const status of ['To Do', 'In Progress', 'In Review', 'Done']) {
+      controller
+        .expectOne(
+          (r) => r.url === '/api/v1/projects/project-1/tasks' && r.params.get('Status') === status,
+        )
+        .flush(pagedTasks([]));
+    }
+    void state.loadList();
+    await settle();
+    controller
+      .expectOne(
+        (r) => r.url === '/api/v1/projects/project-1/tasks' && r.params.get('Status') === null,
+      )
+      .flush(pagedTasks([]));
+    await settle();
+
+    const fixture = TestBed.createComponent(List);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toMatch(/no tasks match/i);
+    const clear = Array.from(element.querySelectorAll('button')).find((b) =>
+      b.textContent?.match(/clear filters/i),
+    ) as HTMLButtonElement;
+    expect(clear).toBeDefined();
+
+    clear.click();
+    await settle();
+    for (const status of ['To Do', 'In Progress', 'In Review', 'Done']) {
+      controller
+        .expectOne(
+          (r) => r.url === '/api/v1/projects/project-1/tasks' && r.params.get('Status') === status,
+        )
+        .flush(pagedTasks([]));
+    }
+    controller
+      .expectOne(
+        (r) => r.url === '/api/v1/projects/project-1/tasks' && r.params.get('Status') === null,
+      )
+      .flush(pagedTasks([]));
+    await settle();
+    await fixture.whenStable();
+    expect(element.textContent).toMatch(/no tasks here yet/i);
+  });
 });
