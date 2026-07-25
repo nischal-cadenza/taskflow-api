@@ -71,6 +71,34 @@ public class ActivityEndpointTests(ApiFixture app) : IClassFixture<ApiFixture>
     }
 
     [Fact]
+    public async Task History_of_a_task_created_with_labels_still_starts_with_Created()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var owner = await app.RegisterUserAsync(cancellationToken: cancellationToken);
+        using var client = app.ClientFor(owner);
+
+        var project = await client.PostAsJsonAsync("/api/v1/projects",
+            new { name = $"Labelled-{Guid.NewGuid():N}" }, cancellationToken);
+        var projectId = (await project.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)).GetProperty("id").GetGuid();
+        var label = await client.PostAsJsonAsync($"/api/v1/projects/{projectId}/labels",
+            new { name = "at-birth" }, cancellationToken);
+        var labelId = (await label.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)).GetProperty("id").GetGuid();
+
+        var created = await client.PostAsJsonAsync($"/api/v1/projects/{projectId}/tasks",
+            new { title = "Born labelled", labelIds = new[] { labelId } }, cancellationToken);
+        var taskId = (await created.Content.ReadFromJsonAsync<JsonElement>(cancellationToken)).GetProperty("id").GetGuid();
+
+        var page = await client.GetFromJsonAsync<JsonElement>(
+            $"/api/v1/tasks/{taskId}/activity", cancellationToken);
+        var items = page.GetProperty("items").EnumerateArray().ToList();
+
+        items.Should().HaveCount(2, "Created + LabelAdded");
+        items.First().GetProperty("type").GetString().Should().Be("Created",
+            "a task cannot be labelled before it exists (FR-025 chronological order)");
+        items.Last().GetProperty("type").GetString().Should().Be("LabelAdded");
+    }
+
+    [Fact]
     public async Task History_is_paginated_and_concealed_from_non_members()
     {
         var cancellationToken = TestContext.Current.CancellationToken;

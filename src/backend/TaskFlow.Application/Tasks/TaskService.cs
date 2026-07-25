@@ -66,14 +66,17 @@ public sealed class TaskService(
             AssigneeId = assignee?.Id,
             Assignee = assignee,
         };
+        db.Tasks.Add(task);
+
+        // Creation is recorded before the labels it was born with, so the
+        // history reads chronologically (FR-025).
+        activityRecorder.RecordCreated(task.Id, callerId);
         foreach (var label in labels)
         {
             task.Labels.Add(new TaskLabel { TaskId = task.Id, LabelId = label.Id, Label = label });
             activityRecorder.RecordLabelAdded(task.Id, callerId, label.Name);
         }
 
-        db.Tasks.Add(task);
-        activityRecorder.RecordCreated(task.Id, callerId);
         await db.SaveChangesAsync(cancellationToken);
 
         return ServiceResult<TaskDto>.Success(TaskDto.From(task, TodayUtc()));
