@@ -4,10 +4,10 @@ import { Component, computed, effect, inject, input, untracked } from '@angular/
 import { Router, RouterLink } from '@angular/router';
 
 import type { TaskItemStatus } from '../../platform/api/generated/models/task-item-status';
-import { BadgeComponent } from '../../shared/ui/badge';
-import { ButtonDirective } from '../../shared/ui/button';
-import { AppDialog } from '../../shared/ui/dialog';
-import { SkeletonComponent } from '../../shared/ui/skeleton';
+import { BadgeComponent } from '../../design-system/badge';
+import { ButtonDirective } from '../../design-system/button';
+import { AppDialog } from '../../design-system/dialog';
+import { SkeletonComponent } from '../../design-system/skeleton';
 import { PRIORITY_TONE } from './workspace/tones';
 import { BOARD_STATUSES, WorkspaceState } from './workspace/workspace-state';
 import { Activity } from './activity';

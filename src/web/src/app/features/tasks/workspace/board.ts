@@ -4,9 +4,9 @@ import { Component, inject, signal } from '@angular/core';
 
 import type { TaskDto } from '../../../platform/api/generated/models/task-dto';
 import type { TaskItemStatus } from '../../../platform/api/generated/models/task-item-status';
-import { BadgeComponent } from '../../../shared/ui/badge';
-import { ButtonDirective } from '../../../shared/ui/button';
-import { SkeletonComponent } from '../../../shared/ui/skeleton';
+import { BadgeComponent } from '../../../design-system/badge';
+import { ButtonDirective } from '../../../design-system/button';
+import { SkeletonComponent } from '../../../design-system/skeleton';
 import { hasMore } from '../../../platform/state/async-state';
 import { TaskCard } from './task-card';
 import { WorkspaceState } from './workspace-state';

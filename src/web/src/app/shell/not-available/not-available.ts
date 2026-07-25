@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ButtonDirective } from '../../shared/ui/button';
+import { ButtonDirective } from '../../design-system/button';
 
 /**
  * The single "not available" treatment (FR-028): missing and inaccessible are

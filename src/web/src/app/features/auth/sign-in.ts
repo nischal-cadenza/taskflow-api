@@ -6,7 +6,7 @@ import { Api } from '../../platform/api/generated/api';
 import { apiV1AuthLoginPost } from '../../platform/api/generated/fn/auth/api-v-1-auth-login-post';
 import { SessionStore } from '../../platform/auth/session-store';
 import { toUiProblem } from '../../platform/http/problem';
-import { ButtonDirective } from '../../shared/ui/button';
+import { ButtonDirective } from '../../design-system/button';
 
 @Component({
   selector: 'app-sign-in',

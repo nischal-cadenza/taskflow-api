@@ -17,9 +17,9 @@ import type { PatchTaskRequest } from '../../platform/api/generated/models/patch
 import type { TaskDto } from '../../platform/api/generated/models/task-dto';
 import type { UserSummaryDto } from '../../platform/api/generated/models/user-summary-dto';
 import { toUiProblem } from '../../platform/http/problem';
-import { ButtonDirective } from '../../shared/ui/button';
-import { AppDialog } from '../../shared/ui/dialog';
-import { SkeletonComponent } from '../../shared/ui/skeleton';
+import { ButtonDirective } from '../../design-system/button';
+import { AppDialog } from '../../design-system/dialog';
+import { SkeletonComponent } from '../../design-system/skeleton';
 import { BOARD_STATUSES, WorkspaceState } from './workspace/workspace-state';
 import type { ConfirmsDiscard } from './form-guard';
 

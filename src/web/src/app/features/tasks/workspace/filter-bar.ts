@@ -6,7 +6,7 @@ import { apiV1ProjectsProjectIdMembersGet } from '../../../platform/api/generate
 import type { LabelDto } from '../../../platform/api/generated/models/label-dto';
 import type { TaskPriority } from '../../../platform/api/generated/models/task-priority';
 import type { UserSummaryDto } from '../../../platform/api/generated/models/user-summary-dto';
-import { ButtonDirective } from '../../../shared/ui/button';
+import { ButtonDirective } from '../../../design-system/button';
 import { BOARD_STATUSES, WorkspaceState, type WorkspaceFilters } from './workspace-state';
 
 const PRIORITIES: readonly TaskPriority[] = ['Low', 'Medium', 'High', 'Critical'];

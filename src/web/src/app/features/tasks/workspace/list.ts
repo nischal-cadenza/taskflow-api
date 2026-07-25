@@ -5,10 +5,10 @@ import { RouterLink } from '@angular/router';
 import type { TaskDto } from '../../../platform/api/generated/models/task-dto';
 import type { TaskItemStatus } from '../../../platform/api/generated/models/task-item-status';
 import { hasMore } from '../../../platform/state/async-state';
-import { BadgeComponent } from '../../../shared/ui/badge';
-import { ButtonDirective } from '../../../shared/ui/button';
-import { EmptyStateComponent } from '../../../shared/ui/empty-state';
-import { SkeletonComponent } from '../../../shared/ui/skeleton';
+import { BadgeComponent } from '../../../design-system/badge';
+import { ButtonDirective } from '../../../design-system/button';
+import { EmptyStateComponent } from '../../../design-system/empty-state';
+import { SkeletonComponent } from '../../../design-system/skeleton';
 import { PRIORITY_TONE, STATUS_TONE } from './tones';
 import { BOARD_STATUSES, WorkspaceState, type SortBy } from './workspace-state';
 

@@ -135,7 +135,7 @@ src/web/                         # Angular 22 workspace (this feature; backend u
 │       │   └── tasks/           # detail panel (comments, activity), create/edit form,
 │       │       └── workspace/   # board (columns, cards, drag), list view, filter bar,
 │       │                        #   view toggle and per-column paging
-│       └── shared/ui/           # button, badge, dialog shell, empty-state, skeleton,
+│       └── design-system/       # button, badge, dialog shell, empty-state, skeleton,
 │                                #   toast/announcer, form field — custom, token-styled
 └── e2e/                         # Playwright: one spec per user story + states sweep
 ```

@@ -4,9 +4,9 @@ import { Component, inject, input, signal } from '@angular/core';
 import type { CommentDto } from '../../platform/api/generated/models/comment-dto';
 import { SessionStore } from '../../platform/auth/session-store';
 import { hasMore } from '../../platform/state/async-state';
-import { ButtonDirective } from '../../shared/ui/button';
-import { AppDialog } from '../../shared/ui/dialog';
-import { SkeletonComponent } from '../../shared/ui/skeleton';
+import { ButtonDirective } from '../../design-system/button';
+import { AppDialog } from '../../design-system/dialog';
+import { SkeletonComponent } from '../../design-system/skeleton';
 import { TaskDetailState } from './task-detail-state';
 
 const MAX_COMMENT_LENGTH = 2000;

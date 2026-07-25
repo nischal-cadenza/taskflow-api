@@ -51,8 +51,8 @@
 - [X] T013 Test-first auth interceptor (attach bearer to API calls; on 401 clear session and route to `/sign-in` carrying the return address): `src/web/src/app/platform/auth/auth.interceptor.spec.ts` → `src/web/src/app/platform/auth/auth.interceptor.ts`
 - [X] T014 [P] Test-first route guards (`authGuard` for protected routes, `redirectIfAuthenticated` for `/sign-in`): `src/web/src/app/platform/auth/auth.guard.spec.ts` → `src/web/src/app/platform/auth/auth.guard.ts`
 - [X] T015 App shell, config, and routes: `src/web/src/app/app.config.ts` (zoneless, router, `withInterceptors`), `src/web/src/app/app.routes.ts` (`/sign-in`, `/projects`, `/projects/:projectId`, `/projects/:projectId/tasks/:taskId`, `**` → not-available; lazy features), `src/web/src/app/shell/app.ts` shell (skip link, header with signed-in name + always-reachable sign-out, `main` landmark) with `src/web/src/app/shell/app.spec.ts`
-- [X] T016 [P] Test-first shared primitives (token-styled, visible focus states): button, badge, skeleton, empty-state in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
-- [X] T017 [P] Test-first overlay primitives: CDK Dialog shell (focus trap, Escape, labelled-by) + confirm dialog + toast/announcer service (CDK `LiveAnnouncer`) in `src/web/src/app/shared/ui/` with co-located `*.spec.ts`
+- [X] T016 [P] Test-first shared primitives (token-styled, visible focus states): button, badge, skeleton, empty-state in `src/web/src/app/design-system/` with co-located `*.spec.ts`
+- [X] T017 [P] Test-first overlay primitives: CDK Dialog shell (focus trap, Escape, labelled-by) + confirm dialog + toast/announcer service (CDK `LiveAnnouncer`) in `src/web/src/app/design-system/` with co-located `*.spec.ts`
 - [X] T018 Test-first "not available" screen (concealment-preserving copy, path back to `/projects`) wired to the `**` route and reusable for 404 treatments: `src/web/src/app/shell/not-available/not-available.spec.ts` → `not-available.ts`
 
 **Checkpoint**: Foundation ready — user story phases can begin
@@ -182,7 +182,7 @@
 
 - [X] T065 [US5] Session-expired notice + return-to-place polish on sign-in; audit that no token or credential ever appears in addresses or logs: `src/web/src/app/features/auth/sign-in.ts` + `src/web/src/app/platform/auth/session-store.ts`
 - [X] T066 [US5] Retry affordances and failed-save input retention across all surfaces: `projects.ts`, `workspace-state.ts`, `board.ts`, `list.ts`, `task-detail.ts`, `comments.ts`, `task-form.ts`
-- [X] T067 [US5] Loading skeletons + designed empty states for every data-bearing screen (FR-029 triad complete, raw technical text nowhere): feature templates + `src/web/src/app/shared/ui/empty-state.ts` usage
+- [X] T067 [US5] Loading skeletons + designed empty states for every data-bearing screen (FR-029 triad complete, raw technical text nowhere): feature templates + `src/web/src/app/design-system/empty-state.ts` usage
 - [X] T068 [US5] E2E resilience journey + browser evidence (forced expiry → return-to-place; unknown/foreign task address → not-available; API stopped → error state → retry after restart succeeds; failed save retains input; mid-session reload restores signed-in view): `src/web/e2e/us5-resilience.spec.ts`
 
 **Checkpoint**: All five stories complete and independently demonstrated

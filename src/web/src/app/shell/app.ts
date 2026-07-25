@@ -2,8 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 
 import { SessionStore } from '../platform/auth/session-store';
-import { ButtonDirective } from '../shared/ui/button';
-import { ToastOutletComponent } from '../shared/ui/toast';
+import { ButtonDirective } from '../design-system/button';
+import { ToastOutletComponent } from '../design-system/toast';
 
 @Component({
   selector: 'app-root',

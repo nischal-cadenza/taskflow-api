@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideApiConfiguration } from '../../platform/api/generated/api-configuration';
-import { AppDialog } from '../../shared/ui/dialog';
+import { AppDialog } from '../../design-system/dialog';
 import { pagedTasks, settle, task } from '../../testing/fixtures';
 import { BOARD_STATUSES, WorkspaceState } from './workspace/workspace-state';
 import { unsavedChangesGuard, type ConfirmsDiscard } from './form-guard';

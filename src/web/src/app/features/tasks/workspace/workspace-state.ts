@@ -22,7 +22,7 @@ import {
   type AsyncState,
   type PagedState,
 } from '../../../platform/state/async-state';
-import { ToastService } from '../../../shared/ui/toast';
+import { ToastService } from '../../../design-system/toast';
 
 export const BOARD_STATUSES = ['To Do', 'In Progress', 'In Review', 'Done'] as const;
 export const VIEW_STORAGE_KEY = 'taskflow.view';
