@@ -1,0 +1,46 @@
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-ctl focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus:shadow-pop"
+>
+  Skip to content
+</a>
+
+<div class="flex min-h-dvh flex-col">
+  <header class="border-b border-line bg-surface">
+    <div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4">
+      <a
+        routerLink="/projects"
+        class="flex items-center gap-2 text-base font-semibold tracking-tight text-ink"
+      >
+        <span
+          class="grid size-7 place-items-center rounded-ctl bg-accent text-sm font-bold text-accent-ink"
+          aria-hidden="true"
+        >
+          ✓
+        </span>
+        TaskFlow
+      </a>
+
+      @if (session.user(); as user) {
+        <div class="flex items-center gap-3">
+          <span
+            class="grid size-8 place-items-center rounded-pill bg-accent-soft text-xs font-semibold text-accent-strong"
+            aria-hidden="true"
+          >
+            {{ initials() }}
+          </span>
+          <span class="hidden text-sm text-ink-muted sm:block">{{ user.displayName }}</span>
+          <button appButton variant="ghost" size="sm" type="button" (click)="signOut()">
+            Sign out
+          </button>
+        </div>
+      }
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+    <router-outlet />
+  </main>
+</div>
+
+<app-toast-outlet />

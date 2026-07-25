@@ -1,0 +1,31 @@
+import { Injectable, inject, signal } from '@angular/core';
+
+import { Api } from '../../api/api';
+import { apiV1ProjectsGet } from '../../api/fn/projects/api-v-1-projects-get';
+import type { ProjectDto } from '../../api/models/project-dto';
+import { toUiProblem } from '../../core/http/problem';
+import {
+  pagedError,
+  pagedIdle,
+  pagedLoaded,
+  pagedLoading,
+  type PagedState,
+} from '../../core/state/async-state';
+
+@Injectable({ providedIn: 'root' })
+export class ProjectsState {
+  private readonly api = inject(Api);
+  private readonly stateSig = signal<PagedState<ProjectDto>>(pagedIdle());
+
+  readonly state = this.stateSig.asReadonly();
+
+  async load(page = 1): Promise<void> {
+    this.stateSig.update((current) => pagedLoading(current));
+    try {
+      const result = await this.api.invoke(apiV1ProjectsGet, { page, pageSize: 50 });
+      this.stateSig.update((current) => pagedLoaded(current, result));
+    } catch (error) {
+      this.stateSig.update((current) => pagedError(current, toUiProblem(error)));
+    }
+  }
+}

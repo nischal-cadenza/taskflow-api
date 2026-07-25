@@ -17,6 +17,7 @@ public static class ActivityEndpoints
                             principal.GetUserId(), taskId, new PagingParameters(page, pageSize), cancellationToken))
                         .ToOk())
             .RequireAuthorization()
-            .WithTags("Activity");
+            .WithTags("Activity")
+            .Produces<PagedResult<ActivityDto>>();
     }
 }

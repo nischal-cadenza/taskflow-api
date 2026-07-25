@@ -9,7 +9,7 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: Test tasks are MANDATORY (Constitution Principle IV — Test-Driven Implementation). Every user story phase MUST list its test tasks before its implementation tasks, and tests MUST be written first and observed failing before implementation begins.
+**Tests**: Test tasks are MANDATORY (Constitution Principle IV — Test-Driven Implementation). Every user story phase MUST list its test tasks before its implementation tasks, and tests MUST be written first and observed failing before implementation begins. Frontend user stories additionally carry unit-test, e2e-test, and browser-verification tasks (Constitution Principle XIII — Frontend Testing & Browser-Verified Evidence).
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 

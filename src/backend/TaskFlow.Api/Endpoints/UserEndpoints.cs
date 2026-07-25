@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using TaskFlow.Api.Infrastructure;
+using TaskFlow.Application.Auth;
 using TaskFlow.Application.Common;
 using TaskFlow.Application.Users;
 
@@ -17,11 +18,13 @@ public static class UserEndpoints
             async (ClaimsPrincipal principal, UserService service, CancellationToken cancellationToken,
                     int page = 1, int pageSize = PagingParameters.DefaultPageSize)
                 => (await service.ListAsync(principal.GetUserId(), new PagingParameters(page, pageSize), cancellationToken))
-                    .ToOk());
+                    .ToOk())
+            .Produces<PagedResult<UserDto>>();
 
         users.MapPut("/{userId:guid}/role",
             async (Guid userId, ChangeRoleRequest request, ClaimsPrincipal principal, UserService service,
                     CancellationToken cancellationToken)
-                => (await service.ChangeRoleAsync(principal.GetUserId(), userId, request, cancellationToken)).ToOk());
+                => (await service.ChangeRoleAsync(principal.GetUserId(), userId, request, cancellationToken)).ToOk())
+            .Produces<UserDto>();
     }
 }
