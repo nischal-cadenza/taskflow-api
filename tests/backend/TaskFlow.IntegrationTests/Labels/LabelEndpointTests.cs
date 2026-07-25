@@ -98,6 +98,40 @@ public class LabelEndpointTests(ApiFixture app) : IClassFixture<ApiFixture>
 
         (await client.PutAsync($"/api/v1/tasks/{taskId}/labels/{foreignLabel}", content: null, cancellationToken))
             .StatusCode.Should().Be(HttpStatusCode.BadRequest, "cross-project labels are refused (Edge Cases)");
+
+        // A label in a project the caller cannot see is concealed instead: a
+        // 400 "different project" would confirm that the label id exists.
+        var stranger = await app.RegisterUserAsync(cancellationToken: cancellationToken);
+        using var strangerClient = app.ClientFor(stranger);
+        var strangerProject = await strangerClient.PostAsJsonAsync("/api/v1/projects",
+            new { name = $"Hidden-{Guid.NewGuid():N}" }, cancellationToken);
+        var strangerProjectId = (await strangerProject.Content.ReadFromJsonAsync<JsonElement>(cancellationToken))
+            .GetProperty("id").GetGuid();
+        var hiddenLabel = await CreateLabelAsync(strangerClient, strangerProjectId, "hidden", null, cancellationToken);
+
+        var probe = await client.PutAsync(
+            $"/api/v1/tasks/{taskId}/labels/{hiddenLabel}", content: null, cancellationToken);
+        probe.StatusCode.Should().Be(HttpStatusCode.NotFound,
+            "an invisible label must be indistinguishable from one that does not exist (FR-009)");
+
+        var unknown = await client.PutAsync(
+            $"/api/v1/tasks/{taskId}/labels/{Guid.CreateVersion7()}", content: null, cancellationToken);
+        unknown.StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+        // Identical apart from the per-request traceId — any other difference
+        // would be the tell that separates "hidden" from "does not exist".
+        static async Task<string> WithoutTraceAsync(HttpResponseMessage response, CancellationToken token)
+        {
+            var problem = await ProblemJson.ReadAsync(response, token);
+            return string.Join('|', problem.EnumerateObject()
+                .Where(p => p.Name != "traceId")
+                .OrderBy(p => p.Name)
+                .Select(p => $"{p.Name}={p.Value}"));
+        }
+
+        (await WithoutTraceAsync(probe, cancellationToken))
+            .Should().Be(await WithoutTraceAsync(unknown, cancellationToken),
+                "the two answers must be indistinguishable or the difference is the leak");
     }
 
     [Fact]
