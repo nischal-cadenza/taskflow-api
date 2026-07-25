@@ -35,5 +35,15 @@ public static class EnumDisplay
     }
 
     public static bool TryParsePriority(string value, out TaskPriority priority)
-        => Enum.TryParse(value, ignoreCase: false, out priority) && Enum.IsDefined(priority);
+    {
+        // Enum.TryParse also accepts ordinals ("2" → High); the API speaks
+        // display strings only, so the parse must round-trip to its input.
+        if (Enum.TryParse(value, ignoreCase: false, out priority) && Enum.GetName(priority) == value)
+        {
+            return true;
+        }
+
+        priority = default;
+        return false;
+    }
 }

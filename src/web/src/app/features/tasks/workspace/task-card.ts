@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import type { TaskDto } from '../../../platform/api/generated/models/task-dto';
 import type { TaskItemStatus } from '../../../platform/api/generated/models/task-item-status';
+import { AvatarComponent } from '../../../design-system/avatar';
 import { BadgeComponent } from '../../../design-system/badge';
 import { PRIORITY_TONE } from './tones';
 import { BOARD_STATUSES } from './workspace-state';
@@ -12,7 +13,7 @@ const VISIBLE_LABELS = 3;
 
 @Component({
   selector: 'app-task-card',
-  imports: [DatePipe, RouterLink, BadgeComponent],
+  imports: [DatePipe, RouterLink, AvatarComponent, BadgeComponent],
   template: `
     <article
       data-testid="task-card"
@@ -81,12 +82,7 @@ const VISIBLE_LABELS = 3;
 
       <p class="mt-2 flex items-center gap-1.5 text-xs text-ink-faint">
         @if (task().assignee; as assignee) {
-          <span
-            class="grid size-5 place-items-center rounded-pill bg-accent-soft text-[10px] font-semibold text-accent-strong"
-            aria-hidden="true"
-          >
-            {{ initials() }}
-          </span>
+          <app-avatar [name]="assignee.displayName" />
           {{ assignee.displayName }}
         } @else {
           Unassigned
@@ -104,14 +100,6 @@ export class TaskCard {
   protected readonly visibleLabels = computed(() => this.task().labels.slice(0, VISIBLE_LABELS));
   protected readonly extraLabels = computed(() =>
     Math.max(0, this.task().labels.length - VISIBLE_LABELS),
-  );
-  protected readonly initials = computed(() =>
-    (this.task().assignee?.displayName ?? '')
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join(''),
   );
 
   protected onMenuChange(event: Event): void {

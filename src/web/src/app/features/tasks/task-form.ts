@@ -4,8 +4,6 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 
 import { Api } from '../../platform/api/generated/api';
-import { apiV1ProjectsProjectIdLabelsGet } from '../../platform/api/generated/fn/labels/api-v-1-projects-project-id-labels-get';
-import { apiV1ProjectsProjectIdMembersGet } from '../../platform/api/generated/fn/projects/api-v-1-projects-project-id-members-get';
 import { apiV1TasksTaskIdLabelsLabelIdDelete } from '../../platform/api/generated/fn/labels/api-v-1-tasks-task-id-labels-label-id-delete';
 import { apiV1TasksTaskIdLabelsLabelIdPut } from '../../platform/api/generated/fn/labels/api-v-1-tasks-task-id-labels-label-id-put';
 import { apiV1ProjectsProjectIdTasksPost } from '../../platform/api/generated/fn/tasks/api-v-1-projects-project-id-tasks-post';
@@ -20,10 +18,9 @@ import { toUiProblem } from '../../platform/http/problem';
 import { ButtonDirective } from '../../design-system/button';
 import { AppDialog } from '../../design-system/dialog';
 import { SkeletonComponent } from '../../design-system/skeleton';
-import { BOARD_STATUSES, WorkspaceState } from './workspace/workspace-state';
+import { BOARD_STATUSES, PRIORITIES, WorkspaceState } from './workspace/workspace-state';
 import type { ConfirmsDiscard } from './form-guard';
-
-const PRIORITIES = ['Low', 'Medium', 'High', 'Critical'] as const;
+import { loadProjectPickers } from './pickers';
 
 /**
  * Create/edit form (FR-017/018/019/020): platform defaults visible, pickers
@@ -428,15 +425,8 @@ export class TaskForm implements ConfirmsDiscard {
   }
 
   private async loadPickers(projectId: string): Promise<void> {
-    try {
-      const [membersPage, labelsPage] = await Promise.all([
-        this.api.invoke(apiV1ProjectsProjectIdMembersGet, { projectId, page: 1, pageSize: 100 }),
-        this.api.invoke(apiV1ProjectsProjectIdLabelsGet, { projectId, page: 1, pageSize: 100 }),
-      ]);
-      this.members.set((membersPage.items ?? []).map((member) => member.user));
-      this.labels.set(labelsPage.items ?? []);
-    } catch {
-      // Pickers degrade to their defaults; the platform still validates.
-    }
+    const pickers = await loadProjectPickers(this.api, projectId);
+    this.members.set(pickers.members);
+    this.labels.set(pickers.labels);
   }
 }

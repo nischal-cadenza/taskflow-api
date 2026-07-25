@@ -25,6 +25,12 @@ import {
 import { ToastService } from '../../../design-system/toast';
 
 export const BOARD_STATUSES = ['To Do', 'In Progress', 'In Review', 'Done'] as const;
+export const PRIORITIES = [
+  'Low',
+  'Medium',
+  'High',
+  'Critical',
+] as const satisfies readonly TaskPriority[];
 export const VIEW_STORAGE_KEY = 'taskflow.view';
 export type WorkspaceView = 'board' | 'list';
 

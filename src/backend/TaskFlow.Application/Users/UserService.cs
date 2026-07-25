@@ -38,8 +38,10 @@ public sealed class UserService(ITaskFlowDbContext db, ProjectAccessGuard guard)
                 ServiceError.Forbidden("Only Admins can change user roles."));
         }
 
+        // The round-trip check rejects ordinals ("1"), which Enum.TryParse
+        // would otherwise accept in place of the contract's role names.
         if (!Enum.TryParse<UserRole>(request.Role, ignoreCase: false, out var newRole)
-            || !Enum.IsDefined(newRole))
+            || Enum.GetName(newRole) != request.Role)
         {
             return ServiceResult<UserDto>.Failure(
                 ServiceError.Validation("role", "Role must be one of: Admin, Member."));

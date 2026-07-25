@@ -77,6 +77,11 @@ public class UserAdminEndpointTests(ApiFixture app) : IClassFixture<ApiFixture>
         bad.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         var problem = await ProblemJson.ReadAsync(bad, cancellationToken);
         ProblemJson.ErrorsFor(problem, "role").Should().Contain(m => m.Contains("Admin") && m.Contains("Member"));
+
+        var ordinal = await client.PutAsJsonAsync($"/api/v1/users/{admin.Id}/role",
+            new { role = "1" }, cancellationToken);
+        ordinal.StatusCode.Should().Be(HttpStatusCode.BadRequest,
+            "the contract's role names are the only accepted values, not enum ordinals");
     }
 
     [Fact]

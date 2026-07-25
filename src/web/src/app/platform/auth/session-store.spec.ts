@@ -60,7 +60,8 @@ describe('SessionStore', () => {
     expect(store.isAuthenticated()).toBe(false);
     expect(store.sessionEndedNotice()).toMatch(/session/i);
 
-    store.clearNotice();
+    // Signing back in is what clears the notice.
+    store.start(auth);
     expect(store.sessionEndedNotice()).toBeNull();
   });
 

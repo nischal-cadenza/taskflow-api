@@ -12,7 +12,6 @@ export const SESSION_STORAGE_KEY = 'taskflow.session';
 export class SessionStore {
   private readonly state = signal<AuthResponse | null>(readPersistedSession());
 
-  readonly session = this.state.asReadonly();
   readonly user = computed(() => this.state()?.user ?? null);
   readonly isAuthenticated = computed(() => this.state() !== null);
 
@@ -40,10 +39,6 @@ export class SessionStore {
         ? 'Your session has ended. Sign in again to pick up where you left off.'
         : null,
     );
-  }
-
-  clearNotice(): void {
-    this.sessionEndedNotice.set(null);
   }
 }
 

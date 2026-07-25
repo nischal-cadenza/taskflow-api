@@ -105,8 +105,14 @@ public sealed class LabelService(
 
         if (label.ProjectId != found.Task.ProjectId)
         {
-            return ServiceResult.Failure(ServiceError.Validation(
-                "labelId", "The label belongs to a different project."));
+            // Explaining the mismatch would confirm the label exists, so only
+            // a caller who can already see its project gets that explanation;
+            // to anyone else the label is simply not found (FR-009).
+            var labelAccess = await guard.ForProjectAsync(callerId, label.ProjectId, cancellationToken);
+            return labelAccess is not null && labelAccess.CanView
+                ? ServiceResult.Failure(ServiceError.Validation(
+                    "labelId", "The label belongs to a different project."))
+                : ServiceResult.Failure(ServiceError.NotFound("Label not found."));
         }
 
         var alreadyAttached = await db.TaskLabels

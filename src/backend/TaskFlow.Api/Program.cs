@@ -39,6 +39,12 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails =
     context => context.ProblemDetails.Extensions.TryAdd("traceId", context.HttpContext.TraceIdentifier));
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
+// Binding failures must reach the exception handler so they answer in the
+// problem+json shape like every other error. Left to its default this is on in
+// Development only, and what the framework does with it otherwise has varied
+// between runtime patches — so pin it rather than inherit either behaviour.
+builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
+
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());

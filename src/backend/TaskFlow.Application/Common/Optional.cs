@@ -18,7 +18,5 @@ public readonly struct Optional<T>
 
     public T? Value { get; }
 
-    public static Optional<T> Unset => default;
-
     public static Optional<T> From(T? value) => new(value);
 }

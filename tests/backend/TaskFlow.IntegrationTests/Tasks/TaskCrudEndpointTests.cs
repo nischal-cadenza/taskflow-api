@@ -184,6 +184,11 @@ public class TaskCrudEndpointTests(ApiFixture app) : IClassFixture<ApiFixture>
         var problem = await ProblemJson.ReadAsync(invalid, cancellationToken);
         ProblemJson.ErrorsFor(problem, "status").Should().Contain(m => m.Contains("To Do"),
             "unknown values list the allowed set (Edge Cases)");
+
+        var ordinalPriority = await client.PatchAsJsonAsync($"/api/v1/tasks/{taskId}",
+            new { priority = "2" }, cancellationToken);
+        ordinalPriority.StatusCode.Should().Be(HttpStatusCode.BadRequest,
+            "priority is a display string; enum ordinals are not part of the contract");
     }
 
     [Fact]

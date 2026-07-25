@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { authGuard, redirectIfAuthenticated } from './platform/auth/auth.guard';
+import { unsavedChangesGuard } from './features/tasks/form-guard';
 
 /**
  * Route map per contracts/api-consumption.md. The task-detail child route
@@ -27,10 +28,7 @@ export const routes: Routes = [
       {
         path: 'new-task',
         loadComponent: () => import('./features/tasks/task-form').then((m) => m.TaskForm),
-        canDeactivate: [
-          (component: import('./features/tasks/form-guard').ConfirmsDiscard) =>
-            component.confirmDiscard(),
-        ],
+        canDeactivate: [unsavedChangesGuard],
       },
       {
         path: 'tasks/:taskId',
@@ -39,10 +37,7 @@ export const routes: Routes = [
       {
         path: 'tasks/:taskId/edit',
         loadComponent: () => import('./features/tasks/task-form').then((m) => m.TaskForm),
-        canDeactivate: [
-          (component: import('./features/tasks/form-guard').ConfirmsDiscard) =>
-            component.confirmDiscard(),
-        ],
+        canDeactivate: [unsavedChangesGuard],
       },
     ],
   },
